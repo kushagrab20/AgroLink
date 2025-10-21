@@ -26,7 +26,7 @@ export default function RootLayout({
       </head>
       <body className={cn(
         "font-body antialiased text-foreground",
-        "bg-[length:400%_400%] bg-gradient-to-tr from-background via-sky-900/40 to-emerald-900/60 animate-background-pan"
+        "bg-background"
         )}>
         <ThemeProvider
           attribute="class"

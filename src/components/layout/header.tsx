@@ -48,26 +48,25 @@ export default function Header() {
   return (
     <header className="absolute top-0 left-0 right-0 p-4 md:p-6 flex justify-between items-center w-full z-30">
       <div className="flex items-center gap-3">
-         <div className="w-12 h-12 flex items-center justify-center rounded-full bg-background/50 backdrop-blur-sm border border-primary/20 shadow-lg">
-            <Leaf className="w-7 h-7 text-primary" />
+         <div className="w-10 h-10 flex items-center justify-center rounded-full bg-card border shadow-sm">
+            <Leaf className="w-5 h-5 text-primary" />
         </div>
         <div>
-            <h1 className="text-2xl md:text-3xl font-headline font-bold text-primary">
+            <h1 className="text-xl md:text-2xl font-headline font-bold text-foreground">
             AgroLink
             </h1>
-            <p className="hidden md:block text-sm text-foreground/70 font-body -mt-1">The Pop-Up Farmverse</p>
         </div>
       </div>
       <Dialog>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Avatar className="cursor-pointer border-2 border-primary/50 hover:border-accent transition-colors">
-              <AvatarFallback className="bg-primary/20 text-primary font-bold">
+            <Avatar className="cursor-pointer border-2 border-border hover:border-primary transition-colors">
+              <AvatarFallback className="bg-secondary text-primary font-bold">
                 {isUserLoading ? <Sprout className="animate-spin" /> : <UserIcon />}
               </AvatarFallback>
             </Avatar>
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-56 bg-background/80 backdrop-blur-md border-accent/50" align="end">
+          <DropdownMenuContent className="w-56 bg-background/80 backdrop-blur-md border-border" align="end">
             {user && !user.isAnonymous && (
               <>
                 <DropdownMenuLabel className='truncate'>
@@ -90,7 +89,7 @@ export default function Header() {
                     <span>Toggle theme</span>
                 </DropdownMenuSubTrigger>
                 <DropdownMenuPortal>
-                    <DropdownMenuSubContent className="bg-background/80 backdrop-blur-md border-accent/50">
+                    <DropdownMenuSubContent className="bg-background/80 backdrop-blur-md border-border">
                         <DropdownMenuItem onClick={() => setTheme("light")}>
                             <Sun className="mr-2 h-4 w-4" />
                             <span>Light</span>
@@ -113,7 +112,7 @@ export default function Header() {
                     <span>Language</span>
                 </DropdownMenuSubTrigger>
                 <DropdownMenuPortal>
-                    <DropdownMenuSubContent className="bg-background/80 backdrop-blur-md border-accent/50">
+                    <DropdownMenuSubContent className="bg-background/80 backdrop-blur-md border-border">
                         <DropdownMenuItem onClick={() => setLanguage('en')}>
                             <span>English</span>
                         </DropdownMenuItem>
