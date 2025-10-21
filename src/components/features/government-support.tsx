@@ -9,26 +9,26 @@ import TrackingPage from './tracking-page';
 export default function GovernmentSupport() {
     const supportFeatures = [
         {
-            title: "Request Loan",
-            description: "Apply for government-subsidized agricultural loans.",
+            title: "Apply for Loan",
+            description: "Get money for your farm.",
             icon: <HandCoins className="w-12 h-12" />,
             content: <LoanRequestForm />,
         },
         {
-            title: "Rent Equipment",
-            description: "Access subsidized tractors, drones, and harvesters.",
+            title: "Rent Cheaper Tools",
+            description: "Use tractors, drones, and harvesters.",
             icon: <Tractor className="w-12 h-12" />,
             content: <EquipmentRentHub />,
         },
         {
-            title: "Local Organizations",
-            description: "Find approved centers for loans and equipment.",
+            title: "Find Local Offices",
+            description: "Find help centers near you.",
             icon: <Building2 className="w-12 h-12" />,
             content: <LocalOrganizationsList />,
         },
         {
-            title: "Track Application",
-            description: "Check the status of your loan and rental requests.",
+            title: "Check My Application",
+            description: "See the status of your requests.",
             icon: <GanttChartSquare className="w-12 h-12" />,
             content: <TrackingPage />,
         },
@@ -40,8 +40,8 @@ export default function GovernmentSupport() {
         <div className="flex items-center gap-4">
           <Landmark className="w-8 h-8 text-accent" />
           <div>
-            <DialogTitle className="text-2xl font-headline text-accent">Government Support Center</DialogTitle>
-            <DialogDescription>Access loans, rent subsidized equipment, and find local support organizations.</DialogDescription>
+            <DialogTitle className="text-2xl font-headline text-accent">Government Help Center</DialogTitle>
+            <DialogDescription>Apply for loans and rent cheaper tools from the government.</DialogDescription>
           </div>
         </div>
       </DialogHeader>

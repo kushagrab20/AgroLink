@@ -55,8 +55,8 @@ export default function LoanRequestForm() {
                 setDuration("");
                 setOrganization("");
                 toast({
-                    title: "Application Submitted!",
-                    description: "Your loan request has been successfully submitted for review.",
+                    title: "Application Sent!",
+                    description: "Your loan request has been sent.",
                 });
             }
         });
@@ -69,8 +69,8 @@ export default function LoanRequestForm() {
                 <div className="flex items-center gap-4">
                     <HandCoins className="w-8 h-8 text-accent" />
                     <div>
-                        <DialogTitle className="text-2xl font-headline text-accent">Loan Request Form</DialogTitle>
-                        <DialogDescription>Fill out the form below to apply for a government-subsidized loan.</DialogDescription>
+                        <DialogTitle className="text-2xl font-headline text-accent">Apply for a Loan</DialogTitle>
+                        <DialogDescription>Fill this form to get money for your farm.</DialogDescription>
                     </div>
                 </div>
             </DialogHeader>
@@ -80,46 +80,46 @@ export default function LoanRequestForm() {
                         <CardContent className="space-y-6 pt-6">
                              {error && (
                                 <Alert variant="destructive">
-                                    <AlertTitle>Submission Failed</AlertTitle>
+                                    <AlertTitle>Could not send</AlertTitle>
                                     <AlertDescription>{error}</AlertDescription>
                                 </Alert>
                             )}
                             {success && (
                                 <Alert className="border-green-500/50 bg-green-500/10 text-green-200">
                                     <AlertTitle className="text-green-400">Success!</AlertTitle>
-                                    <AlertDescription>Your loan application has been submitted. You can check its status on the tracking page.</AlertDescription>
+                                    <AlertDescription>Your application has been sent. Check the status on the tracking page.</AlertDescription>
                                 </Alert>
                             )}
                             <div className="space-y-2">
-                                <Label htmlFor="purpose">Loan Purpose</Label>
+                                <Label htmlFor="purpose">Why do you need a loan?</Label>
                                 <Select name="purpose" required value={purpose} onValueChange={setPurpose}>
                                     <SelectTrigger id="purpose" className="bg-background/50 border-primary/30">
-                                        <SelectValue placeholder="Select a purpose..." />
+                                        <SelectValue placeholder="Select a reason..." />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="crop">Crop Investment</SelectItem>
-                                        <SelectItem value="tractor">Tractor Purchase</SelectItem>
-                                        <SelectItem value="seeds">Seeds & Fertilizers</SelectItem>
-                                        <SelectItem value="irrigation">Irrigation System</SelectItem>
-                                        <SelectItem value="other">Other</SelectItem>
+                                        <SelectItem value="crop">For crops</SelectItem>
+                                        <SelectItem value="tractor">To buy a tractor</SelectItem>
+                                        <SelectItem value="seeds">For seeds & fertilizers</SelectItem>
+                                        <SelectItem value="irrigation">For water system</SelectItem>
+                                        <SelectItem value="other">Other reason</SelectItem>
                                     </SelectContent>
                                 </Select>
                             </div>
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-2">
-                                    <Label htmlFor="amount">Loan Amount (₹)</Label>
+                                    <Label htmlFor="amount">How much money? (₹)</Label>
                                     <Input id="amount" name="amount" type="number" placeholder="e.g., 50000" required value={amount} onChange={(e) => setAmount(e.target.value)} className="bg-background/50 border-primary/30" />
                                 </div>
                                 <div className="space-y-2">
-                                    <Label htmlFor="duration">Duration (Months)</Label>
+                                    <Label htmlFor="duration">For how many months?</Label>
                                     <Input id="duration" name="duration" type="number" placeholder="e.g., 24" required value={duration} onChange={(e) => setDuration(e.target.value)} className="bg-background/50 border-primary/30" />
                                 </div>
                             </div>
                              <div className="space-y-2">
-                                <Label htmlFor="organization">Select Organization</Label>
+                                <Label htmlFor="organization">Which office is near you?</Label>
                                 <Select name="organization" required value={organization} onValueChange={setOrganization}>
                                     <SelectTrigger id="organization" className="bg-background/50 border-primary/30">
-                                        <SelectValue placeholder="Select an organization..." />
+                                        <SelectValue placeholder="Select an office..." />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {loanOrganizations.map(org => (
@@ -129,7 +129,7 @@ export default function LoanRequestForm() {
                                 </Select>
                             </div>
                             <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending || isUserLoading}>
-                                {isPending ? "Submitting..." : "Submit Loan Application"}
+                                {isPending ? "Sending..." : "Apply for Loan"}
                             </Button>
                         </CardContent>
                     </form>

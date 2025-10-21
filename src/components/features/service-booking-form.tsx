@@ -74,7 +74,7 @@ export default function ServiceBookingForm() {
                 setPlan("standard");
                 toast({
                     title: "Service Booked!",
-                    description: "Your service request has been sent to the selected organization.",
+                    description: "Your service request has been sent.",
                 });
             }
         });
@@ -88,7 +88,7 @@ export default function ServiceBookingForm() {
                     <Wrench className="w-8 h-8 text-accent" />
                     <div>
                         <DialogTitle className="text-2xl font-headline text-accent">Book a Farming Service</DialogTitle>
-                        <DialogDescription>Fill the form to book a service from a local provider.</DialogDescription>
+                        <DialogDescription>Fill the form to book a service from a local helper.</DialogDescription>
                     </div>
                 </div>
             </DialogHeader>
@@ -109,10 +109,10 @@ export default function ServiceBookingForm() {
                                 </Alert>
                             )}
                             <div className="space-y-2">
-                                <Label htmlFor="service">Service Type</Label>
+                                <Label htmlFor="service">What service do you need?</Label>
                                 <Select name="service" required value={service} onValueChange={setService}>
                                     <SelectTrigger id="service" className="bg-background/50 border-primary/30">
-                                        <SelectValue placeholder="Select..." />
+                                        <SelectValue placeholder="Select a service..." />
                                     </SelectTrigger>
                                     <SelectContent>
                                         <SelectItem value="plowing">Plowing & Tilling</SelectItem>
@@ -183,10 +183,10 @@ export default function ServiceBookingForm() {
                                 </div>
                             </div>
                              <div className="space-y-2">
-                                <Label htmlFor="organization">Service Provider</Label>
+                                <Label htmlFor="organization">Which helper is near you?</Label>
                                 <Select name="organization" required value={organization} onValueChange={setOrganization}>
                                     <SelectTrigger id="organization" className="bg-background/50 border-primary/30">
-                                        <SelectValue placeholder="Select a provider..." />
+                                        <SelectValue placeholder="Select a helper..." />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {serviceOrganizations.map(org => (

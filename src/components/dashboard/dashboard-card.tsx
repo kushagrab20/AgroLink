@@ -30,7 +30,7 @@ export default function DashboardCard({ title, description, icon, children, clas
           </div>
 
           <CardHeader className="relative flex flex-row items-center gap-6 p-6">
-            <div className="w-16 h-16 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:text-accent group-hover:bg-accent/10 group-hover:border-accent/20 transition-colors duration-300">
+            <div className="w-20 h-20 rounded-lg bg-primary/10 border border-primary/20 flex items-center justify-center text-primary group-hover:text-accent group-hover:bg-accent/10 group-hover:border-accent/20 transition-colors duration-300">
               {icon}
             </div>
             <div>

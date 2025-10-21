@@ -80,7 +80,7 @@ export default function EquipmentRentHub() {
             } else {
                 setSuccess(true);
                 toast({
-                    title: "Rental Request Submitted!",
+                    title: "Rental Request Sent!",
                     description: `${selectedEquipment.name} has been requested for ${duration} ${durationUnit}.`,
                 });
             }
@@ -98,8 +98,8 @@ export default function EquipmentRentHub() {
                 <div className="flex items-center gap-4">
                     <Tractor className="w-8 h-8 text-accent" />
                     <div>
-                        <DialogTitle className="text-2xl font-headline text-accent">Equipment Rent Hub</DialogTitle>
-                        <DialogDescription>Select an organization and equipment to see rent price, duration, and government subsidy.</DialogDescription>
+                        <DialogTitle className="text-2xl font-headline text-accent">Rent Cheaper Tools</DialogTitle>
+                        <DialogDescription>Rent farming tools at a lower price with government help.</DialogDescription>
                     </div>
                 </div>
             </DialogHeader>
@@ -109,21 +109,21 @@ export default function EquipmentRentHub() {
                         <CardContent className="space-y-6 pt-6">
                              {error && (
                                 <Alert variant="destructive">
-                                    <AlertTitle>Submission Failed</AlertTitle>
+                                    <AlertTitle>Could not send</AlertTitle>
                                     <AlertDescription>{error}</AlertDescription>
                                 </Alert>
                             )}
                             {success && (
                                 <Alert className="border-green-500/50 bg-green-500/10 text-green-200">
                                     <AlertTitle className="text-green-400">Success!</AlertTitle>
-                                    <AlertDescription>Your rental request has been submitted. Check the tracking page for status.</AlertDescription>
+                                    <AlertDescription>Your rental request has been sent. Check the tracking page for status.</AlertDescription>
                                 </Alert>
                             )}
                             <div className="space-y-2">
-                                <Label htmlFor="organization">Select Organization</Label>
+                                <Label htmlFor="organization">Which office is near you?</Label>
                                 <Select name="organization" required value={organizationId} onValueChange={setOrganizationId}>
                                     <SelectTrigger id="organization" className="bg-background/50 border-primary/30">
-                                        <SelectValue placeholder="Select an organization..." />
+                                        <SelectValue placeholder="Select an office..." />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {equipmentOrganizations.map(org => (
@@ -134,10 +134,10 @@ export default function EquipmentRentHub() {
                             </div>
                             
                             <div className="space-y-2">
-                                <Label htmlFor="equipment">Select Equipment</Label>
+                                <Label htmlFor="equipment">Which tool do you need?</Label>
                                 <Select name="equipment" value={equipment} onValueChange={setEquipment} required disabled={!organizationId}>
                                     <SelectTrigger id="equipment" className="bg-background/50 border-primary/30" >
-                                        <SelectValue placeholder="Select equipment..." />
+                                        <SelectValue placeholder="Select a tool..." />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {availableEquipmentForOrg.map(key => (
@@ -145,16 +145,16 @@ export default function EquipmentRentHub() {
                                         ))}
                                     </SelectContent>
                                 </Select>
-                                {!organizationId && <p className="text-xs text-muted-foreground">Please select an organization first.</p>}
+                                {!organizationId && <p className="text-xs text-muted-foreground">Please select an office first.</p>}
                             </div>
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-2">
-                                    <Label htmlFor="duration">Duration</Label>
+                                    <Label htmlFor="duration">For how long?</Label>
                                     <Input id="duration" name="duration" type="number" placeholder="e.g. 7" required value={duration} onChange={e => setDuration(e.target.value)} className="bg-background/50 border-primary/30" />
                                 </div>
                                 <div className="space-y-2">
-                                    <Label htmlFor="durationUnit">Unit</Label>
+                                    <Label htmlFor="durationUnit">Days or Months?</Label>
                                     <Select name="durationUnit" value={durationUnit} onValueChange={setDurationUnit} required>
                                         <SelectTrigger id="durationUnit" className="bg-background/50 border-primary/30">
                                             <SelectValue/>
@@ -170,12 +170,12 @@ export default function EquipmentRentHub() {
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
                                 <InfoBox icon={<CircleDollarSign/>} title="Total Rent" value={organizationId ? `₹${calculateTotal().toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : 'N/A'} />
-                                <InfoBox icon={<Percent/>} title="Govt. Subsidy" value={organizationId ? `${selectedEquipment.subsidy}%` : 'N/A'} />
-                                <InfoBox icon={<CalendarDays/>} title="Daily Rate" value={organizationId ? `₹${dailyRate}/day` : 'N/A'} />
+                                <InfoBox icon={<Percent/>} title="Govt. Discount" value={organizationId ? `${selectedEquipment.subsidy}%` : 'N/A'} />
+                                <InfoBox icon={<CalendarDays/>} title="Cost Per Day" value={organizationId ? `₹${dailyRate}/day` : 'N/A'} />
                             </div>
 
                             <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending || isUserLoading || !equipment || !duration || !organizationId}>
-                                {isPending ? "Submitting..." : "Rent Equipment"}
+                                {isPending ? "Sending..." : "Rent This Tool"}
                             </Button>
                         </CardContent>
                     </Card>

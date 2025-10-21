@@ -11,44 +11,44 @@ import ProfileDashboard from '../features/profile-dashboard';
 export default function Dashboard() {
   const features = [
     {
-      title: "Government Support",
-      description: "Access loans and rent subsidized equipment.",
-      icon: <Landmark className="w-8 h-8" />,
+      title: "Government Help",
+      description: "Get loans & rent tools.",
+      icon: <Landmark className="w-10 h-10" />,
       content: <GovernmentSupport />,
       delay: '0.1s',
     },
     {
-      title: "Uber for Farming",
-      description: "Book farming services from local groups on-demand.",
-      icon: <Tractor className="w-8 h-8" />,
+      title: "Rent Tractors & Services",
+      description: "Book services for your farm.",
+      icon: <Tractor className="w-10 h-10" />,
       content: <UberForFarming />,
       delay: '0.2s',
     },
     {
-      title: "Innovation Garden",
-      description: "Explore and request trials for the latest agri-tech.",
-      icon: <Rocket className="w-8 h-8" />,
+      title: "New Farming Ideas",
+      description: "See the latest in farming tech.",
+      icon: <Rocket className="w-10 h-10" />,
       content: <InnovationGarden />,
       delay: '0.3s',
     },
     {
       title: "Training & Jobs",
-      description: "Find skilled workers or join training programs.",
-      icon: <Users className="w-8 h-8" />,
+      description: "Find work or learn new skills.",
+      icon: <Users className="w-10 h-10" />,
       content: <TrainingAndJobs />,
       delay: '0.4s',
     },
     {
-      title: "Magical Marketplace",
-      description: "Sell your crops to the highest bidder.",
-      icon: <Store className="w-8 h-8" />,
+      title: "Marketplace",
+      description: "Sell your crops directly.",
+      icon: <Store className="w-10 h-10" />,
       content: <MagicalMarketplace />,
       delay: '0.5s',
     },
     {
       title: "My Profile",
-      description: "Manage your farm, history, and achievements.",
-      icon: <User className="w-8 h-8" />,
+      description: "See your farm details.",
+      icon: <User className="w-10 h-10" />,
       content: <ProfileDashboard />,
       delay: '0.6s',
     },
@@ -63,9 +63,9 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         <div className="md:col-span-2 lg:col-span-3 animate-float" style={{ animationDelay: '0s' }}>
           <DashboardCard
-            title="AI Agro Assistant"
-            description="Your personal AI helper, KrishiBot, for smart farming decisions."
-            icon={<Bot className="w-10 h-10" />}
+            title="AI Farming Assistant"
+            description="Your personal helper for smart farming."
+            icon={<Bot className="w-12 h-12" />}
             className="border-accent/50 bg-gradient-to-br from-accent/10 to-transparent hover:shadow-accent/20"
           >
             <AiAgroAssistant />
