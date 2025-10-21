@@ -1,6 +1,6 @@
 "use client";
 
-import { Leaf, Sprout, LogIn, LogOut, User as UserIcon } from 'lucide-react';
+import { Leaf, Sprout, LogIn, LogOut, User as UserIcon, Sun, Moon, Laptop } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { useUser } from '@/firebase';
 import {
@@ -10,16 +10,22 @@ import {
   DropdownMenuLabel,
   DropdownMenuSeparator,
   DropdownMenuTrigger,
+  DropdownMenuSub,
+  DropdownMenuSubTrigger,
+  DropdownMenuPortal,
+  DropdownMenuSubContent
 } from "@/components/ui/dropdown-menu";
 import { signOut, getAuth } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 import { Dialog, DialogTrigger } from '../ui/dialog';
 import AuthDialog from '../auth/auth-dialog';
 import ProfileDashboard from '../features/profile-dashboard';
+import { useTheme } from 'next-themes';
 
 export default function Header() {
   const { user, isUserLoading } = useUser();
   const { toast } = useToast();
+  const { setTheme } = useTheme();
 
   const handleLogout = async () => {
     try {
@@ -74,6 +80,32 @@ export default function Header() {
                 <span>My Profile</span>
               </DropdownMenuItem>
             </DialogTrigger>
+
+             <DropdownMenuSub>
+                <DropdownMenuSubTrigger>
+                    <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0 mr-2" />
+                    <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100 mr-2" />
+                    <span>Toggle theme</span>
+                </DropdownMenuSubTrigger>
+                <DropdownMenuPortal>
+                    <DropdownMenuSubContent className="bg-background/80 backdrop-blur-md border-accent/50">
+                        <DropdownMenuItem onClick={() => setTheme("light")}>
+                            <Sun className="mr-2 h-4 w-4" />
+                            <span>Light</span>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => setTheme("dark")}>
+                            <Moon className="mr-2 h-4 w-4" />
+                            <span>Dark</span>
+                        </DropdownMenuItem>
+                         <DropdownMenuItem onClick={() => setTheme("system")}>
+                            <Laptop className="mr-2 h-4 w-4" />
+                            <span>System</span>
+                        </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                </DropdownMenuPortal>
+            </DropdownMenuSub>
+
+            <DropdownMenuSeparator />
             
             {user?.isAnonymous ? (
               <DialogTrigger asChild>

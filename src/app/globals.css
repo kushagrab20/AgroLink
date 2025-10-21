@@ -28,7 +28,7 @@
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 88 45% 45%; /* Green border */
+    --border: 88 45% 80%; /* Lighter Green border for light mode */
     --input: 88 20% 90%; /* Light green for input */
     --ring: 88 45% 45%; /* Green ring for focus */
 
@@ -54,8 +54,8 @@
     --muted: 90 25% 18%; /* Slightly lighter dark background */
     --muted-foreground: 90 15% 70%;
 
-    --accent: 190 80% 70%; /* Neon blue for accents */
-    --accent-foreground: 190 80% 10%;
+    --accent: 45 93% 62%; /* Bright, golden-yellow/sunflower */
+    --accent-foreground: 45 93% 10%;
 
     --destructive: 0 63% 31%;
     --destructive-foreground: 0 0% 98%;
