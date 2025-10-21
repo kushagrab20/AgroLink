@@ -9,7 +9,7 @@ export type Organization = {
     name: string;
     location: string;
     contact: string;
-    services: ("Loans" | "Equipment" | "Training" | "Seeds")[];
+    services: ("Loans" | "Equipment" | "Booking" | "Seeds")[];
     rates?: EquipmentRates; // Monthly rental rates
 };
 
@@ -19,7 +19,7 @@ export const organizations: Organization[] = [
         name: "Krishi Vikas Kendra", 
         location: "Nashik District", 
         contact: "9876543210", 
-        services: ["Loans", "Equipment", "Training"],
+        services: ["Loans", "Equipment", "Booking"],
         rates: {
             tractor: 200,
             harvester: 550,
@@ -30,7 +30,7 @@ export const organizations: Organization[] = [
         name: "Gramin Agri Society", 
         location: "Pune Division", 
         contact: "8765432109", 
-        services: ["Equipment", "Training", "Seeds"],
+        services: ["Equipment", "Booking", "Seeds"],
         rates: {
             tractor: 220,
             drone: 160,
@@ -48,7 +48,7 @@ export const organizations: Organization[] = [
         name: "Dharti Putra Sahakari", 
         location: "Aurangabad", 
         contact: "6543210987", 
-        services: ["Equipment", "Training"],
+        services: ["Equipment", "Booking"],
         rates: {
             tractor: 210,
             harvester: 500,

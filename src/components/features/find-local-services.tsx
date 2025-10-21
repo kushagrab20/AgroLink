@@ -5,7 +5,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { organizations } from "@/lib/organizations";
 import { Button } from "../ui/button";
 
-const serviceProviders = organizations.filter(org => org.services.includes("Training"));
+const serviceProviders = organizations.filter(org => org.services.includes("Booking"));
 
 export default function FindLocalServices() {
     return (

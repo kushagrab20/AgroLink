@@ -10,19 +10,25 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Card, CardContent } from "@/components/ui/card";
-import { Wrench, CalendarIcon, CircleDollarSign } from "lucide-react";
+import { Wrench, CalendarIcon, CircleDollarSign, Percent, Tag } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { bookServiceAction } from "@/app/actions";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 import { organizations } from "@/lib/organizations";
 import { cn } from "@/lib/utils";
 
-const serviceOrganizations = organizations.filter(org => org.services.includes("Training"));
+const serviceOrganizations = organizations.filter(org => org.services.includes("Booking"));
 
 const serviceRates: { [key: string]: number } = {
     plowing: 500, // Price per acre
     harvesting: 800,
     spraying: 300,
+};
+
+const categoryDiscounts: { [key: string]: number } = {
+    small: 0.5, // 50% discount
+    medium: 0.25, // 25% discount
+    large: 0, // 0% discount
 };
 
 export default function ServiceBookingForm() {
@@ -35,11 +41,15 @@ export default function ServiceBookingForm() {
     const [area, setArea] = useState("");
     const [date, setDate] = useState<Date | undefined>();
     const [organization, setOrganization] = useState("");
+    const [farmerCategory, setFarmerCategory] = useState("medium");
     
-    const totalCost = useMemo(() => {
-        if (!service || !area || !serviceRates[service]) return 0;
-        return serviceRates[service] * Number(area);
-    }, [service, area]);
+    const { baseCost, discount, totalCost } = useMemo(() => {
+        const base = (service && area && serviceRates[service]) ? serviceRates[service] * Number(area) : 0;
+        const discountPercentage = categoryDiscounts[farmerCategory] || 0;
+        const discountAmount = base * discountPercentage;
+        const total = base - discountAmount;
+        return { baseCost: base, discount: discountAmount, totalCost: total };
+    }, [service, area, farmerCategory]);
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -65,6 +75,7 @@ export default function ServiceBookingForm() {
                 setArea("");
                 setDate(undefined);
                 setOrganization("");
+                setFarmerCategory("medium");
                 toast({
                     title: "Service Booked!",
                     description: "Your service request has been sent to the selected organization.",
@@ -101,19 +112,35 @@ export default function ServiceBookingForm() {
                                     <AlertDescription>Your booking is confirmed. The provider will contact you shortly.</AlertDescription>
                                 </Alert>
                             )}
-                            <div className="space-y-2">
-                                <Label htmlFor="service">Service Type</Label>
-                                <Select name="service" required value={service} onValueChange={setService}>
-                                    <SelectTrigger id="service" className="bg-background/50 border-primary/30">
-                                        <SelectValue placeholder="Select a service..." />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        <SelectItem value="plowing">Plowing & Tilling</SelectItem>
-                                        <SelectItem value="harvesting">Harvesting</SelectItem>
-                                        <SelectItem value="spraying">Pesticide Spraying</SelectItem>
-                                    </SelectContent>
-                                </Select>
+                            <div className="grid grid-cols-2 gap-4">
+                                <div className="space-y-2">
+                                    <Label htmlFor="service">Service Type</Label>
+                                    <Select name="service" required value={service} onValueChange={setService}>
+                                        <SelectTrigger id="service" className="bg-background/50 border-primary/30">
+                                            <SelectValue placeholder="Select..." />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="plowing">Plowing & Tilling</SelectItem>
+                                            <SelectItem value="harvesting">Harvesting</SelectItem>
+                                            <SelectItem value="spraying">Pesticide Spraying</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="category">Farmer Category</Label>
+                                    <Select name="category" required value={farmerCategory} onValueChange={setFarmerCategory}>
+                                        <SelectTrigger id="category" className="bg-background/50 border-primary/30">
+                                            <SelectValue placeholder="Select..." />
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="small">Small & Marginal</SelectItem>
+                                            <SelectItem value="medium">Medium</SelectItem>
+                                            <SelectItem value="large">Large</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                </div>
                             </div>
+
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-2">
                                     <Label htmlFor="area">Area (in Acres)</Label>
@@ -159,14 +186,13 @@ export default function ServiceBookingForm() {
                                 </Select>
                             </div>
 
-                             <div className="grid grid-cols-1 gap-4 text-center">
-                                <div className="bg-background/30 p-4 rounded-lg">
-                                    <div className="flex items-center justify-center gap-2 text-primary"><CircleDollarSign/>Estimated Cost</div>
-                                    <p className="text-2xl font-bold text-accent mt-2">{`₹${totalCost.toLocaleString()}`}</p>
-                                </div>
+                             <div className="grid grid-cols-3 gap-4 text-center">
+                                <InfoBox icon={<Tag/>} title="Base Cost" value={`₹${baseCost.toLocaleString()}`} />
+                                <InfoBox icon={<Percent/>} title="Discount" value={`- ₹${discount.toLocaleString()}`} />
+                                <InfoBox icon={<CircleDollarSign/>} title="Final Cost" value={`₹${totalCost.toLocaleString()}`} isAccent/>
                             </div>
 
-                            <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending}>
+                            <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending || !service || !area || !date || !organization}>
                                 {isPending ? "Booking..." : "Book Service"}
                             </Button>
                         </CardContent>
@@ -176,3 +202,10 @@ export default function ServiceBookingForm() {
         </>
     );
 }
+
+const InfoBox = ({ icon, title, value, isAccent }: { icon: React.ReactNode, title: string, value: string, isAccent?: boolean }) => (
+    <div className="bg-background/30 p-4 rounded-lg">
+        <div className={cn("flex items-center justify-center gap-2", isAccent ? "text-accent" : "text-primary")}>{icon}{title}</div>
+        <p className={cn("text-xl font-bold mt-2", isAccent ? "text-accent" : "text-foreground")}>{value}</p>
+    </div>
+);
