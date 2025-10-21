@@ -9,7 +9,7 @@ import WeatherForecast from './weather-forecast';
 import MandiPrices from './mandi-prices';
 import SoilHealthGuide from './soil-health-guide';
 import WaterUseAdvisor from './water-use-advisor';
-import PlaceholderFeature from './placeholder-feature';
+import ChatAssistant from './chat-assistant';
 import { cn } from '@/lib/utils';
 import { Button } from '../ui/button';
 
@@ -20,7 +20,7 @@ const features = [
   { id: 'mandi-prices', title: 'Mandi Prices', icon: <Tag className="w-6 h-6" />, component: <MandiPrices /> },
   { id: 'soil-health', title: 'Soil Health Guide', icon: <Layers className="w-6 h-6" />, component: <SoilHealthGuide /> },
   { id: 'water-advisor', title: 'Water Advisor', icon: <Droplets className="w-6 h-6" />, component: <WaterUseAdvisor /> },
-  { id: 'chat-assistant', title: 'Chat Assistant', icon: <MessageSquare className="w-6 h-6" />, component: <PlaceholderFeature title="AI Chat Assistant" description="Ask questions like 'Which crop can I grow this season?'" icon={<MessageSquare className="w-8 h-8" />} /> },
+  { id: 'chat-assistant', title: 'Chat Assistant', icon: <MessageSquare className="w-6 h-6" />, component: <ChatAssistant /> },
 ];
 
 export default function AiAgroAssistant() {

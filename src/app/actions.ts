@@ -12,6 +12,8 @@ import { getSoilHealthGuide } from "@/ai/flows/soil-health-guide";
 import type { SoilHealthGuideInput } from "@/ai/flows/soil-health-guide";
 import { getWaterUseAdvice } from "@/ai/flows/water-use-advisor";
 import type { WaterUseAdvisorInput } from "@/ai/flows/water-use-advisor";
+import { askChatAssistant } from "@/ai/flows/chat-assistant";
+import type { ChatAssistantInput } from "@/ai/flows/chat-assistant";
 import { z } from "zod";
 
 const DiagnoseActionInputSchema = z.object({
@@ -177,5 +179,31 @@ export async function getWaterUseAdviceAction(formData: FormData) {
     } catch (e) {
         console.error(e);
         return { error: "An unexpected error occurred while fetching the advice." };
+    }
+}
+
+const ChatAssistantActionInputSchema = z.object({
+    query: z.string().min(1, { message: "Query is required." }),
+});
+
+export async function askChatAssistantAction(formData: FormData) {
+    const rawInput = {
+        query: formData.get('query'),
+    };
+
+    const validation = ChatAssistantActionInputSchema.safeParse(rawInput);
+
+    if (!validation.success) {
+        return { error: "Invalid input.", details: validation.error.format() };
+    }
+    
+    const input: ChatAssistantInput = validation.data;
+
+    try {
+        const result = await askChatAssistant(input);
+        return { data: result };
+    } catch (e) {
+        console.error(e);
+        return { error: "An unexpected error occurred." };
     }
 }
