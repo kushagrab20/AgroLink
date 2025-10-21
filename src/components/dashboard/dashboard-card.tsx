@@ -28,7 +28,7 @@ export default function DashboardCard({ title, description, icon, children, clas
               {icon}
             </div>
             <div>
-              <CardTitleComponent className="font-headline text-2xl text-gray-100 group-hover:text-white transition-colors duration-300">{title}</CardTitleComponent>
+              <CardTitleComponent className="font-headline text-2xl text-foreground group-hover:text-primary transition-colors duration-300">{title}</CardTitleComponent>
               <CardDescription className="text-primary/70 mt-1">{description}</CardDescription>
             </div>
           </CardHeader>

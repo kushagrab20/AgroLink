@@ -57,7 +57,7 @@ export default function Dashboard() {
   return (
     <div className="w-full max-w-7xl mx-auto mt-28 md:mt-24">
       <div className="text-center mb-12 animate-fade-in">
-        <h2 className="text-4xl md:text-5xl font-headline font-bold text-gray-100">Welcome to your Farmverse</h2>
+        <h2 className="text-4xl md:text-5xl font-headline font-bold text-foreground">Welcome to your Farmverse</h2>
         <p className="text-lg text-primary/80 mt-2">Everything you need, sprouting at your fingertips.</p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">

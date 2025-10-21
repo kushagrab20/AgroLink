@@ -16,7 +16,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className="dark">
+    <html lang="en">
       <head>
         <link rel="preconnect" href="https://fonts.googleapis.com" />
         <link rel="preconnect" href="https://fonts.gstatic.com" crossOrigin="anonymous" />
@@ -24,7 +24,7 @@ export default function RootLayout({
       </head>
       <body className={cn(
         "font-body antialiased text-foreground",
-        "bg-[length:400%_400%] bg-gradient-to-tr from-green-950 via-blue-950 to-yellow-950/30 animate-background-pan"
+        "bg-[length:400%_400%] bg-gradient-to-tr from-green-100 via-blue-100 to-yellow-100/30 animate-background-pan"
         )}>
         <FirebaseClientProvider>
           <AuthProvider>

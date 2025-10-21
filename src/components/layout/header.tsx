@@ -15,7 +15,6 @@ import { signOut, getAuth } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 import { Dialog, DialogTrigger } from '../ui/dialog';
 import AuthDialog from '../auth/auth-dialog';
-import DashboardCard from '../dashboard/dashboard-card';
 import ProfileDashboard from '../features/profile-dashboard';
 
 export default function Header() {
@@ -42,7 +41,7 @@ export default function Header() {
     <header className="absolute top-0 left-0 right-0 p-4 md:p-6 flex justify-between items-center w-full z-30">
       <div className="flex items-center gap-3">
         <Leaf className="w-8 h-8 text-primary" />
-        <h1 className="text-2xl md:text-3xl font-headline font-bold text-primary animate-glow">
+        <h1 className="text-2xl md:text-3xl font-headline font-bold text-primary">
           AgroLink
         </h1>
         <p className="hidden md:block text-sm text-primary/80 font-body">The Pop-Up Farmverse</p>
