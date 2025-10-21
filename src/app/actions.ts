@@ -272,6 +272,7 @@ const BookServiceSchema = z.object({
     area: z.coerce.number().min(0.1, { message: "Area is required." }),
     date: z.string().min(1, { message: "Date is required." }),
     organization: z.string().min(1, { message: "Organization is required." }),
+    plan: z.string().min(1, { message: "Plan is required." }),
 });
 
 export async function bookServiceAction(formData: FormData) {
@@ -280,6 +281,7 @@ export async function bookServiceAction(formData: FormData) {
         area: formData.get('area'),
         date: formData.get('date'),
         organization: formData.get('organization'),
+        plan: formData.get('plan'),
     };
 
     const validation = BookServiceSchema.safeParse(rawInput);
@@ -293,4 +295,30 @@ export async function bookServiceAction(formData: FormData) {
     await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate network delay
 
     return { data: { message: "Service booked successfully!" } };
+}
+
+const SubmitInnovationSchema = z.object({
+    title: z.string().min(1, { message: "Innovation title is required." }),
+    description: z.string().min(1, { message: "Description is required." }),
+    imageUri: z.string().optional(),
+});
+
+export async function submitInnovationAction(formData: FormData) {
+    const rawInput = {
+        title: formData.get('title'),
+        description: formData.get('description'),
+        imageUri: formData.get('imageUri'),
+    };
+
+    const validation = SubmitInnovationSchema.safeParse(rawInput);
+
+    if (!validation.success) {
+        return { error: "Invalid input. Please fill out all required fields." };
+    }
+
+    // In a real app, this would be saved to a database for review.
+    console.log("Innovation Submission:", validation.data);
+    await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate network delay
+
+    return { data: { message: "Innovation submitted for approval!" } };
 }

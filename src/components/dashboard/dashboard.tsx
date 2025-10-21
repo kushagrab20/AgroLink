@@ -4,6 +4,7 @@ import GovernmentSupport from '../features/government-support';
 import PlaceholderFeature from '../features/placeholder-feature';
 import UberForFarming from '../features/uber-for-farming';
 import { Landmark, Tractor, Rocket, Users, Store, User, Bot } from 'lucide-react';
+import InnovationGarden from '../features/innovation-garden';
 
 export default function Dashboard() {
   const features = [
@@ -25,7 +26,7 @@ export default function Dashboard() {
       title: "Innovation Garden",
       description: "Explore and request trials for the latest agri-tech.",
       icon: <Rocket className="w-10 h-10" />,
-      content: <PlaceholderFeature title="Innovation Garden" description="Explore and request trials for the latest agri-tech." icon={<Rocket className="w-8 h-8"/>} />,
+      content: <InnovationGarden />,
       delay: '0.3s',
     },
     {
