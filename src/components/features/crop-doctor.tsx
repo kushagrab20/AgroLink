@@ -89,17 +89,17 @@ export default function CropDoctor() {
   };
 
   return (
-    <div className="space-y-6">
-      <Card className="bg-card/30 border-primary/20">
-        <CardHeader>
+    <div className="space-y-6 h-full p-4">
+      <Card className="bg-transparent border-0 shadow-none h-full flex flex-col">
+        <CardHeader className="p-0 pb-4">
           <CardTitle className="font-headline text-lg flex items-center gap-2">
             <Leaf className="w-6 h-6 text-primary" />
             Crop Doctor
           </CardTitle>
         </CardHeader>
-        <CardContent>
-          <form onSubmit={handleFormSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            <div className="space-y-4">
+        <CardContent className="p-0 flex-grow">
+          <form onSubmit={handleFormSubmit} className="grid grid-cols-1 md:grid-cols-2 gap-6 h-full">
+            <div className="space-y-4 flex flex-col">
               <div className="relative aspect-video w-full border-2 border-dashed border-primary/30 rounded-lg flex items-center justify-center bg-background/50 overflow-hidden">
                 {imagePreview ? (
                   <>
@@ -120,14 +120,14 @@ export default function CropDoctor() {
               {uploadProgress > 0 && uploadProgress < 100 && (
                 <Progress value={uploadProgress} className="h-2 bg-primary/20" />
               )}
-              <div className="space-y-2">
+              <div className="space-y-2 flex-grow flex flex-col">
                 <Label htmlFor="description" className="text-primary/80">Describe the issue (optional)</Label>
                 <Textarea
                   id="description"
                   placeholder="e.g., 'Yellow spots on tomato leaves, plant looks wilted...'"
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="bg-background/50 border-primary/30 focus:border-accent"
+                  className="bg-background/50 border-primary/30 focus:border-accent flex-grow"
                 />
               </div>
             </div>

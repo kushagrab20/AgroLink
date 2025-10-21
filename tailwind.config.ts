@@ -101,8 +101,8 @@ export default {
             '50%': { transform: 'translateY(-10px)' },
         },
         'glow': {
-            '0%, 100%': { 'text-shadow': '0 0 4px hsla(var(--primary), 0.5), 0 0 8px hsla(var(--primary), 0.3)' },
-            '50%': { 'text-shadow': '0 0 8px hsla(var(--primary), 0.5), 0 0 16px hsla(var(--primary), 0.3)' },
+            '0%, 100%': { 'text-shadow': '0 0 5px hsla(var(--accent), 0.7), 0 0 10px hsla(var(--accent), 0.5)' },
+            '50%': { 'text-shadow': '0 0 10px hsla(var(--accent), 0.7), 0 0 20px hsla(var(--accent), 0.5)' },
         }
       },
       animation: {
