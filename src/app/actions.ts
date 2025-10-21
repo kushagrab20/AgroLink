@@ -225,6 +225,8 @@ export async function submitLoanRequestAction(formData: FormData) {
 
     const validation = LoanRequestSchema.safeParse(rawInput);
 
+
+
     if (!validation.success) {
         return { error: "Invalid input. Please fill out all fields." };
     }
@@ -263,4 +265,32 @@ export async function rentEquipmentAction(formData: FormData) {
     await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate network delay
 
     return { data: { message: "Rental request submitted successfully!" } };
+}
+
+const BookServiceSchema = z.object({
+    service: z.string().min(1, { message: "Service type is required." }),
+    area: z.coerce.number().min(0.1, { message: "Area is required." }),
+    date: z.string().min(1, { message: "Date is required." }),
+    organization: z.string().min(1, { message: "Organization is required." }),
+});
+
+export async function bookServiceAction(formData: FormData) {
+    const rawInput = {
+        service: formData.get('service'),
+        area: formData.get('area'),
+        date: formData.get('date'),
+        organization: formData.get('organization'),
+    };
+
+    const validation = BookServiceSchema.safeParse(rawInput);
+
+    if (!validation.success) {
+        return { error: "Invalid input. Please fill out all fields." };
+    }
+
+    // In a real app, this would be saved to a database.
+    console.log("Service Booking Submitted:", validation.data);
+    await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate network delay
+
+    return { data: { message: "Service booked successfully!" } };
 }

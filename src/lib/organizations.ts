@@ -19,7 +19,7 @@ export const organizations: Organization[] = [
         name: "Krishi Vikas Kendra", 
         location: "Nashik District", 
         contact: "9876543210", 
-        services: ["Loans", "Equipment"],
+        services: ["Loans", "Equipment", "Training"],
         rates: {
             tractor: 200,
             harvester: 550,
@@ -30,7 +30,7 @@ export const organizations: Organization[] = [
         name: "Gramin Agri Society", 
         location: "Pune Division", 
         contact: "8765432109", 
-        services: ["Equipment", "Training"],
+        services: ["Equipment", "Training", "Seeds"],
         rates: {
             tractor: 220,
             drone: 160,
@@ -48,7 +48,7 @@ export const organizations: Organization[] = [
         name: "Dharti Putra Sahakari", 
         location: "Aurangabad", 
         contact: "6543210987", 
-        services: ["Equipment"],
+        services: ["Equipment", "Training"],
         rates: {
             tractor: 210,
             harvester: 500,

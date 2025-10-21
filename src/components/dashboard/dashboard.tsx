@@ -2,6 +2,7 @@ import DashboardCard from './dashboard-card';
 import AiAgroAssistant from '../features/ai-agro-assistant';
 import GovernmentSupport from '../features/government-support';
 import PlaceholderFeature from '../features/placeholder-feature';
+import UberForFarming from '../features/uber-for-farming';
 import { Landmark, Tractor, Rocket, Users, Store, User, Bot } from 'lucide-react';
 
 export default function Dashboard() {
@@ -17,7 +18,7 @@ export default function Dashboard() {
       title: "Uber for Farming",
       description: "Book farming services from local groups on-demand.",
       icon: <Tractor className="w-10 h-10" />,
-      content: <PlaceholderFeature title="Uber for Farming" description="Book farming services from local groups on-demand." icon={<Tractor className="w-8 h-8"/>} />,
+      content: <UberForFarming />,
       delay: '0.2s',
     },
     {
