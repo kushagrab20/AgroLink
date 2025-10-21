@@ -4,6 +4,8 @@ import { diagnoseCropDisease } from "@/ai/flows/crop-doctor-disease-diagnosis";
 import type { DiagnoseCropDiseaseInput } from "@/ai/flows/crop-doctor-disease-diagnosis";
 import { calculateFertilizer } from "@/ai/flows/fertilizer-calculator";
 import type { FertilizerCalculatorInput } from "@/ai/flows/fertilizer-calculator";
+import { getWeatherForecast } from "@/ai/flows/weather-forecast";
+import type { WeatherForecastInput } from "@/ai/flows/weather-forecast";
 import { z } from "zod";
 
 const DiagnoseActionInputSchema = z.object({
@@ -61,5 +63,31 @@ export async function calculateFertilizerAction(formData: FormData) {
     } catch (e) {
         console.error(e);
         return { error: "An unexpected error occurred during calculation." };
+    }
+}
+
+const WeatherForecastActionInputSchema = z.object({
+    location: z.string().min(2, { message: "Location is required." }),
+});
+
+export async function getWeatherForecastAction(formData: FormData) {
+    const rawInput = {
+        location: formData.get('location'),
+    };
+
+    const validation = WeatherForecastActionInputSchema.safeParse(rawInput);
+
+    if (!validation.success) {
+        return { error: "Invalid input.", details: validation.error.format() };
+    }
+
+    const input: WeatherForecastInput = validation.data;
+
+    try {
+        const result = await getWeatherForecast(input);
+        return { data: result };
+    } catch (e) {
+        console.error(e);
+        return { error: "An unexpected error occurred while fetching the forecast." };
     }
 }

@@ -5,6 +5,7 @@ import { Bot, Leaf, Droplets, Cloud, Tag, Layers, TestTube, MessageSquare, X } f
 import { DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import CropDoctor from './crop-doctor';
 import FertilizerCalculator from './fertilizer-calculator';
+import WeatherForecast from './weather-forecast';
 import PlaceholderFeature from './placeholder-feature';
 import { cn } from '@/lib/utils';
 import { Button } from '../ui/button';
@@ -12,7 +13,7 @@ import { Button } from '../ui/button';
 const features = [
   { id: 'crop-doctor', title: 'Crop Doctor', icon: <Leaf className="w-6 h-6" />, component: <CropDoctor /> },
   { id: 'fertilizer-calculator', title: 'Fertilizer Calculator', icon: <TestTube className="w-6 h-6" />, component: <FertilizerCalculator /> },
-  { id: 'weather-forecast', title: 'Weather Forecast', icon: <Cloud className="w-6 h-6" />, component: <PlaceholderFeature title="Weather Forecast" description="AI shows live-like 7-day weather predictions for your area." icon={<Cloud className="w-8 h-8" />} /> },
+  { id: 'weather-forecast', title: 'Weather Forecast', icon: <Cloud className="w-6 h-6" />, component: <WeatherForecast /> },
   { id: 'mandi-prices', title: 'Mandi Prices', icon: <Tag className="w-6 h-6" />, component: <PlaceholderFeature title="Nearby Mandi Prices" description="Real-time mandi prices for the selected crop." icon={<Tag className="w-8 h-8" />} /> },
   { id: 'soil-health', title: 'Soil Health', icon: <Layers className="w-6 h-6" />, component: <PlaceholderFeature title="Soil Health Guide" description="AI recommends soil improvement methods and soil test reminders." icon={<Layers className="w-8 h-8" />} /> },
   { id: 'water-advisor', title: 'Water Advisor', icon: <Droplets className="w-6 h-6" />, component: <PlaceholderFeature title="Water Use Advisor" description="Calculates water requirement depending on crop and weather." icon={<Droplets className="w-8 h-8" />} /> },
