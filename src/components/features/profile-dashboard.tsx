@@ -94,8 +94,12 @@ export default function ProfileDashboard() {
                                 <p className="font-semibold">{activity.action}</p>
                                 <p className="text-xs text-muted-foreground">{activity.date}</p>
                             </div>
-                            <Badge variant={activity.status === 'Approved' || activity.status === 'Completed' ? 'default' : 'outline'}
-                                className={activity.status === 'Approved' || activity.status === 'Completed' ? 'bg-green-500/80 border-transparent' : ''}
+                            <Badge variant={activity.status === 'Approved' || activity.status === 'Completed' || activity.status === 'Resolved' ? 'default' : 'outline'}
+                                className={
+                                    activity.status === 'Approved' || activity.status === 'Completed' || activity.status === 'Resolved' 
+                                    ? 'bg-green-500/80 border-transparent text-white' 
+                                    : 'border-yellow-500/50 text-yellow-300'
+                                }
                             >{activity.status}</Badge>
                         </div>
                          {index < recentActivity.length - 1 && <Separator className="mt-4 bg-border/50" />}
