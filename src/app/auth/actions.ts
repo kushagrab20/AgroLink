@@ -63,7 +63,10 @@ export async function signInAction(formData: FormData) {
         const userCredential = await signInWithEmailAndPassword(auth, email, password);
         return { data: { message: "Successfully logged in!", userId: userCredential.user.uid } };
     } catch (e: any) {
-         if (e.code === 'auth/invalid-credential' || e.code === 'auth/wrong-password' || e.code === 'auth/user-not-found') {
+         if (e.code === 'auth/user-not-found') {
+            return { error: 'This account is not registered. Please sign up instead.' };
+        }
+         if (e.code === 'auth/invalid-credential' || e.code === 'auth/wrong-password') {
             return { error: 'Invalid email or password. Please try again.' };
         }
         return { error: e.message || "An unknown error occurred during sign-in." };
