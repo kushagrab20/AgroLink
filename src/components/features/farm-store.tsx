@@ -30,8 +30,8 @@ export default function FarmStore() {
                             <Image
                                 src={product.imageUrl}
                                 alt={product.name}
-                                layout="fill"
-                                objectFit="cover"
+                                fill
+                                className="object-cover"
                             />
                         </div>
                     </CardHeader>

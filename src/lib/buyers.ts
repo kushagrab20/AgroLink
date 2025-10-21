@@ -16,7 +16,7 @@ export const buyers: Buyer[] = [
         crop: "Tomato",
         quantity: 200,
         price: 2800,
-        avatarUrl: "/avatars/buyer1.png",
+        avatarUrl: "https://picsum.photos/seed/buyer1/100/100",
     },
     {
         id: "buyer-2",
@@ -25,7 +25,7 @@ export const buyers: Buyer[] = [
         crop: "Onion",
         quantity: 500,
         price: 1500,
-        avatarUrl: "/avatars/buyer2.png",
+        avatarUrl: "https://picsum.photos/seed/buyer2/100/100",
     },
     {
         id: "buyer-3",
@@ -34,7 +34,7 @@ export const buyers: Buyer[] = [
         crop: "Wheat",
         quantity: 1000,
         price: 2150,
-        avatarUrl: "/avatars/buyer3.png",
+        avatarUrl: "https://picsum.photos/seed/buyer3/100/100",
     },
     {
         id: "buyer-4",
@@ -43,6 +43,6 @@ export const buyers: Buyer[] = [
         crop: "Grapes",
         quantity: 150,
         price: 4500,
-        avatarUrl: "/avatars/buyer4.png",
+        avatarUrl: "https://picsum.photos/seed/buyer4/100/100",
     },
 ];
