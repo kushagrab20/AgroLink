@@ -1,9 +1,7 @@
-
 "use client";
 
 import { useState } from 'react';
-import { Bot, Leaf, Droplets, Cloud, Tag, Layers, TestTube, MessageSquare, X } from 'lucide-react';
-import { DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { Bot, Leaf, Droplets, Cloud, Tag, Layers, TestTube, MessageSquare } from 'lucide-react';
 import CropDoctor from './crop-doctor';
 import FertilizerCalculator from './fertilizer-calculator';
 import WeatherForecast from './weather-forecast';
@@ -14,11 +12,12 @@ import ChatAssistant from './chat-assistant';
 import { cn } from '@/lib/utils';
 import { Button } from '../ui/button';
 import { useLanguage } from '@/context/language-context';
+import CharacterAnimation from '../dashboard/character-animation';
+import { Card } from '../ui/card';
 
 export default function AiAgroAssistant() {
   const { t } = useLanguage();
   const [activeFeature, setActiveFeature] = useState('chat-assistant');
-  const [isNewsVisible, setIsNewsVisible] = useState(true);
   
   const features = [
     { id: 'chat-assistant', title: t.aiAssistant.featureChatAssistant, icon: <MessageSquare className="w-5 h-5" />, component: <ChatAssistant /> },
@@ -31,48 +30,42 @@ export default function AiAgroAssistant() {
   ];
 
   const ActiveComponent = features.find(f => f.id === activeFeature)?.component || null;
-  const activeTitle = features.find(f => f.id === activeFeature)?.title;
 
   return (
-    <div className="max-h-[85vh] h-full flex flex-col">
-      <DialogHeader className="p-6 border-b sticky top-0 bg-background/80 backdrop-blur-lg z-20">
-        <div className="flex items-center gap-4">
-          <Bot className="w-8 h-8 text-primary" />
-          <div>
-            <DialogTitle className="text-2xl font-headline text-primary">{t.aiAssistant.dialogTitle}</DialogTitle>
-            <DialogDescription>{t.aiAssistant.dialogDescription} {activeTitle}</DialogDescription>
-          </div>
-        </div>
-      </DialogHeader>
+    <Card className="bg-card/60 border border-border/50 backdrop-blur-sm overflow-hidden shadow-lg h-full flex flex-col md:flex-row">
+      <div className="md:w-1/3 p-4 flex flex-col justify-center items-center">
+        <CharacterAnimation />
+      </div>
 
-      <div className="flex-1 flex overflow-hidden">
-        <div className="w-1/3 xl:w-1/4 p-4 border-r bg-muted/30">
-            <div className="space-y-2 w-full text-center">
+      <div className="md:w-2/3 flex flex-col">
+        <div className="p-4 border-b md:border-b-0 md:border-l border-border/30">
+            <div className="flex flex-wrap gap-2 justify-center">
                 {features.map((feature) => (
                 <Button
                     key={feature.id}
                     onClick={() => setActiveFeature(feature.id)}
-                    variant={activeFeature === feature.id ? 'secondary' : 'ghost'}
+                    variant={activeFeature === feature.id ? 'default' : 'ghost'}
+                    size="sm"
                     className={cn(
-                        "w-full justify-start gap-3 transition-all duration-200",
-                        activeFeature === feature.id
-                            ? 'text-primary-foreground bg-primary/90'
-                            : 'hover:bg-muted'
+                        "flex-1 justify-center gap-2 transition-all duration-200",
+                         activeFeature === feature.id
+                            ? 'bg-primary text-primary-foreground shadow-lg shadow-primary/20'
+                            : 'hover:bg-muted/50'
                     )}
                 >
                     {feature.icon}
-                    <span className="font-medium text-sm">{feature.title}</span>
+                    <span className="font-medium text-xs hidden sm:inline">{feature.title}</span>
                 </Button>
                 ))}
             </div>
         </div>
         
-        <div className="w-2/3 xl:w-3/4 flex-1 overflow-y-auto relative">
-          <div className="p-1 md:p-2 h-full">
+        <div className="flex-1 overflow-y-auto relative border-t md:border-t-0 md:border-l border-border/30">
+          <div className="p-1 md:p-2 h-full min-h-[400px]">
             {ActiveComponent}
           </div>
         </div>
       </div>
-    </div>
+    </Card>
   );
 }
