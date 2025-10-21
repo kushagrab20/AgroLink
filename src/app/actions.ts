@@ -10,6 +10,8 @@ import { getMandiPrice } from "@/ai/flows/mandi-prices";
 import type { MandiPriceInput } from "@/ai/flows/mandi-prices";
 import { getSoilHealthGuide } from "@/ai/flows/soil-health-guide";
 import type { SoilHealthGuideInput } from "@/ai/flows/soil-health-guide";
+import { getWaterUseAdvice } from "@/ai/flows/water-use-advisor";
+import type { WaterUseAdvisorInput } from "@/ai/flows/water-use-advisor";
 import { z } from "zod";
 
 const DiagnoseActionInputSchema = z.object({
@@ -147,5 +149,33 @@ export async function getSoilHealthGuideAction(formData: FormData) {
     } catch (e) {
         console.error(e);
         return { error: "An unexpected error occurred while fetching the guide." };
+    }
+}
+
+const WaterUseAdvisorActionInputSchema = z.object({
+    location: z.string().min(2, { message: "Location is required." }),
+    cropType: z.string().min(1, { message: "Crop type is required." }),
+});
+
+export async function getWaterUseAdviceAction(formData: FormData) {
+    const rawInput = {
+        location: formData.get('location'),
+        cropType: formData.get('cropType'),
+    };
+    
+    const validation = WaterUseAdvisorActionInputSchema.safeParse(rawInput);
+
+    if (!validation.success) {
+        return { error: "Invalid input.", details: validation.error.format() };
+    }
+
+    const input: WaterUseAdvisorInput = validation.data;
+
+    try {
+        const result = await getWaterUseAdvice(input);
+        return { data: result };
+    } catch (e) {
+        console.error(e);
+        return { error: "An unexpected error occurred while fetching the advice." };
     }
 }
