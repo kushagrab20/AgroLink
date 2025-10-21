@@ -10,8 +10,8 @@ export default {
   theme: {
     extend: {
       fontFamily: {
-        body: ['Inter', 'sans-serif'],
-        headline: ['Inter', 'sans-serif'],
+        body: ['PT Sans', 'sans-serif'],
+        headline: ['Poppins', 'sans-serif'],
         code: ['monospace'],
       },
       colors: {
@@ -88,10 +88,30 @@ export default {
             height: '0',
           },
         },
+        'sprout-up': {
+          '0%': { opacity: '0', transform: 'translateY(2rem) scale(0.95)' },
+          '100%': { opacity: '1', transform: 'translateY(0) scale(1)' },
+        },
+        'fade-in': {
+            from: { opacity: '0' },
+            to: { opacity: '1' },
+        },
+        'float': {
+            '0%, 100%': { transform: 'translateY(0px)' },
+            '50%': { transform: 'translateY(-10px)' },
+        },
+        'glow': {
+            '0%, 100%': { 'text-shadow': '0 0 4px hsla(var(--primary), 0.5), 0 0 8px hsla(var(--primary), 0.3)' },
+            '50%': { 'text-shadow': '0 0 8px hsla(var(--primary), 0.5), 0 0 16px hsla(var(--primary), 0.3)' },
+        }
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
         'accordion-up': 'accordion-up 0.2s ease-out',
+        'sprout-up': 'sprout-up 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
+        'fade-in': 'fade-in 0.7s ease-out forwards',
+        'float': 'float 8s ease-in-out infinite',
+        'glow': 'glow 4s ease-in-out infinite',
       },
     },
   },
