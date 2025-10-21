@@ -1,13 +1,17 @@
+
 "use client";
 
 import { useState } from 'react';
 import { DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { Network, Building, Landmark, University, Tractor, HandCoins, ArrowDown, BarChart, Banknote } from 'lucide-react';
+import { Network, Building, Landmark, University, Tractor, ArrowDown, BarChart, Building2, GanttChartSquare } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { useLanguage } from '@/context/language-context';
 import { cn } from '@/lib/utils';
 import { Bar, BarChart as RechartsBarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from 'recharts';
 import OrganizationPortal from './organization-portal';
+import SupportCard from './support-card';
+import LocalOrganizationsList from './local-organizations-list';
+import TrackingPage from './tracking-page';
 
 const fundingData = [
   { name: 'Nashik', 'State Funds': 4000, 'Central Funds': 2400, amt: 2400 },
@@ -27,6 +31,21 @@ export default function GovernmentNetwork() {
     { id: 'district', title: "District Organizations", icon: <University />, description: "Includes KVKs and local co-ops that directly provide training, resources, and last-mile support to farmers." },
     { id: 'farmer', title: "Farmers", icon: <Tractor />, description: "The beneficiaries who can apply for loans, rent equipment, and receive subsidies through this network." },
   ];
+  
+  const supportFeatures = [
+    {
+        title: t.governmentHelp.findOfficesTitle,
+        description: t.governmentHelp.findOfficesDescription,
+        icon: <Building2 className="w-12 h-12" />,
+        content: <LocalOrganizationsList />,
+    },
+    {
+        title: t.governmentHelp.checkStatusTitle,
+        description: t.governmentHelp.checkStatusDescription,
+        icon: <GanttChartSquare className="w-12 h-12" />,
+        content: <TrackingPage />,
+    },
+];
 
   return (
     <div className="max-h-[85vh] h-full flex flex-col">
@@ -41,6 +60,22 @@ export default function GovernmentNetwork() {
       </DialogHeader>
       
       <div className="flex-1 overflow-y-auto p-6 space-y-8">
+        {/* Local Organization Portal */}
+        <OrganizationPortal />
+        
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            {supportFeatures.map((feature, index) => (
+                <SupportCard
+                    key={index}
+                    title={feature.title}
+                    description={feature.description}
+                    icon={feature.icon}
+                >
+                    {feature.content}
+                </SupportCard>
+            ))}
+        </div>
+
         {/* Flow Visualization */}
         <Card className="bg-card/50 border-primary/20">
             <CardHeader>
@@ -73,9 +108,6 @@ export default function GovernmentNetwork() {
                 ))}
             </CardContent>
         </Card>
-
-        {/* Local Organization Portal */}
-        <OrganizationPortal />
 
         {/* Funding Tracker */}
         <Card className="bg-card/50 border-primary/20">
