@@ -1,0 +1,109 @@
+"use client";
+
+import { DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { User, Sprout, Tractor, Star, HandCoins, History } from 'lucide-react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Badge } from '@/components/ui/badge';
+import { Separator } from '../ui/separator';
+
+const user = {
+    name: 'Ramesh Patel',
+    location: 'Nashik, Maharashtra',
+    avatar: 'https://picsum.photos/seed/farmer/100/100',
+    farmSize: '15 Acres',
+    primaryCrops: ['Grapes', 'Onions', 'Tomatoes'],
+};
+
+const achievements = [
+    { icon: <HandCoins className="w-4 h-4"/>, label: 'First Loan Approved' },
+    { icon: <Star className="w-4 h-4"/>, label: 'Top Seller: Q2' },
+    { icon: <Tractor className="w-4 h-4"/>, label: 'Early Adopter: Drone' },
+];
+
+const recentActivity = [
+    { id: 1, action: 'Applied for Tractor Loan', date: '2 days ago', status: 'Approved' },
+    { id: 2, action: 'Sold 50 Quintals of Onions', date: '5 days ago', status: 'Completed' },
+    { id: 3, action: 'Booked Plowing Service', date: '1 week ago', status: 'Completed' },
+    { id: 4, action: 'Diagnosed Tomato Leaf Blight', date: '2 weeks ago', status: 'Resolved' },
+];
+
+export default function ProfileDashboard() {
+  return (
+    <div className="max-h-[85vh] h-full flex flex-col">
+      <DialogHeader className="p-6 border-b border-white/10 sticky top-0 bg-background/80 backdrop-blur-lg z-20">
+        <div className="flex items-center gap-4">
+          <User className="w-8 h-8 text-accent" />
+          <div>
+            <DialogTitle className="text-2xl font-headline text-accent">My Profile</DialogTitle>
+            <DialogDescription>Your personal farm dashboard, achievements, and history.</DialogDescription>
+          </div>
+        </div>
+      </DialogHeader>
+      <div className="flex-1 overflow-y-auto p-6 space-y-6">
+        <Card className="bg-card/50 border-primary/20">
+            <CardContent className="pt-6 flex items-center gap-4">
+                 <Avatar className="w-20 h-20 border-2 border-primary">
+                    <AvatarImage src={user.avatar} alt={user.name} />
+                    <AvatarFallback><Sprout /></AvatarFallback>
+                </Avatar>
+                <div>
+                    <h2 className="text-2xl font-bold font-headline text-primary">{user.name}</h2>
+                    <p className="text-muted-foreground">{user.location}</p>
+                </div>
+            </CardContent>
+        </Card>
+
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <Card className="bg-card/50 border-primary/20">
+                <CardHeader>
+                    <CardTitle className="font-headline text-lg text-primary">Farm Overview</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-2">
+                    <p><strong>Farm Size:</strong> {user.farmSize}</p>
+                    <p><strong>Primary Crops:</strong></p>
+                    <div className="flex flex-wrap gap-2">
+                        {user.primaryCrops.map(crop => <Badge key={crop} variant="secondary">{crop}</Badge>)}
+                    </div>
+                </CardContent>
+            </Card>
+             <Card className="bg-card/50 border-primary/20">
+                <CardHeader>
+                    <CardTitle className="font-headline text-lg text-primary">Achievements</CardTitle>
+                </CardHeader>
+                <CardContent className="space-y-3">
+                    {achievements.map((ach, i) => (
+                        <div key={i} className="flex items-center gap-3 text-sm">
+                            <span className="text-accent">{ach.icon}</span>
+                            <span>{ach.label}</span>
+                        </div>
+                    ))}
+                </CardContent>
+            </Card>
+        </div>
+
+        <Card className="bg-card/50 border-primary/20">
+            <CardHeader>
+                <CardTitle className="font-headline text-lg text-primary flex items-center gap-2"><History className="w-5 h-5"/>Recent Activity</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+                {recentActivity.map((activity, index) => (
+                    <div key={activity.id}>
+                        <div className="flex justify-between items-center">
+                            <div>
+                                <p className="font-semibold">{activity.action}</p>
+                                <p className="text-xs text-muted-foreground">{activity.date}</p>
+                            </div>
+                            <Badge variant={activity.status === 'Approved' || activity.status === 'Completed' ? 'default' : 'outline'}
+                                className={activity.status === 'Approved' || activity.status === 'Completed' ? 'bg-green-500/80 border-transparent' : ''}
+                            >{activity.status}</Badge>
+                        </div>
+                         {index < recentActivity.length - 1 && <Separator className="mt-4 bg-border/50" />}
+                    </div>
+                ))}
+            </CardContent>
+        </Card>
+      </div>
+    </div>
+  );
+}

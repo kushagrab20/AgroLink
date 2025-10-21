@@ -6,7 +6,7 @@ import { Landmark, Tractor, Rocket, Users, Store, User, Bot } from 'lucide-react
 import InnovationGarden from '../features/innovation-garden';
 import TrainingAndJobs from '../features/training-and-jobs';
 import MagicalMarketplace from '../features/magical-marketplace';
-import PlaceholderFeature from '../features/placeholder-feature';
+import ProfileDashboard from '../features/profile-dashboard';
 
 export default function Dashboard() {
   const features = [
@@ -49,7 +49,7 @@ export default function Dashboard() {
       title: "My Profile",
       description: "Manage your farm, history, and achievements.",
       icon: <User className="w-10 h-10" />,
-      content: <PlaceholderFeature title="Profile Dashboard" description="Manage your farm, history, and achievements." icon={<User className="w-8 h-8"/>} />,
+      content: <ProfileDashboard />,
       delay: '0.6s',
     },
   ];
