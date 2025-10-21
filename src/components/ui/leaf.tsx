@@ -6,7 +6,7 @@ export const Leaf = ({ className, style }: { className?: string, style?: React.C
   return (
     <div
       className={cn(
-        "animate-float-leaf text-foreground",
+        "animate-float-leaf text-primary",
         className
       )}
       style={style}
