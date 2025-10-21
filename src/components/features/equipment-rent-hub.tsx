@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useTransition } from "react";
+import { useState, useTransition, useMemo } from "react";
 import { DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -13,10 +13,10 @@ import { useToast } from "@/hooks/use-toast";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 import { organizations } from "@/lib/organizations";
 
-const equipmentData: { [key: string]: { name: string; rentPerMonth: number; subsidy: number; } } = {
-    tractor: { name: "Tractor", rentPerMonth: 200, subsidy: 40 },
-    harvester: { name: "Harvester", rentPerMonth: 500, subsidy: 35 },
-    drone: { name: "Farming Drone", rentPerMonth: 150, subsidy: 50 },
+const equipmentData: { [key: string]: { name: string; subsidy: number; } } = {
+    tractor: { name: "Tractor", subsidy: 40 },
+    harvester: { name: "Harvester", subsidy: 35 },
+    drone: { name: "Farming Drone", subsidy: 50 },
 };
 
 const equipmentOrganizations = organizations.filter(org => org.services.includes("Equipment"));
@@ -30,21 +30,30 @@ export default function EquipmentRentHub() {
     const [equipment, setEquipment] = useState("tractor");
     const [duration, setDuration] = useState("1");
     const [durationUnit, setDurationUnit] = useState("months");
-    const [organization, setOrganization] = useState("");
+    const [organizationId, setOrganizationId] = useState("");
 
     const selectedEquipment = equipmentData[equipment];
+    const selectedOrganization = useMemo(() => {
+        return organizations.find(org => org.id === organizationId);
+    }, [organizationId]);
+
+    const rentPerMonth = useMemo(() => {
+        if (!selectedOrganization || !selectedOrganization.rates || !(equipment in selectedOrganization.rates)) return 0;
+        return selectedOrganization.rates[equipment as keyof typeof selectedOrganization.rates] || 0;
+    }, [selectedOrganization, equipment]);
+
 
     const calculateTotal = () => {
-        if (!selectedEquipment || !duration) return 0;
+        if (!rentPerMonth || !duration) return 0;
         const numericDuration = Number(duration);
         let totalMonths = 0;
         if (durationUnit === 'days') totalMonths = numericDuration / 30;
         if (durationUnit === 'months') totalMonths = numericDuration;
         if (durationUnit === 'year') totalMonths = numericDuration * 12;
-        return totalMonths * selectedEquipment.rentPerMonth;
+        return totalMonths * rentPerMonth;
     };
     
-    const dailyRate = selectedEquipment ? (selectedEquipment.rentPerMonth / 30).toFixed(2) : 0;
+    const dailyRate = rentPerMonth ? (rentPerMonth / 30).toFixed(2) : "0.00";
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -53,7 +62,7 @@ export default function EquipmentRentHub() {
 
         const formData = new FormData(event.currentTarget);
         formData.set('equipment', equipment);
-        formData.set('organization', organization);
+        formData.set('organization', organizationId);
 
 
         startTransition(async () => {
@@ -70,6 +79,11 @@ export default function EquipmentRentHub() {
         });
     }
 
+    const availableEquipmentForOrg = useMemo(() => {
+        if (!selectedOrganization) return Object.keys(equipmentData);
+        return Object.keys(equipmentData).filter(eq => selectedOrganization.rates && eq in selectedOrganization.rates);
+    }, [selectedOrganization]);
+
     return (
          <>
             <DialogHeader className="p-6 border-b border-white/10">
@@ -77,7 +91,7 @@ export default function EquipmentRentHub() {
                     <Tractor className="w-8 h-8 text-accent" />
                     <div>
                         <DialogTitle className="text-2xl font-headline text-accent">Equipment Rent Hub</DialogTitle>
-                        <DialogDescription>Select equipment to see rent price, duration, and government subsidy.</DialogDescription>
+                        <DialogDescription>Select an organization and equipment to see rent price, duration, and government subsidy.</DialogDescription>
                     </div>
                 </div>
             </DialogHeader>
@@ -98,17 +112,32 @@ export default function EquipmentRentHub() {
                                 </Alert>
                             )}
                             <div className="space-y-2">
+                                <Label htmlFor="organization">Select Organization</Label>
+                                <Select name="organization" required value={organizationId} onValueChange={setOrganizationId}>
+                                    <SelectTrigger id="organization" className="bg-background/50 border-primary/30">
+                                        <SelectValue placeholder="Select an organization..." />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        {equipmentOrganizations.map(org => (
+                                             <SelectItem key={org.id} value={org.id}>{org.name} - {org.location}</SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                </Select>
+                            </div>
+                            
+                            <div className="space-y-2">
                                 <Label htmlFor="equipment">Select Equipment</Label>
-                                <Select name="equipment" value={equipment} onValueChange={setEquipment} required>
-                                    <SelectTrigger id="equipment" className="bg-background/50 border-primary/30">
+                                <Select name="equipment" value={equipment} onValueChange={setEquipment} required disabled={!organizationId}>
+                                    <SelectTrigger id="equipment" className="bg-background/50 border-primary/30" >
                                         <SelectValue placeholder="Select equipment..." />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        {Object.keys(equipmentData).map(key => (
+                                        {availableEquipmentForOrg.map(key => (
                                              <SelectItem key={key} value={key}>{equipmentData[key].name}</SelectItem>
                                         ))}
                                     </SelectContent>
                                 </Select>
+                                {!organizationId && <p className="text-xs text-muted-foreground">Please select an organization first.</p>}
                             </div>
 
                             <div className="grid grid-cols-2 gap-4">
@@ -130,28 +159,14 @@ export default function EquipmentRentHub() {
                                     </Select>
                                 </div>
                             </div>
-                            
-                            <div className="space-y-2">
-                                <Label htmlFor="organization">Select Organization</Label>
-                                <Select name="organization" required value={organization} onValueChange={setOrganization}>
-                                    <SelectTrigger id="organization" className="bg-background/50 border-primary/30">
-                                        <SelectValue placeholder="Select an organization..." />
-                                    </SelectTrigger>
-                                    <SelectContent>
-                                        {equipmentOrganizations.map(org => (
-                                             <SelectItem key={org.id} value={org.id}>{org.name} - {org.location}</SelectItem>
-                                        ))}
-                                    </SelectContent>
-                                </Select>
-                            </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-                                <InfoBox icon={<CircleDollarSign/>} title="Total Rent" value={`₹${calculateTotal().toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} />
-                                <InfoBox icon={<Percent/>} title="Govt. Subsidy" value={`${selectedEquipment.subsidy}%`} />
-                                <InfoBox icon={<CalendarDays/>} title="Daily Rate" value={`₹${dailyRate}/day`} />
+                                <InfoBox icon={<CircleDollarSign/>} title="Total Rent" value={organizationId ? `₹${calculateTotal().toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : 'N/A'} />
+                                <InfoBox icon={<Percent/>} title="Govt. Subsidy" value={organizationId ? `${selectedEquipment.subsidy}%` : 'N/A'} />
+                                <InfoBox icon={<CalendarDays/>} title="Daily Rate" value={organizationId ? `₹${dailyRate}/day` : 'N/A'} />
                             </div>
 
-                            <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending || !equipment || !duration}>
+                            <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending || !equipment || !duration || !organizationId}>
                                 {isPending ? "Submitting..." : "Rent Equipment"}
                             </Button>
                         </CardContent>
