@@ -2,7 +2,7 @@ import type {Metadata} from 'next';
 import './globals.css';
 import { Toaster } from "@/components/ui/toaster"
 import { FirebaseClientProvider } from '@/firebase';
-import AnonymousSignIn from '@/components/auth/anonymous-sign-in';
+import AuthProvider from '@/components/auth/auth-provider';
 
 export const metadata: Metadata = {
   title: 'AgroLink: The Pop-Up Farmverse',
@@ -23,8 +23,9 @@ export default function RootLayout({
       </head>
       <body className="font-body antialiased bg-background text-foreground">
         <FirebaseClientProvider>
-          <AnonymousSignIn />
-          {children}
+          <AuthProvider>
+            {children}
+          </AuthProvider>
         </FirebaseClientProvider>
         <Toaster />
       </body>

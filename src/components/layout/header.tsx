@@ -1,9 +1,45 @@
-import { Leaf, Sprout } from 'lucide-react';
+"use client";
+
+import { Leaf, Sprout, LogIn, LogOut, User as UserIcon } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { useUser } from '@/firebase';
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuLabel,
+  DropdownMenuSeparator,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
+import { signOut, getAuth } from 'firebase/auth';
+import { useToast } from '@/hooks/use-toast';
+import { Dialog, DialogTrigger } from '../ui/dialog';
+import AuthDialog from '../auth/auth-dialog';
+import DashboardCard from '../dashboard/dashboard-card';
+import ProfileDashboard from '../features/profile-dashboard';
 
 export default function Header() {
+  const { user, isUserLoading } = useUser();
+  const { toast } = useToast();
+
+  const handleLogout = async () => {
+    try {
+      await signOut(getAuth());
+      toast({
+        title: "Logged Out",
+        description: "You have been successfully logged out.",
+      });
+    } catch (error) {
+      toast({
+        variant: "destructive",
+        title: "Logout Failed",
+        description: "An error occurred while logging out.",
+      });
+    }
+  };
+
   return (
-    <header className="absolute top-0 left-0 right-0 p-4 md:p-6 flex justify-between items-center w-full">
+    <header className="absolute top-0 left-0 right-0 p-4 md:p-6 flex justify-between items-center w-full z-30">
       <div className="flex items-center gap-3">
         <Leaf className="w-8 h-8 text-primary" />
         <h1 className="text-2xl md:text-3xl font-headline font-bold text-primary animate-glow">
@@ -11,11 +47,50 @@ export default function Header() {
         </h1>
         <p className="hidden md:block text-sm text-primary/80 font-body">The Pop-Up Farmverse</p>
       </div>
-      <Avatar>
-        <AvatarFallback className="bg-primary/20 text-primary font-bold">
-            <Sprout />
-        </AvatarFallback>
-      </Avatar>
+      <Dialog>
+        <DropdownMenu>
+          <DropdownMenuTrigger asChild>
+            <Avatar className="cursor-pointer">
+              <AvatarFallback className="bg-primary/20 text-primary font-bold">
+                {isUserLoading ? <Sprout className="animate-spin" /> : <UserIcon />}
+              </AvatarFallback>
+            </Avatar>
+          </DropdownMenuTrigger>
+          <DropdownMenuContent className="w-56" align="end">
+            {user && !user.isAnonymous && (
+              <>
+                <DropdownMenuLabel className='truncate'>
+                  {user.email}
+                </DropdownMenuLabel>
+                <DropdownMenuSeparator />
+              </>
+            )}
+            <DialogTrigger asChild>
+              <DropdownMenuItem>
+                <UserIcon className="mr-2 h-4 w-4" />
+                <span>My Profile</span>
+              </DropdownMenuItem>
+            </DialogTrigger>
+            
+            {user?.isAnonymous ? (
+              <DialogTrigger asChild>
+                 <DropdownMenuItem>
+                    <LogIn className="mr-2 h-4 w-4" />
+                    <span>Login/Register</span>
+                </DropdownMenuItem>
+              </DialogTrigger>
+            ) : (
+              <DropdownMenuItem onClick={handleLogout}>
+                <LogOut className="mr-2 h-4 w-4" />
+                <span>Logout</span>
+              </DropdownMenuItem>
+            )}
+          </DropdownMenuContent>
+        </DropdownMenu>
+
+        {/* The Dialog Content depends on the user's auth state */}
+        {user?.isAnonymous ? <AuthDialog /> : <ProfileDashboard />}
+      </Dialog>
     </header>
   );
 }

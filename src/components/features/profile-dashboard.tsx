@@ -1,19 +1,12 @@
 "use client";
 
-import { DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
+import { DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { User, Sprout, Tractor, Star, HandCoins, History } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '../ui/separator';
-
-const user = {
-    name: 'Ramesh Patel',
-    location: 'Nashik, Maharashtra',
-    avatar: 'https://picsum.photos/seed/farmer/100/100',
-    farmSize: '15 Acres',
-    primaryCrops: ['Grapes', 'Onions', 'Tomatoes'],
-};
+import { useUser } from '@/firebase';
 
 const achievements = [
     { icon: <HandCoins className="w-4 h-4"/>, label: 'First Loan Approved' },
@@ -29,8 +22,20 @@ const recentActivity = [
 ];
 
 export default function ProfileDashboard() {
+  const { user } = useUser();
+
+  const profile = {
+    name: user?.isAnonymous ? 'Anonymous Farmer' : (user?.displayName || user?.email?.split('@')[0] || 'New Farmer'),
+    email: user?.email || 'No email set',
+    location: 'Nashik, Maharashtra',
+    avatar: `https://picsum.photos/seed/${user?.uid || 'default'}/100/100`,
+    farmSize: '15 Acres',
+    primaryCrops: ['Grapes', 'Onions', 'Tomatoes'],
+};
+
   return (
-    <div className="max-h-[85vh] h-full flex flex-col">
+    <DialogContent className="bg-background/80 border-accent text-foreground p-0 max-w-4xl w-[95vw] data-[state=open]:animate-sprout-up backdrop-blur-xl rounded-lg">
+      <div className="max-h-[85vh] h-full flex flex-col">
       <DialogHeader className="p-6 border-b border-white/10 sticky top-0 bg-background/80 backdrop-blur-lg z-20">
         <div className="flex items-center gap-4">
           <User className="w-8 h-8 text-accent" />
@@ -44,12 +49,12 @@ export default function ProfileDashboard() {
         <Card className="bg-card/50 border-primary/20">
             <CardContent className="pt-6 flex items-center gap-4">
                  <Avatar className="w-20 h-20 border-2 border-primary">
-                    <AvatarImage src={user.avatar} alt={user.name} />
+                    <AvatarImage src={profile.avatar} alt={profile.name} />
                     <AvatarFallback><Sprout /></AvatarFallback>
                 </Avatar>
                 <div>
-                    <h2 className="text-2xl font-bold font-headline text-primary">{user.name}</h2>
-                    <p className="text-muted-foreground">{user.location}</p>
+                    <h2 className="text-2xl font-bold font-headline text-primary">{profile.name}</h2>
+                    <p className="text-muted-foreground">{user?.isAnonymous ? 'Anonymous User' : profile.email}</p>
                 </div>
             </CardContent>
         </Card>
@@ -60,10 +65,10 @@ export default function ProfileDashboard() {
                     <CardTitle className="font-headline text-lg text-primary">Farm Overview</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
-                    <p><strong>Farm Size:</strong> {user.farmSize}</p>
+                    <p><strong>Farm Size:</strong> {profile.farmSize}</p>
                     <p><strong>Primary Crops:</strong></p>
                     <div className="flex flex-wrap gap-2">
-                        {user.primaryCrops.map(crop => <Badge key={crop} variant="secondary">{crop}</Badge>)}
+                        {profile.primaryCrops.map(crop => <Badge key={crop} variant="secondary">{crop}</Badge>)}
                     </div>
                 </CardContent>
             </Card>
@@ -109,5 +114,6 @@ export default function ProfileDashboard() {
         </Card>
       </div>
     </div>
+    </DialogContent>
   );
 }
