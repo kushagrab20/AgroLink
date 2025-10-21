@@ -1,3 +1,6 @@
+
+"use client";
+
 import { DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Landmark, HandCoins, Tractor, Building2, GanttChartSquare } from 'lucide-react';
 import SupportCard from './support-card';
@@ -5,30 +8,33 @@ import LoanRequestForm from './loan-request-form';
 import EquipmentRentHub from './equipment-rent-hub';
 import LocalOrganizationsList from './local-organizations-list';
 import TrackingPage from './tracking-page';
+import { useLanguage } from '@/context/language-context';
 
 export default function GovernmentSupport() {
+    const { t } = useLanguage();
+
     const supportFeatures = [
         {
-            title: "Apply for Loan",
-            description: "Get money for your farm.",
+            title: t.governmentHelp.applyLoanTitle,
+            description: t.governmentHelp.applyLoanDescription,
             icon: <HandCoins className="w-12 h-12" />,
             content: <LoanRequestForm />,
         },
         {
-            title: "Rent Cheaper Tools",
-            description: "Use tractors, drones, and harvesters.",
+            title: t.governmentHelp.rentToolsTitle,
+            description: t.governmentHelp.rentToolsDescription,
             icon: <Tractor className="w-12 h-12" />,
             content: <EquipmentRentHub />,
         },
         {
-            title: "Find Local Offices",
-            description: "Find help centers near you.",
+            title: t.governmentHelp.findOfficesTitle,
+            description: t.governmentHelp.findOfficesDescription,
             icon: <Building2 className="w-12 h-12" />,
             content: <LocalOrganizationsList />,
         },
         {
-            title: "Check My Application",
-            description: "See the status of your requests.",
+            title: t.governmentHelp.checkStatusTitle,
+            description: t.governmentHelp.checkStatusDescription,
             icon: <GanttChartSquare className="w-12 h-12" />,
             content: <TrackingPage />,
         },
@@ -40,8 +46,8 @@ export default function GovernmentSupport() {
         <div className="flex items-center gap-4">
           <Landmark className="w-8 h-8 text-accent" />
           <div>
-            <DialogTitle className="text-2xl font-headline text-accent">Government Help Center</DialogTitle>
-            <DialogDescription>Apply for loans and rent cheaper tools from the government.</DialogDescription>
+            <DialogTitle className="text-2xl font-headline text-accent">{t.governmentHelp.dialogTitle}</DialogTitle>
+            <DialogDescription>{t.governmentHelp.dialogDescription}</DialogDescription>
           </div>
         </div>
       </DialogHeader>
@@ -62,3 +68,5 @@ export default function GovernmentSupport() {
     </div>
   );
 }
+
+    

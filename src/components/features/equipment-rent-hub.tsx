@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useTransition, useMemo } from "react";
@@ -13,6 +14,7 @@ import { useToast } from "@/hooks/use-toast";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 import { organizations } from "@/lib/organizations";
 import { useUser } from "@/firebase";
+import { useLanguage } from "@/context/language-context";
 
 const equipmentData: { [key: string]: { name: string; subsidy: number; } } = {
     tractor: { name: "Tractor", subsidy: 40 },
@@ -23,6 +25,7 @@ const equipmentData: { [key: string]: { name: string; subsidy: number; } } = {
 const equipmentOrganizations = organizations.filter(org => org.services.includes("Equipment"));
 
 export default function EquipmentRentHub() {
+    const { t } = useLanguage();
     const [isPending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState<boolean>(false);
@@ -98,8 +101,8 @@ export default function EquipmentRentHub() {
                 <div className="flex items-center gap-4">
                     <Tractor className="w-8 h-8 text-accent" />
                     <div>
-                        <DialogTitle className="text-2xl font-headline text-accent">Rent Cheaper Tools</DialogTitle>
-                        <DialogDescription>Rent farming tools at a lower price with government help.</DialogDescription>
+                        <DialogTitle className="text-2xl font-headline text-accent">{t.forms.rentToolsDialogTitle}</DialogTitle>
+                        <DialogDescription>{t.forms.rentToolsDialogDescription}</DialogDescription>
                     </div>
                 </div>
             </DialogHeader>
@@ -109,21 +112,21 @@ export default function EquipmentRentHub() {
                         <CardContent className="space-y-6 pt-6">
                              {error && (
                                 <Alert variant="destructive">
-                                    <AlertTitle>Could not send</AlertTitle>
+                                    <AlertTitle>{t.forms.error}</AlertTitle>
                                     <AlertDescription>{error}</AlertDescription>
                                 </Alert>
                             )}
                             {success && (
                                 <Alert className="border-green-500/50 bg-green-500/10 text-green-200">
-                                    <AlertTitle className="text-green-400">Success!</AlertTitle>
+                                    <AlertTitle className="text-green-400">{t.forms.success}</AlertTitle>
                                     <AlertDescription>Your rental request has been sent. Check the tracking page for status.</AlertDescription>
                                 </Alert>
                             )}
                             <div className="space-y-2">
-                                <Label htmlFor="organization">Which office is near you?</Label>
+                                <Label htmlFor="organization">{t.forms.officeLabel}</Label>
                                 <Select name="organization" required value={organizationId} onValueChange={setOrganizationId}>
                                     <SelectTrigger id="organization" className="bg-background/50 border-primary/30">
-                                        <SelectValue placeholder="Select an office..." />
+                                        <SelectValue placeholder={t.forms.officePlaceholder} />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {equipmentOrganizations.map(org => (
@@ -134,10 +137,10 @@ export default function EquipmentRentHub() {
                             </div>
                             
                             <div className="space-y-2">
-                                <Label htmlFor="equipment">Which tool do you need?</Label>
+                                <Label htmlFor="equipment">{t.forms.toolLabel}</Label>
                                 <Select name="equipment" value={equipment} onValueChange={setEquipment} required disabled={!organizationId}>
                                     <SelectTrigger id="equipment" className="bg-background/50 border-primary/30" >
-                                        <SelectValue placeholder="Select a tool..." />
+                                        <SelectValue placeholder={t.forms.toolPlaceholder} />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {availableEquipmentForOrg.map(key => (
@@ -150,32 +153,32 @@ export default function EquipmentRentHub() {
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-2">
-                                    <Label htmlFor="duration">For how long?</Label>
+                                    <Label htmlFor="duration">{t.forms.howLongLabel}</Label>
                                     <Input id="duration" name="duration" type="number" placeholder="e.g. 7" required value={duration} onChange={e => setDuration(e.target.value)} className="bg-background/50 border-primary/30" />
                                 </div>
                                 <div className="space-y-2">
-                                    <Label htmlFor="durationUnit">Days or Months?</Label>
+                                    <Label htmlFor="durationUnit">{t.forms.durationUnitLabel}</Label>
                                     <Select name="durationUnit" value={durationUnit} onValueChange={setDurationUnit} required>
                                         <SelectTrigger id="durationUnit" className="bg-background/50 border-primary/30">
                                             <SelectValue/>
                                         </SelectTrigger>
                                         <SelectContent>
-                                            <SelectItem value="days">Days</SelectItem>
-                                            <SelectItem value="months">Months</SelectItem>
-                                            <SelectItem value="year">Year</SelectItem>
+                                            <SelectItem value="days">{t.forms.days}</SelectItem>
+                                            <SelectItem value="months">{t.forms.months}</SelectItem>
+                                            <SelectItem value="year">{t.forms.year}</SelectItem>
                                         </SelectContent>
                                     </Select>
                                 </div>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-                                <InfoBox icon={<CircleDollarSign/>} title="Total Rent" value={organizationId ? `₹${calculateTotal().toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : 'N/A'} />
-                                <InfoBox icon={<Percent/>} title="Govt. Discount" value={organizationId ? `${selectedEquipment.subsidy}%` : 'N/A'} />
-                                <InfoBox icon={<CalendarDays/>} title="Cost Per Day" value={organizationId ? `₹${dailyRate}/day` : 'N/A'} />
+                                <InfoBox icon={<CircleDollarSign/>} title={t.forms.totalRent} value={organizationId ? `₹${calculateTotal().toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : 'N/A'} />
+                                <InfoBox icon={<Percent/>} title={t.forms.govtDiscount} value={organizationId ? `${selectedEquipment.subsidy}%` : 'N/A'} />
+                                <InfoBox icon={<CalendarDays/>} title={t.forms.costPerDay} value={organizationId ? `₹${dailyRate}/day` : 'N/A'} />
                             </div>
 
                             <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending || isUserLoading || !equipment || !duration || !organizationId}>
-                                {isPending ? "Sending..." : "Rent This Tool"}
+                                {isPending ? t.forms.sending : t.forms.rentButton}
                             </Button>
                         </CardContent>
                     </Card>
@@ -191,3 +194,5 @@ const InfoBox = ({ icon, title, value }: { icon: React.ReactNode, title: string,
         <p className="text-2xl font-bold text-accent mt-2">{value}</p>
     </div>
 )
+
+    

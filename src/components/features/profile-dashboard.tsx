@@ -1,3 +1,4 @@
+
 "use client";
 
 import { DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -7,6 +8,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '../ui/separator';
 import { useUser } from '@/firebase';
+import { useLanguage } from '@/context/language-context';
 
 const achievements = [
     { icon: <HandCoins className="w-4 h-4"/>, label: 'First Loan Approved' },
@@ -23,6 +25,7 @@ const recentActivity = [
 
 export default function ProfileDashboard() {
   const { user } = useUser();
+  const { t } = useLanguage();
 
   const profile = {
     name: user?.isAnonymous ? 'Anonymous Farmer' : (user?.displayName || user?.email?.split('@')[0] || 'New Farmer'),
@@ -40,8 +43,8 @@ export default function ProfileDashboard() {
         <div className="flex items-center gap-4">
           <User className="w-8 h-8 text-accent" />
           <div>
-            <DialogTitle className="text-2xl font-headline text-accent">My Profile</DialogTitle>
-            <DialogDescription>Your personal farm dashboard, achievements, and history.</DialogDescription>
+            <DialogTitle className="text-2xl font-headline text-accent">{t.myProfile.dialogTitle}</DialogTitle>
+            <DialogDescription>{t.myProfile.dialogDescription}</DialogDescription>
           </div>
         </div>
       </DialogHeader>
@@ -62,7 +65,7 @@ export default function ProfileDashboard() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <Card className="bg-card/50 border-primary/20">
                 <CardHeader>
-                    <CardTitle className="font-headline text-lg text-primary">Farm Overview</CardTitle>
+                    <CardTitle className="font-headline text-lg text-primary">{t.myProfile.farmOverview}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-2">
                     <p><strong>Farm Size:</strong> {profile.farmSize}</p>
@@ -74,7 +77,7 @@ export default function ProfileDashboard() {
             </Card>
              <Card className="bg-card/50 border-primary/20">
                 <CardHeader>
-                    <CardTitle className="font-headline text-lg text-primary">Achievements</CardTitle>
+                    <CardTitle className="font-headline text-lg text-primary">{t.myProfile.achievements}</CardTitle>
                 </CardHeader>
                 <CardContent className="space-y-3">
                     {achievements.map((ach, i) => (
@@ -89,7 +92,7 @@ export default function ProfileDashboard() {
 
         <Card className="bg-card/50 border-primary/20">
             <CardHeader>
-                <CardTitle className="font-headline text-lg text-primary flex items-center gap-2"><History className="w-5 h-5"/>Recent Activity</CardTitle>
+                <CardTitle className="font-headline text-lg text-primary flex items-center gap-2"><History className="w-5 h-5"/>{t.myProfile.recentActivity}</CardTitle>
             </CardHeader>
             <CardContent className="space-y-4">
                 {recentActivity.map((activity, index) => (
@@ -117,3 +120,5 @@ export default function ProfileDashboard() {
     </DialogContent>
   );
 }
+
+    

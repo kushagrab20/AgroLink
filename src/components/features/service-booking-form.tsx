@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useTransition, useMemo } from "react";
@@ -17,6 +18,7 @@ import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 import { organizations } from "@/lib/organizations";
 import { cn } from "@/lib/utils";
 import { useUser } from "@/firebase";
+import { useLanguage } from "@/context/language-context";
 
 const serviceOrganizations = organizations.filter(org => org.services.includes("Booking"));
 
@@ -27,6 +29,7 @@ const servicePlans: { [key: string]: { name: string; pricePerAcre: number; featu
 };
 
 export default function ServiceBookingForm() {
+    const { t } = useLanguage();
     const [isPending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState<boolean>(false);
@@ -87,8 +90,8 @@ export default function ServiceBookingForm() {
                 <div className="flex items-center gap-4">
                     <Wrench className="w-8 h-8 text-accent" />
                     <div>
-                        <DialogTitle className="text-2xl font-headline text-accent">Book a Farming Service</DialogTitle>
-                        <DialogDescription>Fill the form to book a service from a local helper.</DialogDescription>
+                        <DialogTitle className="text-2xl font-headline text-accent">{t.forms.bookServiceDialogTitle}</DialogTitle>
+                        <DialogDescription>{t.forms.bookServiceDialogDescription}</DialogDescription>
                     </div>
                 </div>
             </DialogHeader>
@@ -98,32 +101,32 @@ export default function ServiceBookingForm() {
                         <CardContent className="space-y-6 pt-6">
                              {error && (
                                 <Alert variant="destructive">
-                                    <AlertTitle>Booking Failed</AlertTitle>
+                                    <AlertTitle>{t.forms.error}</AlertTitle>
                                     <AlertDescription>{error}</AlertDescription>
                                 </Alert>
                             )}
                             {success && (
                                 <Alert className="border-green-500/50 bg-green-500/10 text-green-200">
-                                    <AlertTitle className="text-green-400">Success!</AlertTitle>
+                                    <AlertTitle className="text-green-400">{t.forms.success}</AlertTitle>
                                     <AlertDescription>Your booking is confirmed. The provider will contact you shortly.</AlertDescription>
                                 </Alert>
                             )}
                             <div className="space-y-2">
-                                <Label htmlFor="service">What service do you need?</Label>
+                                <Label htmlFor="service">{t.forms.serviceLabel}</Label>
                                 <Select name="service" required value={service} onValueChange={setService}>
                                     <SelectTrigger id="service" className="bg-background/50 border-primary/30">
-                                        <SelectValue placeholder="Select a service..." />
+                                        <SelectValue placeholder={t.forms.servicePlaceholder} />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="plowing">Plowing & Tilling</SelectItem>
-                                        <SelectItem value="harvesting">Harvesting</SelectItem>
-                                        <SelectItem value="spraying">Pesticide Spraying</SelectItem>
+                                        <SelectItem value="plowing">{t.forms.plowing}</SelectItem>
+                                        <SelectItem value="harvesting">{t.forms.harvesting}</SelectItem>
+                                        <SelectItem value="spraying">{t.forms.spraying}</SelectItem>
                                     </SelectContent>
                                 </Select>
                             </div>
                             
                             <div className="space-y-2">
-                                <Label>Select a Plan</Label>
+                                <Label>{t.forms.planLabel}</Label>
                                 <div className="grid grid-cols-3 gap-2">
                                     {Object.keys(servicePlans).map((planKey) => (
                                         <Button
@@ -153,11 +156,11 @@ export default function ServiceBookingForm() {
 
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-2">
-                                    <Label htmlFor="area">Area (in Acres)</Label>
-                                    <Input id="area" name="area" type="number" placeholder="e.g., 5" required value={area} onChange={(e) => setArea(e.target.value)} className="bg-background/50 border-primary/30" />
+                                    <Label htmlFor="area">{t.forms.areaLabel}</Label>
+                                    <Input id="area" name="area" type="number" placeholder={t.forms.areaPlaceholder} required value={area} onChange={(e) => setArea(e.target.value)} className="bg-background/50 border-primary/30" />
                                 </div>
                                 <div className="space-y-2">
-                                    <Label htmlFor="date">Preferred Date</Label>
+                                    <Label htmlFor="date">{t.forms.dateLabel}</Label>
                                     <Popover>
                                         <PopoverTrigger asChild>
                                         <Button
@@ -168,7 +171,7 @@ export default function ServiceBookingForm() {
                                             )}
                                         >
                                             <CalendarIcon className="mr-2 h-4 w-4" />
-                                            {date ? format(date, "PPP") : <span>Pick a date</span>}
+                                            {date ? format(date, "PPP") : <span>{t.forms.datePlaceholder}</span>}
                                         </Button>
                                         </PopoverTrigger>
                                         <PopoverContent className="w-auto p-0">
@@ -183,10 +186,10 @@ export default function ServiceBookingForm() {
                                 </div>
                             </div>
                              <div className="space-y-2">
-                                <Label htmlFor="organization">Which helper is near you?</Label>
+                                <Label htmlFor="organization">{t.forms.helperLabel}</Label>
                                 <Select name="organization" required value={organization} onValueChange={setOrganization}>
                                     <SelectTrigger id="organization" className="bg-background/50 border-primary/30">
-                                        <SelectValue placeholder="Select a helper..." />
+                                        <SelectValue placeholder={t.forms.helperPlaceholder} />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {serviceOrganizations.map(org => (
@@ -197,11 +200,11 @@ export default function ServiceBookingForm() {
                             </div>
 
                              <div className="grid grid-cols-1 gap-4 text-center">
-                                <InfoBox icon={<CircleDollarSign/>} title="Estimated Total Cost" value={`₹${totalCost.toLocaleString()}`} isAccent/>
+                                <InfoBox icon={<CircleDollarSign/>} title={t.forms.estimatedCost} value={`₹${totalCost.toLocaleString()}`} isAccent/>
                             </div>
 
                             <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending || isUserLoading || !service || !area || !date || !organization}>
-                                {isPending ? "Booking..." : "Book Service"}
+                                {isPending ? t.forms.booking : t.forms.bookButton}
                             </Button>
                         </CardContent>
                     </form>
@@ -217,3 +220,5 @@ const InfoBox = ({ icon, title, value, isAccent }: { icon: React.ReactNode, titl
         <p className={cn("text-2xl font-bold mt-2", isAccent ? "text-accent" : "text-foreground")}>{value}</p>
     </div>
 );
+
+    

@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -12,20 +13,22 @@ import WaterUseAdvisor from './water-use-advisor';
 import ChatAssistant from './chat-assistant';
 import { cn } from '@/lib/utils';
 import { Button } from '../ui/button';
-
-const features = [
-  { id: 'crop-doctor', title: 'Crop Doctor', icon: <Leaf className="w-6 h-6" />, component: <CropDoctor /> },
-  { id: 'fertilizer-calculator', title: 'Fertilizer Calculator', icon: <TestTube className="w-6 h-6" />, component: <FertilizerCalculator /> },
-  { id: 'weather-forecast', title: 'Weather Forecast', icon: <Cloud className="w-6 h-6" />, component: <WeatherForecast /> },
-  { id: 'mandi-prices', title: 'Mandi Prices', icon: <Tag className="w-6 h-6" />, component: <MandiPrices /> },
-  { id: 'soil-health', title: 'Soil Health Guide', icon: <Layers className="w-6 h-6" />, component: <SoilHealthGuide /> },
-  { id: 'water-advisor', title: 'Water Advisor', icon: <Droplets className="w-6 h-6" />, component: <WaterUseAdvisor /> },
-  { id: 'chat-assistant', title: 'Chat Assistant', icon: <MessageSquare className="w-6 h-6" />, component: <ChatAssistant /> },
-];
+import { useLanguage } from '@/context/language-context';
 
 export default function AiAgroAssistant() {
+  const { t } = useLanguage();
   const [activeFeature, setActiveFeature] = useState('crop-doctor');
   const [isNewsVisible, setIsNewsVisible] = useState(true);
+  
+  const features = [
+    { id: 'crop-doctor', title: t.aiAssistant.featureCropDoctor, icon: <Leaf className="w-6 h-6" />, component: <CropDoctor /> },
+    { id: 'fertilizer-calculator', title: t.aiAssistant.featureFertilizerCalculator, icon: <TestTube className="w-6 h-6" />, component: <FertilizerCalculator /> },
+    { id: 'weather-forecast', title: t.aiAssistant.featureWeatherForecast, icon: <Cloud className="w-6 h-6" />, component: <WeatherForecast /> },
+    { id: 'mandi-prices', title: t.aiAssistant.featureMandiPrices, icon: <Tag className="w-6 h-6" />, component: <MandiPrices /> },
+    { id: 'soil-health', title: t.aiAssistant.featureSoilHealth, icon: <Layers className="w-6 h-6" />, component: <SoilHealthGuide /> },
+    { id: 'water-advisor', title: t.aiAssistant.featureWaterAdvisor, icon: <Droplets className="w-6 h-6" />, component: <WaterUseAdvisor /> },
+    { id: 'chat-assistant', title: t.aiAssistant.featureChatAssistant, icon: <MessageSquare className="w-6 h-6" />, component: <ChatAssistant /> },
+  ];
 
   const ActiveComponent = features.find(f => f.id === activeFeature)?.component || null;
   const activeTitle = features.find(f => f.id === activeFeature)?.title;
@@ -36,8 +39,8 @@ export default function AiAgroAssistant() {
         <div className="flex items-center gap-4">
           <Bot className="w-8 h-8 text-accent" />
           <div>
-            <DialogTitle className="text-2xl font-headline text-accent">KrishiBot - AI Agro Assistant</DialogTitle>
-            <DialogDescription>Your smart farming companion. Currently viewing: {activeTitle}</DialogDescription>
+            <DialogTitle className="text-2xl font-headline text-accent">{t.aiAssistant.dialogTitle}</DialogTitle>
+            <DialogDescription>{t.aiAssistant.dialogDescription} {activeTitle}</DialogDescription>
           </div>
         </div>
       </DialogHeader>
@@ -84,13 +87,13 @@ export default function AiAgroAssistant() {
            {isNewsVisible && (
             <div className="absolute bottom-4 right-4 w-full max-w-sm p-4 bg-background/80 backdrop-blur-md rounded-lg border border-primary/20 shadow-lg animate-sprout-up">
               <div className="flex justify-between items-center mb-2">
-                <h4 className="font-headline text-primary font-semibold">AI News Board</h4>
+                <h4 className="font-headline text-primary font-semibold">{t.aiAssistant.newsBoardTitle}</h4>
                 <Button variant="ghost" size="icon" className="h-6 w-6" onClick={() => setIsNewsVisible(false)}>
                   <X className="w-4 h-4" />
                 </Button>
               </div>
               <p className="text-sm text-foreground/80">
-                <span className="font-bold text-accent">[Live]</span> Tomato prices expected to rise by 15% next week due to weather conditions.
+                {t.aiAssistant.newsBoardContent}
               </p>
             </div>
           )}
@@ -99,3 +102,5 @@ export default function AiAgroAssistant() {
     </div>
   );
 }
+
+    

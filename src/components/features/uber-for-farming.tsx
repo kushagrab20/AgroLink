@@ -1,20 +1,26 @@
+
+"use client";
+
 import { DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
 import { Tractor, Wrench, Building2 } from 'lucide-react';
 import SupportCard from './support-card';
 import ServiceBookingForm from './service-booking-form';
 import FindLocalServices from './find-local-services';
+import { useLanguage } from '@/context/language-context';
 
 export default function UberForFarming() {
+    const { t } = useLanguage();
+
     const serviceFeatures = [
         {
-            title: "Book a Service",
-            description: "Schedule plowing, harvesting, or drone services.",
+            title: t.rentServices.bookServiceTitle,
+            description: t.rentServices.bookServiceDescription,
             icon: <Wrench className="w-12 h-12" />,
             content: <ServiceBookingForm />,
         },
         {
-            title: "Find Local Helpers",
-            description: "Discover groups providing services near you.",
+            title: t.rentServices.findHelpersTitle,
+            description: t.rentServices.findHelpersDescription,
             icon: <Building2 className="w-12 h-12" />,
             content: <FindLocalServices />,
         },
@@ -26,8 +32,8 @@ export default function UberForFarming() {
         <div className="flex items-center gap-4">
           <Tractor className="w-8 h-8 text-accent" />
           <div>
-            <DialogTitle className="text-2xl font-headline text-accent">Rent Tractors & Services</DialogTitle>
-            <DialogDescription>Book on-demand farming services from local self-help groups and organizations.</DialogDescription>
+            <DialogTitle className="text-2xl font-headline text-accent">{t.rentServices.dialogTitle}</DialogTitle>
+            <DialogDescription>{t.rentServices.dialogDescription}</DialogDescription>
           </div>
         </div>
       </DialogHeader>
@@ -48,3 +54,5 @@ export default function UberForFarming() {
     </div>
   );
 }
+
+    

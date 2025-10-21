@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useTransition } from "react";
@@ -13,10 +14,12 @@ import { submitLoanRequestAction } from "@/app/actions";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 import { organizations } from "@/lib/organizations";
 import { useUser } from "@/firebase";
+import { useLanguage } from "@/context/language-context";
 
 const loanOrganizations = organizations.filter(org => org.services.includes("Loans"));
 
 export default function LoanRequestForm() {
+    const { t } = useLanguage();
     const [isPending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState<boolean>(false);
@@ -69,8 +72,8 @@ export default function LoanRequestForm() {
                 <div className="flex items-center gap-4">
                     <HandCoins className="w-8 h-8 text-accent" />
                     <div>
-                        <DialogTitle className="text-2xl font-headline text-accent">Apply for a Loan</DialogTitle>
-                        <DialogDescription>Fill this form to get money for your farm.</DialogDescription>
+                        <DialogTitle className="text-2xl font-headline text-accent">{t.forms.loanRequestTitle}</DialogTitle>
+                        <DialogDescription>{t.forms.loanRequestDescription}</DialogDescription>
                     </div>
                 </div>
             </DialogHeader>
@@ -80,46 +83,46 @@ export default function LoanRequestForm() {
                         <CardContent className="space-y-6 pt-6">
                              {error && (
                                 <Alert variant="destructive">
-                                    <AlertTitle>Could not send</AlertTitle>
+                                    <AlertTitle>{t.forms.error}</AlertTitle>
                                     <AlertDescription>{error}</AlertDescription>
                                 </Alert>
                             )}
                             {success && (
                                 <Alert className="border-green-500/50 bg-green-500/10 text-green-200">
-                                    <AlertTitle className="text-green-400">Success!</AlertTitle>
+                                    <AlertTitle className="text-green-400">{t.forms.success}</AlertTitle>
                                     <AlertDescription>Your application has been sent. Check the status on the tracking page.</AlertDescription>
                                 </Alert>
                             )}
                             <div className="space-y-2">
-                                <Label htmlFor="purpose">Why do you need a loan?</Label>
+                                <Label htmlFor="purpose">{t.forms.loanPurposeLabel}</Label>
                                 <Select name="purpose" required value={purpose} onValueChange={setPurpose}>
                                     <SelectTrigger id="purpose" className="bg-background/50 border-primary/30">
-                                        <SelectValue placeholder="Select a reason..." />
+                                        <SelectValue placeholder={t.forms.loanPurposePlaceholder} />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="crop">For crops</SelectItem>
-                                        <SelectItem value="tractor">To buy a tractor</SelectItem>
-                                        <SelectItem value="seeds">For seeds & fertilizers</SelectItem>
-                                        <SelectItem value="irrigation">For water system</SelectItem>
-                                        <SelectItem value="other">Other reason</SelectItem>
+                                        <SelectItem value="crop">{t.forms.purposeCrop}</SelectItem>
+                                        <SelectItem value="tractor">{t.forms.purposeTractor}</SelectItem>
+                                        <SelectItem value="seeds">{t.forms.purposeSeeds}</SelectItem>
+                                        <SelectItem value="irrigation">{t.forms.purposeIrrigation}</SelectItem>
+                                        <SelectItem value="other">{t.forms.purposeOther}</SelectItem>
                                     </SelectContent>
                                 </Select>
                             </div>
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-2">
-                                    <Label htmlFor="amount">How much money? (₹)</Label>
-                                    <Input id="amount" name="amount" type="number" placeholder="e.g., 50000" required value={amount} onChange={(e) => setAmount(e.target.value)} className="bg-background/50 border-primary/30" />
+                                    <Label htmlFor="amount">{t.forms.amountLabel}</Label>
+                                    <Input id="amount" name="amount" type="number" placeholder={t.forms.amountPlaceholder} required value={amount} onChange={(e) => setAmount(e.target.value)} className="bg-background/50 border-primary/30" />
                                 </div>
                                 <div className="space-y-2">
-                                    <Label htmlFor="duration">For how many months?</Label>
-                                    <Input id="duration" name="duration" type="number" placeholder="e.g., 24" required value={duration} onChange={(e) => setDuration(e.target.value)} className="bg-background/50 border-primary/30" />
+                                    <Label htmlFor="duration">{t.forms.durationLabel}</Label>
+                                    <Input id="duration" name="duration" type="number" placeholder={t.forms.durationPlaceholder} required value={duration} onChange={(e) => setDuration(e.target.value)} className="bg-background/50 border-primary/30" />
                                 </div>
                             </div>
                              <div className="space-y-2">
-                                <Label htmlFor="organization">Which office is near you?</Label>
+                                <Label htmlFor="organization">{t.forms.officeLabel}</Label>
                                 <Select name="organization" required value={organization} onValueChange={setOrganization}>
                                     <SelectTrigger id="organization" className="bg-background/50 border-primary/30">
-                                        <SelectValue placeholder="Select an office..." />
+                                        <SelectValue placeholder={t.forms.officePlaceholder} />
                                     </SelectTrigger>
                                     <SelectContent>
                                         {loanOrganizations.map(org => (
@@ -129,7 +132,7 @@ export default function LoanRequestForm() {
                                 </Select>
                             </div>
                             <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending || isUserLoading}>
-                                {isPending ? "Sending..." : "Apply for Loan"}
+                                {isPending ? t.forms.sending : t.forms.applyButton}
                             </Button>
                         </CardContent>
                     </form>
@@ -138,3 +141,5 @@ export default function LoanRequestForm() {
         </>
     );
 }
+
+    
