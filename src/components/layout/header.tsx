@@ -21,11 +21,13 @@ import { Dialog, DialogTrigger } from '../ui/dialog';
 import AuthDialog from '../auth/auth-dialog';
 import ProfileDashboard from '../features/profile-dashboard';
 import { useTheme } from 'next-themes';
+import { useLanguage } from '@/context/language-context';
 
 export default function Header() {
   const { user, isUserLoading } = useUser();
   const { toast } = useToast();
   const { setTheme } = useTheme();
+  const { setLanguage } = useLanguage();
 
   const handleLogout = async () => {
     try {
@@ -112,10 +114,10 @@ export default function Header() {
                 </DropdownMenuSubTrigger>
                 <DropdownMenuPortal>
                     <DropdownMenuSubContent className="bg-background/80 backdrop-blur-md border-accent/50">
-                        <DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => setLanguage('en')}>
                             <span>English</span>
                         </DropdownMenuItem>
-                        <DropdownMenuItem>
+                        <DropdownMenuItem onClick={() => setLanguage('hi')}>
                             <span>हिंदी</span>
                         </DropdownMenuItem>
                     </DropdownMenuSubContent>

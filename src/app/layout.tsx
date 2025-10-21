@@ -5,6 +5,7 @@ import { FirebaseClientProvider } from '@/firebase';
 import AuthProvider from '@/components/auth/auth-provider';
 import { cn } from '@/lib/utils';
 import { ThemeProvider } from '@/components/theme-provider';
+import { LanguageProvider } from '@/context/language-context';
 
 export const metadata: Metadata = {
   title: 'AgroLink: The Pop-Up Farmverse',
@@ -33,11 +34,13 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
-          <FirebaseClientProvider>
-            <AuthProvider>
-              {children}
-            </AuthProvider>
-          </FirebaseClientProvider>
+          <LanguageProvider>
+            <FirebaseClientProvider>
+              <AuthProvider>
+                {children}
+              </AuthProvider>
+            </FirebaseClientProvider>
+          </LanguageProvider>
           <Toaster />
         </ThemeProvider>
       </body>
