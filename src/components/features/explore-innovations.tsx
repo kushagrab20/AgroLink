@@ -16,8 +16,8 @@ export default function ExploreInnovations() {
                             <Image
                                 src={item.imageUrl}
                                 alt={item.title}
-                                layout="fill"
-                                objectFit="cover"
+                                fill
+                                className="object-cover"
                             />
                             <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
                             <div className="absolute bottom-4 left-4">
