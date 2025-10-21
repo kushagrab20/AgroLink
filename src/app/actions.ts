@@ -2,9 +2,11 @@
 
 import { diagnoseCropDisease } from "@/ai/flows/crop-doctor-disease-diagnosis";
 import type { DiagnoseCropDiseaseInput } from "@/ai/flows/crop-doctor-disease-diagnosis";
+import { calculateFertilizer } from "@/ai/flows/fertilizer-calculator";
+import type { FertilizerCalculatorInput } from "@/ai/flows/fertilizer-calculator";
 import { z } from "zod";
 
-const ActionInputSchema = z.object({
+const DiagnoseActionInputSchema = z.object({
   photoDataUri: z.string().min(1, { message: "Photo is required." }),
   description: z.string(),
 });
@@ -15,7 +17,7 @@ export async function diagnoseCropDiseaseAction(formData: FormData) {
     description: formData.get('description'),
   };
 
-  const validation = ActionInputSchema.safeParse(rawInput);
+  const validation = DiagnoseActionInputSchema.safeParse(rawInput);
 
   if (!validation.success) {
     return { error: "Invalid input.", details: validation.error.format() };
@@ -30,4 +32,34 @@ export async function diagnoseCropDiseaseAction(formData: FormData) {
     console.error(e);
     return { error: "An unexpected error occurred during diagnosis." };
   }
+}
+
+const FertilizerActionInputSchema = z.object({
+    landArea: z.coerce.number().min(0.1, { message: "Land area is required." }),
+    areaUnit: z.enum(['acres', 'hectares']),
+    cropType: z.string().min(1, { message: "Crop type is required." }),
+});
+
+export async function calculateFertilizerAction(formData: FormData) {
+    const rawInput = {
+        landArea: formData.get('landArea'),
+        areaUnit: formData.get('areaUnit'),
+        cropType: formData.get('cropType'),
+    };
+
+    const validation = FertilizerActionInputSchema.safeParse(rawInput);
+
+    if (!validation.success) {
+        return { error: "Invalid input.", details: validation.error.format() };
+    }
+
+    const input: FertilizerCalculatorInput = validation.data;
+
+    try {
+        const result = await calculateFertilizer(input);
+        return { data: result };
+    } catch (e) {
+        console.error(e);
+        return { error: "An unexpected error occurred during calculation." };
+    }
 }

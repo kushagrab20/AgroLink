@@ -2,3 +2,4 @@ import { config } from 'dotenv';
 config();
 
 import '@/ai/flows/crop-doctor-disease-diagnosis.ts';
+import '@/ai/flows/fertilizer-calculator.ts';
