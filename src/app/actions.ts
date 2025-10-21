@@ -16,7 +16,7 @@ import { askChatAssistant } from "@/ai/flows/chat-assistant";
 import type { ChatAssistantInput } from "@/ai/flows/chat-assistant";
 import { z } from "zod";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
-import { initializeFirebase } from "@/firebase";
+import { initializeFirebase } from "@/firebase/server-init";
 
 const DiagnoseActionInputSchema = z.object({
   photoDataUri: z.string().min(1, { message: "Photo is required." }),

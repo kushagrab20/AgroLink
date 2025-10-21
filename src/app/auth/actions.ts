@@ -1,7 +1,7 @@
 "use server";
 
 import { z } from 'zod';
-import { initializeFirebase } from '@/firebase';
+import { initializeFirebase } from '@/firebase/server-init';
 import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from 'firebase/auth';
 
 const emailSchema = z.string().email({ message: "Invalid email address." });
