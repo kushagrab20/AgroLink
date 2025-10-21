@@ -1,18 +1,67 @@
 "use client";
 
+import { useState, useTransition } from "react";
 import { DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Tractor, Percent, CalendarDays, CircleDollarSign } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
+import { Label } from "@/components/ui/label";
+import { Input } from "@/components/ui/input";
+import { rentEquipmentAction } from "@/app/actions";
+import { useToast } from "@/hooks/use-toast";
+import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 
-const equipmentData = {
-    tractor: { rent: 1200, subsidy: 40 },
-    harvester: { rent: 2500, subsidy: 35 },
-    drone: { rent: 800, subsidy: 50 },
+const equipmentData: { [key: string]: { name: string; rent: number; subsidy: number; } } = {
+    tractor: { name: "Tractor", rent: 1000, subsidy: 40 },
+    harvester: { name: "Harvester", rent: 2500, subsidy: 35 },
+    drone: { name: "Farming Drone", rent: 800, subsidy: 50 },
 };
 
 export default function EquipmentRentHub() {
+    const [isPending, startTransition] = useTransition();
+    const [error, setError] = useState<string | null>(null);
+    const [success, setSuccess] = useState<boolean>(false);
+    const { toast } = useToast();
+
+    const [equipment, setEquipment] = useState("tractor");
+    const [duration, setDuration] = useState("7");
+    const [durationUnit, setDurationUnit] = useState("months");
+
+    const selectedEquipment = equipmentData[equipment];
+
+    const calculateTotal = () => {
+        if (!selectedEquipment || !duration) return 0;
+        const numericDuration = Number(duration);
+        let days = 0;
+        if (durationUnit === 'days') days = numericDuration;
+        if (durationUnit === 'months') days = numericDuration * 30;
+        if (durationUnit === 'year') days = numericDuration * 365;
+        return days * selectedEquipment.rent;
+    };
+
+    const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
+        event.preventDefault();
+        setError(null);
+        setSuccess(false);
+
+        const formData = new FormData(event.currentTarget);
+        formData.append('equipment', equipment);
+
+        startTransition(async () => {
+            const response = await rentEquipmentAction(formData);
+            if (response.error) {
+                setError(response.error);
+            } else {
+                setSuccess(true);
+                toast({
+                    title: "Rental Request Submitted!",
+                    description: `${selectedEquipment.name} has been requested for ${duration} ${durationUnit}.`,
+                });
+            }
+        });
+    }
+
     return (
          <>
             <DialogHeader className="p-6 border-b border-white/10">
@@ -25,30 +74,67 @@ export default function EquipmentRentHub() {
                 </div>
             </DialogHeader>
             <div className="p-6">
-                <Card className="bg-card/50 border-primary/20">
-                    <CardContent className="space-y-6 pt-6">
-                        <div className="space-y-2">
-                            <label htmlFor="equipment">Select Equipment</label>
-                            <Select>
-                                <SelectTrigger id="equipment" className="bg-background/50 border-primary/30">
-                                    <SelectValue placeholder="Select equipment..." />
-                                </SelectTrigger>
-                                <SelectContent>
-                                    <SelectItem value="tractor">Tractor</SelectItem>
-                                    <SelectItem value="harvester">Harvester</SelectItem>
-                                    <SelectItem value="drone">Farming Drone</SelectItem>
-                                </SelectContent>
-                            </Select>
-                        </div>
-                        <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-                            <InfoBox icon={<CircleDollarSign/>} title="Rent Price" value="₹1,200 / day" />
-                            <InfoBox icon={<Percent/>} title="Govt. Subsidy" value="40%" />
-                            <InfoBox icon={<CalendarDays/>} title="Min. Duration" value="1 Day" />
-                        </div>
-                        <Button className="w-full font-bold text-lg py-6" disabled>Rent Equipment</Button>
-                        <p className="text-center text-xs text-muted-foreground">Rental functionality is currently disabled. Feature coming soon!</p>
-                    </CardContent>
-                </Card>
+                <form onSubmit={handleSubmit}>
+                    <Card className="bg-card/50 border-primary/20">
+                        <CardContent className="space-y-6 pt-6">
+                             {error && (
+                                <Alert variant="destructive">
+                                    <AlertTitle>Submission Failed</AlertTitle>
+                                    <AlertDescription>{error}</AlertDescription>
+                                </Alert>
+                            )}
+                            {success && (
+                                <Alert className="border-green-500/50 bg-green-500/10 text-green-200">
+                                    <AlertTitle className="text-green-400">Success!</AlertTitle>
+                                    <AlertDescription>Your rental request has been submitted. Check the tracking page for status.</AlertDescription>
+                                </Alert>
+                            )}
+                            <div className="space-y-2">
+                                <Label htmlFor="equipment">Select Equipment</Label>
+                                <Select name="equipment" value={equipment} onValueChange={setEquipment} required>
+                                    <SelectTrigger id="equipment" className="bg-background/50 border-primary/30">
+                                        <SelectValue placeholder="Select equipment..." />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        {Object.keys(equipmentData).map(key => (
+                                             <SelectItem key={key} value={key}>{equipmentData[key].name}</SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                </Select>
+                            </div>
+
+                            <div className="grid grid-cols-2 gap-4">
+                                <div className="space-y-2">
+                                    <Label htmlFor="duration">Duration</Label>
+                                    <Input id="duration" name="duration" type="number" placeholder="e.g. 7" required value={duration} onChange={e => setDuration(e.target.value)} className="bg-background/50 border-primary/30" />
+                                </div>
+                                <div className="space-y-2">
+                                    <Label htmlFor="durationUnit">Unit</Label>
+                                    <Select name="durationUnit" value={durationUnit} onValueChange={setDurationUnit} required>
+                                        <SelectTrigger id="durationUnit" className="bg-background/50 border-primary/30">
+                                            <SelectValue/>
+                                        </SelectTrigger>
+                                        <SelectContent>
+                                            <SelectItem value="days">Days</SelectItem>
+                                            <SelectItem value="months">Months</SelectItem>
+                                            <SelectItem value="year">Year</SelectItem>
+                                        </SelectContent>
+                                    </Select>
+                                </div>
+                            </div>
+
+                            <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
+                                <InfoBox icon={<CircleDollarSign/>} title="Total Rent" value={`₹${calculateTotal().toLocaleString()}`} />
+                                <InfoBox icon={<Percent/>} title="Govt. Subsidy" value={`${selectedEquipment.subsidy}%`} />
+                                <InfoBox icon={<CalendarDays/>} title="Daily Rate" value={`₹${selectedEquipment.rent}/day`} />
+                            </div>
+
+                            <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending || !equipment || !duration}>
+                                {isPending ? "Submitting..." : "Rent Equipment"}
+                            </Button>
+                        </CardContent>
+                    </Card>
+                </form>
             </div>
         </>
     );
@@ -60,3 +146,5 @@ const InfoBox = ({ icon, title, value }: { icon: React.ReactNode, title: string,
         <p className="text-2xl font-bold text-accent mt-2">{value}</p>
     </div>
 )
+
+    

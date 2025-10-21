@@ -234,3 +234,31 @@ export async function submitLoanRequestAction(formData: FormData) {
 
     return { data: { message: "Loan application submitted successfully!" } };
 }
+
+const RentEquipmentSchema = z.object({
+    equipment: z.string().min(1, { message: "Equipment type is required." }),
+    duration: z.coerce.number().min(1, { message: "Duration is required." }),
+    durationUnit: z.enum(['days', 'months', 'year']),
+});
+
+export async function rentEquipmentAction(formData: FormData) {
+    const rawInput = {
+        equipment: formData.get('equipment'),
+        duration: formData.get('duration'),
+        durationUnit: formData.get('durationUnit'),
+    };
+
+    const validation = RentEquipmentSchema.safeParse(rawInput);
+
+    if (!validation.success) {
+        return { error: "Invalid input. Please fill out all fields." };
+    }
+
+    // In a real app, this would be saved to a database.
+    console.log("Equipment Rental Submitted:", validation.data);
+    await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate network delay
+
+    return { data: { message: "Rental request submitted successfully!" } };
+}
+
+    
