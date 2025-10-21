@@ -1,7 +1,7 @@
 "use client";
 
-import { Leaf, Sprout, LogIn, LogOut, User as UserIcon, Sun, Moon, Laptop, Languages } from 'lucide-react';
-import { Avatar, AvatarFallback } from '@/components/ui/avatar';
+import { Sprout, LogIn, LogOut, User as UserIcon, Sun, Moon, Laptop, Languages } from 'lucide-react';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { useUser } from '@/firebase';
 import {
   DropdownMenu,
@@ -49,7 +49,7 @@ export default function Header() {
     <header className="absolute top-0 left-0 right-0 p-4 md:p-6 flex justify-between items-center w-full z-30">
       <div className="flex items-center gap-3">
          <div className="w-10 h-10 flex items-center justify-center rounded-full bg-card border shadow-sm">
-            <Leaf className="w-5 h-5 text-primary" />
+            <Sprout className="w-5 h-5 text-primary" />
         </div>
         <div>
             <h1 className="text-xl md:text-2xl font-headline font-bold text-foreground">
@@ -61,6 +61,7 @@ export default function Header() {
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Avatar className="cursor-pointer border-2 border-border hover:border-primary transition-colors">
+               <AvatarImage src={user && !user.isAnonymous ? `https://picsum.photos/seed/${user.uid}/100/100` : ''} alt={user?.displayName || ''} />
               <AvatarFallback className="bg-secondary text-primary font-bold">
                 {isUserLoading ? <Sprout className="animate-spin" /> : <UserIcon />}
               </AvatarFallback>

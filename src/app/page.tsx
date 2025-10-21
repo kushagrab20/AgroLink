@@ -3,9 +3,9 @@ import Dashboard from '@/components/dashboard/dashboard';
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen text-foreground">
-      <main className="relative z-10 flex-1 flex flex-col items-center p-4 md:p-8">
-        <Header />
+    <div className="flex flex-col min-h-screen">
+      <Header />
+      <main className="flex-1 flex flex-col items-center justify-center p-4 md:p-8">
         <Dashboard />
       </main>
     </div>

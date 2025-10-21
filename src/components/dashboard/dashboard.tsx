@@ -3,7 +3,7 @@
 import DashboardCard from './dashboard-card';
 import AiAgroAssistant from '../features/ai-agro-assistant';
 import UberForFarming from '../features/uber-for-farming';
-import { Landmark, Tractor, Rocket, Users, Store, User, Bot, Network } from 'lucide-react';
+import { Tractor, Rocket, Users, Store, User, Bot, Network } from 'lucide-react';
 import InnovationGarden from '../features/innovation-garden';
 import TrainingAndJobs from '../features/training-and-jobs';
 import MagicalMarketplace from '../features/magical-marketplace';
@@ -11,6 +11,7 @@ import ProfileDashboard from '../features/profile-dashboard';
 import { useLanguage } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 import GovernmentNetwork from '../features/government-network';
+import CharacterAnimation from './character-animation';
 
 export default function Dashboard() {
   const { language } = useLanguage();
@@ -62,16 +63,19 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="w-full max-w-6xl mx-auto mt-12 md:mt-16">
+    <div className="w-full max-w-7xl mx-auto">
       <div className="text-center mb-12">
-        <h2 className="text-4xl md:text-5xl font-headline font-bold text-foreground animate-glow">
+        <h2 className="text-4xl md:text-5xl font-headline font-bold text-foreground">
             {t.welcome.title}
         </h2>
         <p className="text-lg text-muted-foreground mt-2">{t.welcome.description}</p>
       </div>
-      <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+      <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+        <div className="lg:col-span-3 animate-fade-in">
+             <CharacterAnimation />
+        </div>
         {features.map((feature, index) => (
-          <div key={feature.title} className="animate-fade-in" style={{ animationDelay: `${index * 100}ms` }}>
+          <div key={feature.title} className="animate-fade-in" style={{ animationDelay: `${(index + 1) * 100}ms` }}>
             <DashboardCard {...feature}>
               {feature.content}
             </DashboardCard>
