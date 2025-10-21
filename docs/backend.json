@@ -1,0 +1,500 @@
+{
+  "entities": {
+    "GovernmentLoanRequest": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "GovernmentLoanRequest",
+      "type": "object",
+      "description": "Represents a loan request submitted to the Government Support Center.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the loan request."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N GovernmentLoanRequest)"
+        },
+        "amount": {
+          "type": "number",
+          "description": "The amount of the loan requested."
+        },
+        "purpose": {
+          "type": "string",
+          "description": "The stated purpose of the loan."
+        },
+        "duration": {
+          "type": "number",
+          "description": "The duration of the loan in months."
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the loan request (Pending, Verified, Approved, Funded)."
+        },
+        "dateRequested": {
+          "type": "string",
+          "description": "The date and time the loan was requested.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "amount",
+        "purpose",
+        "duration",
+        "status",
+        "dateRequested"
+      ]
+    },
+    "EquipmentRental": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "EquipmentRental",
+      "type": "object",
+      "description": "Represents a rental request for farming equipment.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the equipment rental."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N EquipmentRental)"
+        },
+        "equipmentType": {
+          "type": "string",
+          "description": "The type of equipment being rented (tractor, drone sprayer, harvester)."
+        },
+        "rentalStartDate": {
+          "type": "string",
+          "description": "The start date of the rental period.",
+          "format": "date-time"
+        },
+        "rentalEndDate": {
+          "type": "string",
+          "description": "The end date of the rental period.",
+          "format": "date-time"
+        },
+        "cost": {
+          "type": "number",
+          "description": "The total cost of the rental."
+        },
+        "governmentSupportPercentage": {
+          "type": "number",
+          "description": "The percentage of the cost covered by government support."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "equipmentType",
+        "rentalStartDate",
+        "rentalEndDate",
+        "cost",
+        "governmentSupportPercentage"
+      ]
+    },
+    "FarmingGroupBooking": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "FarmingGroupBooking",
+      "type": "object",
+      "description": "Represents a booking request for a farming group through the Uber Farming Hub.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the farming group booking."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N FarmingGroupBooking)"
+        },
+        "farmingGroupId": {
+          "type": "string",
+          "description": "Reference to FarmingGroup. (Relationship: FarmingGroup 1:N FarmingGroupBooking)"
+        },
+        "bookingDate": {
+          "type": "string",
+          "description": "The date and time the booking was made.",
+          "format": "date-time"
+        },
+        "fieldSize": {
+          "type": "number",
+          "description": "The size of the field for which the booking is made."
+        },
+        "cropType": {
+          "type": "string",
+          "description": "The type of crop being grown."
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the booking (Pending, Confirmed, Completed, Cancelled)."
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "farmingGroupId",
+        "bookingDate",
+        "fieldSize",
+        "cropType",
+        "status"
+      ]
+    },
+    "FarmingGroup": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "FarmingGroup",
+      "type": "object",
+      "description": "Represents a local farming group available for booking.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the farming group."
+        },
+        "name": {
+          "type": "string",
+          "description": "The name of the farming group."
+        },
+        "status": {
+          "type": "string",
+          "description": "The current status of the farming group (Busy, Available)."
+        },
+        "location": {
+          "type": "string",
+          "description": "The geographical location of the farming group."
+        }
+      },
+      "required": [
+        "id",
+        "name",
+        "status",
+        "location"
+      ]
+    },
+    "UserProfile": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "UserProfile",
+      "type": "object",
+      "description": "Represents a user profile within the AgroLink platform.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the user profile."
+        },
+        "username": {
+          "type": "string",
+          "description": "The username of the user."
+        },
+        "email": {
+          "type": "string",
+          "description": "The email address of the user.",
+          "format": "email"
+        },
+        "firstName": {
+          "type": "string",
+          "description": "The first name of the user."
+        },
+        "lastName": {
+          "type": "string",
+          "description": "The last name of the user."
+        },
+        "farmLocation": {
+          "type": "string",
+          "description": "The geographical location of the user's farm."
+        }
+      },
+      "required": [
+        "id",
+        "username",
+        "email",
+        "firstName",
+        "lastName",
+        "farmLocation"
+      ]
+    },
+    "CropOffer": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "CropOffer",
+      "type": "object",
+      "description": "Represents an offer for a crop in the marketplace.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the crop offer."
+        },
+        "sellerId": {
+          "type": "string",
+          "description": "Reference to UserProfile of the seller. (Relationship: UserProfile 1:N CropOffer)"
+        },
+        "cropType": {
+          "type": "string",
+          "description": "The type of crop being offered."
+        },
+        "quantity": {
+          "type": "number",
+          "description": "The quantity of the crop being offered."
+        },
+        "quality": {
+          "type": "string",
+          "description": "The quality grade of the crop."
+        },
+        "price": {
+          "type": "number",
+          "description": "The asking price for the crop."
+        },
+        "offererType": {
+          "type": "string",
+          "description": "The type of offerer (Factory, Govt, Co-op, Individual)."
+        }
+      },
+      "required": [
+        "id",
+        "sellerId",
+        "cropType",
+        "quantity",
+        "quality",
+        "price",
+        "offererType"
+      ]
+    },
+    "Negotiation": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "Negotiation",
+      "type": "object",
+      "description": "Represents a negotiation between a buyer and seller for a crop offer.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the negotiation."
+        },
+        "cropOfferId": {
+          "type": "string",
+          "description": "Reference to CropOffer. (Relationship: CropOffer 1:N Negotiation)"
+        },
+        "buyerId": {
+          "type": "string",
+          "description": "Reference to UserProfile of the buyer. (Relationship: UserProfile 1:N Negotiation)"
+        },
+        "offeredPrice": {
+          "type": "number",
+          "description": "The price offered by the buyer."
+        },
+        "status": {
+          "type": "string",
+          "description": "The status of the negotiation (Accepted, Countered, Rejected)."
+        },
+        "negotiationDate": {
+          "type": "string",
+          "description": "The date and time the negotiation occurred.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "cropOfferId",
+        "buyerId",
+        "offeredPrice",
+        "status",
+        "negotiationDate"
+      ]
+    },
+    "AiAssistantResult": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "title": "AiAssistantResult",
+      "type": "object",
+      "description": "Represents the results of using the AI Agro Assistant tools.",
+      "properties": {
+        "id": {
+          "type": "string",
+          "description": "Unique identifier for the AI assistant result."
+        },
+        "userId": {
+          "type": "string",
+          "description": "Reference to UserProfile. (Relationship: UserProfile 1:N AiAssistantResult)"
+        },
+        "toolUsed": {
+          "type": "string",
+          "description": "The AI tool that was used (Crop Doctor, Fertilizer Calculator, Weather & Mandi Board, Market Predictor)."
+        },
+        "query": {
+          "type": "string",
+          "description": "The query or input provided to the AI tool."
+        },
+        "result": {
+          "type": "string",
+          "description": "The result generated by the AI tool."
+        },
+        "timestamp": {
+          "type": "string",
+          "description": "The date and time the AI tool was used.",
+          "format": "date-time"
+        }
+      },
+      "required": [
+        "id",
+        "userId",
+        "toolUsed",
+        "query",
+        "result",
+        "timestamp"
+      ]
+    }
+  },
+  "auth": {
+    "providers": [
+      "password",
+      "anonymous"
+    ]
+  },
+  "firestore": {
+    "structure": [
+      {
+        "path": "/users/{userId}",
+        "definition": {
+          "entityName": "UserProfile",
+          "schema": {
+            "$ref": "#/backend/entities/UserProfile"
+          },
+          "description": "Stores user profile information.  Root path for user-owned subcollections.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/loanRequests/{loanRequestId}",
+        "definition": {
+          "entityName": "GovernmentLoanRequest",
+          "schema": {
+            "$ref": "#/backend/entities/GovernmentLoanRequest"
+          },
+          "description": "Stores loan requests associated with a specific user. Includes 'userId' for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "loanRequestId",
+              "description": "The unique identifier of the loan request."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/equipmentRentals/{equipmentRentalId}",
+        "definition": {
+          "entityName": "EquipmentRental",
+          "schema": {
+            "$ref": "#/backend/entities/EquipmentRental"
+          },
+          "description": "Stores equipment rental requests associated with a specific user. Includes 'userId' for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "equipmentRentalId",
+              "description": "The unique identifier of the equipment rental."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/farmingGroupBookings/{farmingGroupBookingId}",
+        "definition": {
+          "entityName": "FarmingGroupBooking",
+          "schema": {
+            "$ref": "#/backend/entities/FarmingGroupBooking"
+          },
+          "description": "Stores farming group booking requests associated with a specific user. Includes 'userId' for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "farmingGroupBookingId",
+              "description": "The unique identifier of the farming group booking."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/farmingGroups/{farmingGroupId}",
+        "definition": {
+          "entityName": "FarmingGroup",
+          "schema": {
+            "$ref": "#/backend/entities/FarmingGroup"
+          },
+          "description": "Stores information about farming groups.  Global scope, no user ownership.",
+          "params": [
+            {
+              "name": "farmingGroupId",
+              "description": "The unique identifier of the farming group."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/users/{userId}/aiAssistantResults/{aiAssistantResultId}",
+        "definition": {
+          "entityName": "AiAssistantResult",
+          "schema": {
+            "$ref": "#/backend/entities/AiAssistantResult"
+          },
+          "description": "Stores AI assistant results associated with a specific user. Includes 'userId' for authorization independence.",
+          "params": [
+            {
+              "name": "userId",
+              "description": "The unique identifier of the user."
+            },
+            {
+              "name": "aiAssistantResultId",
+              "description": "The unique identifier of the AI assistant result."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/cropOffers/{cropOfferId}",
+        "definition": {
+          "entityName": "CropOffer",
+          "schema": {
+            "$ref": "#/backend/entities/CropOffer"
+          },
+          "description": "Stores crop offers available in the marketplace. Ownership determined by sellerId.",
+          "params": [
+            {
+              "name": "cropOfferId",
+              "description": "The unique identifier of the crop offer."
+            }
+          ]
+        }
+      },
+      {
+        "path": "/cropOffers/{cropOfferId}/negotiations/{negotiationId}",
+        "definition": {
+          "entityName": "Negotiation",
+          "schema": {
+            "$ref": "#/backend/entities/Negotiation"
+          },
+          "description": "Stores negotiations for a specific crop offer. Requires rules to ensure buyerId matches the requesting user.",
+          "params": [
+            {
+              "name": "cropOfferId",
+              "description": "The unique identifier of the crop offer."
+            },
+            {
+              "name": "negotiationId",
+              "description": "The unique identifier of the negotiation."
+            }
+          ]
+        }
+      }
+    ],
+    "reasoning": "The Firestore structure is designed to ensure Authorization Independence, DBAC, and support secure list operations (QAPs). User-owned data is stored under `/users/{userId}`. Collaborative data (like farming group bookings) relies on path-based ownership. AI assistant results are stored under the user's document to ensure only the user can access their own results.\n\nAuthorization Independence is achieved by storing all authorization data directly within the documents that need protection. For example, `GovernmentLoanRequest`, `EquipmentRental`, `FarmingGroupBooking`, and `AiAssistantResult` entities include the `userId`, enabling rules to validate ownership based on `request.auth.uid == resource.data.userId` without needing `get()` calls. This avoids hierarchical authorization dependencies. This is a path based ownership model, granting the user access to entities nested beneath their user id.\n\nQAPs (Rules are not Filters) are supported by segregating data based on ownership and ensuring that list operations can be secured without needing to filter based on document content. For example, listing loan requests under `/users/{userId}/loanRequests` inherently limits the results to only those owned by the authenticated user.\n\nGlobal roles (DBAC) are not explicitly defined in the provided data entities. If global roles were required (e.g., an 'admin' role), a separate collection like `/roles_admin/{uid}` would be used, and rules would check for the existence of a document at that path."
+  }
+}

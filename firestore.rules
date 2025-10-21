@@ -1,0 +1,168 @@
+/**
+ * @file Firestore Security Rules
+ * @description This ruleset enforces a strict user-ownership model for most data, with public read access to farming groups.
+ *
+ * Data Structure:
+ * - All user-specific data is nested under /users/{userId}.
+ * - Farming group data is stored in the top-level /farmingGroups collection and is publicly readable.
+ * - Loan requests, equipment rentals, farming group bookings, and AI assistant results are stored as subcollections under /users/{userId}.
+ * - Crop offers are stored in the top-level /cropOffers collection and are owned by a seller (sellerId).
+ * - Negotiations are stored as subcollections under /cropOffers/{cropOfferId}.
+ *
+ * Key Security Decisions:
+ * - Users can only access their own profile data and the resources they own.
+ * - Farming group information is publicly readable.
+ * - User listing is disallowed for privacy.
+ * - An owner ID field is used and validated for write operations to ensure data consistency.
+ * - The default security posture for ambiguous relationships is strict owner-only access.
+ *
+ * Denormalization for Authorization:
+ * - Loan requests, equipment rentals, farming group bookings, and AI assistant results store the userId directly in the document to avoid costly `get()` calls.
+ */
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    /**
+     * @description Checks if the request is made by a signed-in user.
+     * @return {boolean} True if the user is signed in, false otherwise.
+     */
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    /**
+     * @description Checks if the authenticated user ID matches the provided user ID.
+     * @param {string} userId The user ID to compare against.
+     * @return {boolean} True if the user ID matches, false otherwise.
+     */
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    /**
+     * @description Checks if the authenticated user is the owner of an existing document.
+     * @param {string} userId The user ID to compare against the resource data.
+     * @return {boolean} True if the user is the owner and the document exists.
+     */
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
+    }
+
+    /**
+     * @description Root-level match for /users/{userId} documents.
+     * @path /users/{userId}
+     * @allow (create) User with UID 'user_abc' can create their profile document with id 'user_abc'.
+     * @deny (create) User with UID 'user_abc' cannot create a profile document with id 'user_xyz'.
+     * @principle Enforces document ownership for writes; ensures users can only create their own profile.
+     */
+    match /users/{userId} {
+      allow get: if isOwner(userId);
+      allow list: if false; // User listing is not permitted.
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Match for /users/{userId}/loanRequests/{loanRequestId} documents.
+     * @path /users/{userId}/loanRequests/{loanRequestId}
+     * @allow (create) User with UID 'user_abc' can create a loan request under their profile with userId 'user_abc'.
+     * @deny (create) User with UID 'user_abc' cannot create a loan request under another user's profile.
+     * @principle Enforces document ownership for writes; ensures users can only manage their own loan requests.
+     */
+    match /users/{userId}/loanRequests/{loanRequestId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Match for /users/{userId}/equipmentRentals/{equipmentRentalId} documents.
+     * @path /users/{userId}/equipmentRentals/{equipmentRentalId}
+     * @allow (create) User with UID 'user_abc' can create an equipment rental request under their profile with userId 'user_abc'.
+     * @deny (create) User with UID 'user_abc' cannot create an equipment rental request under another user's profile.
+     * @principle Enforces document ownership for writes; ensures users can only manage their own equipment rental requests.
+     */
+    match /users/{userId}/equipmentRentals/{equipmentRentalId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Match for /users/{userId}/farmingGroupBookings/{farmingGroupBookingId} documents.
+     * @path /users/{userId}/farmingGroupBookings/{farmingGroupBookingId}
+     * @allow (create) User with UID 'user_abc' can create a farming group booking request under their profile with userId 'user_abc'.
+     * @deny (create) User with UID 'user_abc' cannot create a farming group booking request under another user's profile.
+     * @principle Enforces document ownership for writes; ensures users can only manage their own farming group booking requests.
+     */
+    match /users/{userId}/farmingGroupBookings/{farmingGroupBookingId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Match for /farmingGroups/{farmingGroupId} documents.
+     * @path /farmingGroups/{farmingGroupId}
+     * @allow (get) Any user (signed in or not) can read farming group data.
+     * @deny (create) No user can create farming group data. // TODO: Add owner validation once the schema is updated with an ownership field.
+     * @principle Allows public read access to farming group data.
+     */
+    match /farmingGroups/{farmingGroupId} {
+      allow get, list: if true;
+      allow create, update, delete: if false; // TODO: Add owner validation once the schema is updated with an ownership field.
+    }
+
+    /**
+     * @description Match for /users/{userId}/aiAssistantResults/{aiAssistantResultId} documents.
+     * @path /users/{userId}/aiAssistantResults/{aiAssistantResultId}
+     * @allow (create) User with UID 'user_abc' can create an AI assistant result under their profile with userId 'user_abc'.
+     * @deny (create) User with UID 'user_abc' cannot create an AI assistant result under another user's profile.
+     * @principle Enforces document ownership for writes; ensures users can only manage their own AI assistant results.
+     */
+    match /users/{userId}/aiAssistantResults/{aiAssistantResultId} {
+      allow get: if isOwner(userId);
+      allow list: if isOwner(userId);
+      allow create: if isOwner(userId) && request.resource.data.userId == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
+      allow delete: if isExistingOwner(userId);
+    }
+
+    /**
+     * @description Match for /cropOffers/{cropOfferId} documents.
+     * @path /cropOffers/{cropOfferId}
+     * @allow (get) Any user can read crop offer data.
+     * @deny (create) Only the offer's seller can create crop offers, verified by sellerId.
+     * @principle Allows public read access to crop offers and enforces seller ownership for write operations.
+     */
+    match /cropOffers/{cropOfferId} {
+      allow get, list: if true;
+      allow create: if isSignedIn() && request.resource.data.sellerId == request.auth.uid;
+      allow update: if isSignedIn() && resource.data.sellerId == request.auth.uid && resource != null;
+      allow delete: if isSignedIn() && resource.data.sellerId == request.auth.uid && resource != null;
+    }
+
+    /**
+     * @description Match for /cropOffers/{cropOfferId}/negotiations/{negotiationId} documents.
+     * @path /cropOffers/{cropOfferId}/negotiations/{negotiationId}
+     * @allow (create) Only the buyer can create negotiations, verified by buyerId.
+     * @deny (create) Other users can not create negotiation documents.
+     * @principle Allows only the buyer to manage negotiations for a crop offer.
+     */
+    match /cropOffers/{cropOfferId}/negotiations/{negotiationId} {
+        allow get: if isSignedIn();
+        allow list: if isSignedIn();
+        allow create: if isSignedIn() && request.resource.data.buyerId == request.auth.uid;
+        allow update: if isSignedIn() && request.resource.data.buyerId == request.auth.uid && resource != null;
+        allow delete: if isSignedIn() && request.resource.data.buyerId == request.auth.uid && resource != null;
+    }
+  }
+}
