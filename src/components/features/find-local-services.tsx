@@ -3,6 +3,7 @@ import { Tractor, MapPin, Phone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
 import { organizations } from "@/lib/organizations";
+import { Button } from "../ui/button";
 
 const serviceProviders = organizations.filter(org => org.services.includes("Training"));
 
