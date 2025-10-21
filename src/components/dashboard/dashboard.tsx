@@ -1,5 +1,6 @@
 import DashboardCard from './dashboard-card';
 import AiAgroAssistant from '../features/ai-agro-assistant';
+import GovernmentSupport from '../features/government-support';
 import PlaceholderFeature from '../features/placeholder-feature';
 import { Landmark, Tractor, Rocket, Users, Store, User, Bot } from 'lucide-react';
 
@@ -9,7 +10,7 @@ export default function Dashboard() {
       title: "Government Support",
       description: "Access loans and rent subsidized equipment.",
       icon: <Landmark className="w-10 h-10" />,
-      content: <PlaceholderFeature title="Government Support Center" description="Access loans and rent subsidized equipment." icon={<Landmark className="w-8 h-8"/>} />,
+      content: <GovernmentSupport />,
       delay: '0.1s',
     },
     {
