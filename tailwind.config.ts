@@ -103,6 +103,11 @@ export default {
         'glow': {
             '0%, 100%': { 'text-shadow': '0 0 5px hsla(var(--accent), 0.7), 0 0 10px hsla(var(--accent), 0.5)' },
             '50%': { 'text-shadow': '0 0 10px hsla(var(--accent), 0.7), 0 0 20px hsla(var(--accent), 0.5)' },
+        },
+        'background-pan': {
+          '0%': { 'background-position': '0% 50%' },
+          '50%': { 'background-position': '100% 50%' },
+          '100%': { 'background-position': '0% 50%' },
         }
       },
       animation: {
@@ -112,6 +117,7 @@ export default {
         'fade-in': 'fade-in 0.7s ease-out forwards',
         'float': 'float 8s ease-in-out infinite',
         'glow': 'glow 4s ease-in-out infinite',
+        'background-pan': 'background-pan 15s ease-in-out infinite',
       },
     },
   },
