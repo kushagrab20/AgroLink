@@ -24,7 +24,7 @@ export default function RootLayout({
       </head>
       <body className={cn(
         "font-body antialiased text-foreground",
-        "bg-[length:400%_400%] bg-gradient-to-tr from-purple-950 via-fuchsia-950 to-teal-950 animate-background-pan"
+        "bg-[length:400%_400%] bg-gradient-to-tr from-green-950 via-blue-950 to-yellow-950/30 animate-background-pan"
         )}>
         <FirebaseClientProvider>
           <AuthProvider>

@@ -4,7 +4,7 @@ import { Leaf } from 'lucide-react';
 
 export default function Home() {
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground overflow-hidden">
+    <div className="flex flex-col min-h-screen bg-background/80 text-foreground overflow-hidden">
       <div className="absolute inset-0 z-0 opacity-5">
         <div className="absolute inset-0 bg-gradient-to-b from-background via-transparent to-background"></div>
         <Leaf className="absolute -top-24 -left-24 w-96 h-96 text-primary/10 -rotate-45" />
