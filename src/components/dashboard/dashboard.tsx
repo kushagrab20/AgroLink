@@ -5,6 +5,7 @@ import PlaceholderFeature from '../features/placeholder-feature';
 import UberForFarming from '../features/uber-for-farming';
 import { Landmark, Tractor, Rocket, Users, Store, User, Bot } from 'lucide-react';
 import InnovationGarden from '../features/innovation-garden';
+import TrainingAndJobs from '../features/training-and-jobs';
 
 export default function Dashboard() {
   const features = [
@@ -33,7 +34,7 @@ export default function Dashboard() {
       title: "Training & Jobs",
       description: "Find skilled workers or join training programs.",
       icon: <Users className="w-10 h-10" />,
-      content: <PlaceholderFeature title="Worker & Training Arena" description="Find skilled workers or join training programs." icon={<Users className="w-8 h-8"/>} />,
+      content: <TrainingAndJobs />,
       delay: '0.4s',
     },
     {
