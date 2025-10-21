@@ -1,7 +1,7 @@
 "use client";
 
-import { Dialog, DialogContent, DialogTrigger } from '@/components/ui/dialog';
-import { Card, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
+import { Dialog, DialogContent, DialogTrigger, DialogTitle } from '@/components/ui/dialog';
+import { Card, CardHeader, CardTitle as CardTitleComponent, CardDescription } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import type { ReactNode } from 'react';
 
@@ -28,13 +28,14 @@ export default function DashboardCard({ title, description, icon, children, clas
               {icon}
             </div>
             <div>
-              <CardTitle className="font-headline text-2xl text-gray-100 group-hover:text-white transition-colors duration-300">{title}</CardTitle>
+              <CardTitleComponent className="font-headline text-2xl text-gray-100 group-hover:text-white transition-colors duration-300">{title}</CardTitleComponent>
               <CardDescription className="text-primary/70 mt-1">{description}</CardDescription>
             </div>
           </CardHeader>
         </Card>
       </DialogTrigger>
       <DialogContent className="bg-background/80 border-accent text-foreground p-0 max-w-4xl w-[95vw] data-[state=open]:animate-sprout-up backdrop-blur-xl rounded-lg">
+        <DialogTitle className="sr-only">{title}</DialogTitle>
         {children}
       </DialogContent>
     </Dialog>
