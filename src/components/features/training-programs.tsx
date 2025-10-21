@@ -1,12 +1,26 @@
 "use client";
 
+import { useTransition } from "react";
 import { Button } from "@/components/ui/button";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { trainingPrograms } from "@/lib/training";
-import { Badge } from "@/components/ui/badge";
 import { Calendar, CircleDollarSign, Monitor, Users } from "lucide-react";
+import { useToast } from "@/hooks/use-toast";
 
 export default function TrainingPrograms() {
+    const [isPending, startTransition] = useTransition();
+    const { toast } = useToast();
+
+    const handleEnroll = (programTitle: string) => {
+        startTransition(() => {
+            // Simulate enrollment process
+            toast({
+                title: "Enrollment Request Sent!",
+                description: `You have requested to enroll in ${programTitle}.`,
+            });
+        });
+    };
+
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {trainingPrograms.map((program) => (
@@ -27,7 +41,14 @@ export default function TrainingPrograms() {
                         </div>
                     </CardContent>
                     <CardFooter className="p-4 pt-0 flex justify-end">
-                        <Button variant="outline" className="border-accent/50 text-accent hover:bg-accent hover:text-accent-foreground">Enroll Now</Button>
+                        <Button
+                            variant="outline"
+                            className="border-accent/50 text-accent hover:bg-accent hover:text-accent-foreground"
+                            onClick={() => handleEnroll(program.title)}
+                            disabled={isPending}
+                        >
+                            {isPending ? "Enrolling..." : "Enroll Now"}
+                        </Button>
                     </CardFooter>
                 </Card>
             ))}
