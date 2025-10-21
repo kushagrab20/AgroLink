@@ -11,6 +11,9 @@ import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
 import { submitLoanRequestAction } from "@/app/actions";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
+import { organizations } from "@/lib/organizations";
+
+const loanOrganizations = organizations.filter(org => org.services.includes("Loans"));
 
 export default function LoanRequestForm() {
     const [isPending, startTransition] = useTransition();
@@ -21,6 +24,7 @@ export default function LoanRequestForm() {
     const [purpose, setPurpose] = useState("");
     const [amount, setAmount] = useState("");
     const [duration, setDuration] = useState("");
+    const [organization, setOrganization] = useState("");
 
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
@@ -29,6 +33,8 @@ export default function LoanRequestForm() {
         setSuccess(false);
 
         const formData = new FormData(event.currentTarget);
+        formData.set('organization', organization);
+
 
         startTransition(async () => {
             const response = await submitLoanRequestAction(formData);
@@ -39,6 +45,7 @@ export default function LoanRequestForm() {
                 setPurpose("");
                 setAmount("");
                 setDuration("");
+                setOrganization("");
                 toast({
                     title: "Application Submitted!",
                     description: "Your loan request has been successfully submitted for review.",
@@ -99,6 +106,19 @@ export default function LoanRequestForm() {
                                     <Label htmlFor="duration">Duration (Months)</Label>
                                     <Input id="duration" name="duration" type="number" placeholder="e.g., 24" required value={duration} onChange={(e) => setDuration(e.target.value)} className="bg-background/50 border-primary/30" />
                                 </div>
+                            </div>
+                             <div className="space-y-2">
+                                <Label htmlFor="organization">Select Organization</Label>
+                                <Select name="organization" required value={organization} onValueChange={setOrganization}>
+                                    <SelectTrigger id="organization" className="bg-background/50 border-primary/30">
+                                        <SelectValue placeholder="Select an organization..." />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        {loanOrganizations.map(org => (
+                                             <SelectItem key={org.id} value={org.id}>{org.name} - {org.location}</SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                </Select>
                             </div>
                             <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending}>
                                 {isPending ? "Submitting..." : "Submit Loan Application"}

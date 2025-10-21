@@ -11,12 +11,15 @@ import { Input } from "@/components/ui/input";
 import { rentEquipmentAction } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
+import { organizations } from "@/lib/organizations";
 
 const equipmentData: { [key: string]: { name: string; rentPerMonth: number; subsidy: number; } } = {
     tractor: { name: "Tractor", rentPerMonth: 200, subsidy: 40 },
     harvester: { name: "Harvester", rentPerMonth: 500, subsidy: 35 },
     drone: { name: "Farming Drone", rentPerMonth: 150, subsidy: 50 },
 };
+
+const equipmentOrganizations = organizations.filter(org => org.services.includes("Equipment"));
 
 export default function EquipmentRentHub() {
     const [isPending, startTransition] = useTransition();
@@ -27,6 +30,7 @@ export default function EquipmentRentHub() {
     const [equipment, setEquipment] = useState("tractor");
     const [duration, setDuration] = useState("1");
     const [durationUnit, setDurationUnit] = useState("months");
+    const [organization, setOrganization] = useState("");
 
     const selectedEquipment = equipmentData[equipment];
 
@@ -49,6 +53,8 @@ export default function EquipmentRentHub() {
 
         const formData = new FormData(event.currentTarget);
         formData.set('equipment', equipment);
+        formData.set('organization', organization);
+
 
         startTransition(async () => {
             const response = await rentEquipmentAction(formData);
@@ -123,6 +129,20 @@ export default function EquipmentRentHub() {
                                         </SelectContent>
                                     </Select>
                                 </div>
+                            </div>
+                            
+                            <div className="space-y-2">
+                                <Label htmlFor="organization">Select Organization</Label>
+                                <Select name="organization" required value={organization} onValueChange={setOrganization}>
+                                    <SelectTrigger id="organization" className="bg-background/50 border-primary/30">
+                                        <SelectValue placeholder="Select an organization..." />
+                                    </SelectTrigger>
+                                    <SelectContent>
+                                        {equipmentOrganizations.map(org => (
+                                             <SelectItem key={org.id} value={org.id}>{org.name} - {org.location}</SelectItem>
+                                        ))}
+                                    </SelectContent>
+                                </Select>
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">

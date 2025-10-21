@@ -212,6 +212,7 @@ const LoanRequestSchema = z.object({
     purpose: z.string().min(1, { message: "Loan purpose is required." }),
     amount: z.coerce.number().min(1, { message: "Loan amount is required." }),
     duration: z.coerce.number().min(1, { message: "Loan duration is required." }),
+    organization: z.string().min(1, { message: "Organization is required." }),
 });
 
 export async function submitLoanRequestAction(formData: FormData) {
@@ -219,6 +220,7 @@ export async function submitLoanRequestAction(formData: FormData) {
         purpose: formData.get('purpose'),
         amount: formData.get('amount'),
         duration: formData.get('duration'),
+        organization: formData.get('organization'),
     };
 
     const validation = LoanRequestSchema.safeParse(rawInput);
@@ -239,6 +241,7 @@ const RentEquipmentSchema = z.object({
     equipment: z.string().min(1, { message: "Equipment type is required." }),
     duration: z.coerce.number().min(1, { message: "Duration is required." }),
     durationUnit: z.enum(['days', 'months', 'year']),
+    organization: z.string().min(1, { message: "Organization is required." }),
 });
 
 export async function rentEquipmentAction(formData: FormData) {
@@ -246,6 +249,7 @@ export async function rentEquipmentAction(formData: FormData) {
         equipment: formData.get('equipment'),
         duration: formData.get('duration'),
         durationUnit: formData.get('durationUnit'),
+        organization: formData.get('organization'),
     };
 
     const validation = RentEquipmentSchema.safeParse(rawInput);
@@ -260,5 +264,3 @@ export async function rentEquipmentAction(formData: FormData) {
 
     return { data: { message: "Rental request submitted successfully!" } };
 }
-
-    

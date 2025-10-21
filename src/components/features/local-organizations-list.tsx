@@ -2,13 +2,8 @@ import { DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/di
 import { Building2, MapPin, Phone } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
 import { Card, CardContent } from "@/components/ui/card";
+import { organizations } from "@/lib/organizations";
 
-const organizations = [
-    { name: "Krishi Vikas Kendra", location: "Nashik District", contact: "9876543210", services: ["Loans", "Equipment"] },
-    { name: "Gramin Agri Society", location: "Pune Division", contact: "8765432109", services: ["Equipment", "Training"] },
-    { name: "FarmFuture Foundation", location: "Nagpur", contact: "7654321098", services: ["Loans", "Seeds"] },
-    { name: "Dharti Putra Sahakari", location: "Aurangabad", contact: "6543210987", services: ["Equipment"] },
-];
 
 export default function LocalOrganizationsList() {
     return (
