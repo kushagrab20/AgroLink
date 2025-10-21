@@ -4,7 +4,7 @@ import { Leaf } from '@/components/ui/leaf';
 
 export default function Home() {
   return (
-    <div className="relative flex flex-col min-h-screen w-full overflow-x-hidden bg-background">
+    <div className="relative flex flex-col min-h-screen w-full overflow-x-hidden">
       {/* New Multicolor Animated Gradient Background */}
       <div className="absolute inset-0 -z-20 w-full h-full bg-gradient-to-br from-green-100 via-sky-100 to-amber-100 dark:from-green-900/30 dark:via-sky-900/30 dark:to-amber-900/30 animate-background-pan" />
       <div className="absolute inset-0 -z-10 bg-grid-pattern opacity-5" />
