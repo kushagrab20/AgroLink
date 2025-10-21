@@ -12,10 +12,10 @@ import { rentEquipmentAction } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 
-const equipmentData: { [key: string]: { name: string; rent: number; subsidy: number; } } = {
-    tractor: { name: "Tractor", rent: 1000, subsidy: 40 },
-    harvester: { name: "Harvester", rent: 2500, subsidy: 35 },
-    drone: { name: "Farming Drone", rent: 800, subsidy: 50 },
+const equipmentData: { [key: string]: { name: string; rentPerMonth: number; subsidy: number; } } = {
+    tractor: { name: "Tractor", rentPerMonth: 200, subsidy: 40 },
+    harvester: { name: "Harvester", rentPerMonth: 500, subsidy: 35 },
+    drone: { name: "Farming Drone", rentPerMonth: 150, subsidy: 50 },
 };
 
 export default function EquipmentRentHub() {
@@ -25,7 +25,7 @@ export default function EquipmentRentHub() {
     const { toast } = useToast();
 
     const [equipment, setEquipment] = useState("tractor");
-    const [duration, setDuration] = useState("7");
+    const [duration, setDuration] = useState("1");
     const [durationUnit, setDurationUnit] = useState("months");
 
     const selectedEquipment = equipmentData[equipment];
@@ -33,12 +33,14 @@ export default function EquipmentRentHub() {
     const calculateTotal = () => {
         if (!selectedEquipment || !duration) return 0;
         const numericDuration = Number(duration);
-        let days = 0;
-        if (durationUnit === 'days') days = numericDuration;
-        if (durationUnit === 'months') days = numericDuration * 30;
-        if (durationUnit === 'year') days = numericDuration * 365;
-        return days * selectedEquipment.rent;
+        let totalMonths = 0;
+        if (durationUnit === 'days') totalMonths = numericDuration / 30;
+        if (durationUnit === 'months') totalMonths = numericDuration;
+        if (durationUnit === 'year') totalMonths = numericDuration * 12;
+        return totalMonths * selectedEquipment.rentPerMonth;
     };
+    
+    const dailyRate = selectedEquipment ? (selectedEquipment.rentPerMonth / 30).toFixed(2) : 0;
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -46,7 +48,7 @@ export default function EquipmentRentHub() {
         setSuccess(false);
 
         const formData = new FormData(event.currentTarget);
-        formData.append('equipment', equipment);
+        formData.set('equipment', equipment);
 
         startTransition(async () => {
             const response = await rentEquipmentAction(formData);
@@ -124,9 +126,9 @@ export default function EquipmentRentHub() {
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-                                <InfoBox icon={<CircleDollarSign/>} title="Total Rent" value={`₹${calculateTotal().toLocaleString()}`} />
+                                <InfoBox icon={<CircleDollarSign/>} title="Total Rent" value={`₹${calculateTotal().toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`} />
                                 <InfoBox icon={<Percent/>} title="Govt. Subsidy" value={`${selectedEquipment.subsidy}%`} />
-                                <InfoBox icon={<CalendarDays/>} title="Daily Rate" value={`₹${selectedEquipment.rent}/day`} />
+                                <InfoBox icon={<CalendarDays/>} title="Daily Rate" value={`₹${dailyRate}/day`} />
                             </div>
 
                             <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending || !equipment || !duration}>
@@ -146,5 +148,3 @@ const InfoBox = ({ icon, title, value }: { icon: React.ReactNode, title: string,
         <p className="text-2xl font-bold text-accent mt-2">{value}</p>
     </div>
 )
-
-    
