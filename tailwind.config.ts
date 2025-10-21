@@ -108,7 +108,21 @@ export default {
           '0%': { 'background-position': '0% 50%' },
           '50%': { 'background-position': '100% 50%' },
           '100%': { 'background-position': '0% 50%' },
-        }
+        },
+        'float-leaf': {
+            '0%': {
+                transform: 'translateY(0px) rotate(0deg) scale(1)',
+                opacity: '0.5'
+            },
+            '50%': {
+                transform: 'translateY(-30px) rotate(15deg) scale(1.05)',
+                opacity: '0.7'
+            },
+            '100%': {
+                transform: 'translateY(0px) rotate(0deg) scale(1)',
+                opacity: '0.5'
+            }
+        },
       },
       animation: {
         'accordion-down': 'accordion-down 0.2s ease-out',
@@ -118,6 +132,7 @@ export default {
         'float': 'float 8s ease-in-out infinite',
         'glow': 'glow 4s ease-in-out infinite',
         'background-pan': 'background-pan 20s ease-in-out infinite',
+        'float-leaf': 'float-leaf ease-in-out infinite',
       },
        backgroundImage: {
         'grid-pattern': "url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32' fill='none' stroke='hsl(var(--primary))' stroke-opacity='0.1'%3e%3cpath d='M0 .5H31.5V32'/%3e%3c/svg%3e\")",
