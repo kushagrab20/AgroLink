@@ -207,3 +207,30 @@ export async function askChatAssistantAction(formData: FormData) {
         return { error: "An unexpected error occurred." };
     }
 }
+
+const LoanRequestSchema = z.object({
+    purpose: z.string().min(1, { message: "Loan purpose is required." }),
+    amount: z.coerce.number().min(1, { message: "Loan amount is required." }),
+    duration: z.coerce.number().min(1, { message: "Loan duration is required." }),
+});
+
+export async function submitLoanRequestAction(formData: FormData) {
+    const rawInput = {
+        purpose: formData.get('purpose'),
+        amount: formData.get('amount'),
+        duration: formData.get('duration'),
+    };
+
+    const validation = LoanRequestSchema.safeParse(rawInput);
+
+    if (!validation.success) {
+        return { error: "Invalid input. Please fill out all fields." };
+    }
+
+    // In a real app, you would save this to a database.
+    // For now, we just simulate a success response.
+    console.log("Loan Request Submitted:", validation.data);
+    await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate network delay
+
+    return { data: { message: "Loan application submitted successfully!" } };
+}
