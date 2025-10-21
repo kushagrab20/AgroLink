@@ -1,11 +1,12 @@
 import DashboardCard from './dashboard-card';
 import AiAgroAssistant from '../features/ai-agro-assistant';
 import GovernmentSupport from '../features/government-support';
-import PlaceholderFeature from '../features/placeholder-feature';
 import UberForFarming from '../features/uber-for-farming';
 import { Landmark, Tractor, Rocket, Users, Store, User, Bot } from 'lucide-react';
 import InnovationGarden from '../features/innovation-garden';
 import TrainingAndJobs from '../features/training-and-jobs';
+import MagicalMarketplace from '../features/magical-marketplace';
+import PlaceholderFeature from '../features/placeholder-feature';
 
 export default function Dashboard() {
   const features = [
@@ -41,7 +42,7 @@ export default function Dashboard() {
       title: "Magical Marketplace",
       description: "Sell your crops to the highest bidder.",
       icon: <Store className="w-10 h-10" />,
-      content: <PlaceholderFeature title="Magical Marketplace" description="Sell your crops to the highest bidder." icon={<Store className="w-8 h-8"/>} />,
+      content: <MagicalMarketplace />,
       delay: '0.5s',
     },
     {

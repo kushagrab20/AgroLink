@@ -322,3 +322,34 @@ export async function submitInnovationAction(formData: FormData) {
 
     return { data: { message: "Innovation submitted for approval!" } };
 }
+
+const SellProduceSchema = z.object({
+    crop: z.string().min(1, { message: "Crop type is required." }),
+    grade: z.string().min(1, { message: "Quality grade is required." }),
+    quantity: z.coerce.number().min(0.1, { message: "Quantity is required." }),
+    price: z.coerce.number().min(1, { message: "Price is required." }),
+    imageUri: z.string().optional(),
+});
+
+export async function sellProduceAction(formData: FormData) {
+    const rawInput = {
+        crop: formData.get('crop'),
+        grade: formData.get('grade'),
+        quantity: formData.get('quantity'),
+        price: formData.get('price'),
+        imageUri: formData.get('imageUri'),
+    };
+
+    const validation = SellProduceSchema.safeParse(rawInput);
+    
+    if (!validation.success) {
+        const errorMessages = validation.error.issues.map(issue => issue.message).join(' ');
+        return { error: `Invalid input: ${errorMessages}` };
+    }
+
+    // In a real app, this would be saved to a database.
+    console.log("Produce Listing Submitted:", validation.data);
+    await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate network delay
+
+    return { data: { message: "Produce listed successfully!" } };
+}
