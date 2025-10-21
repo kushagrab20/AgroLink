@@ -12,7 +12,7 @@ export default function Home() {
       <div className="absolute bottom-1/4 -right-12 w-32 h-32 bg-accent/20 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-float animation-delay-2000"></div>
 
       <Header />
-      <main className="flex-1 flex flex-col items-center justify-center p-4 md:p-8">
+      <main className="flex-1 flex flex-col items-center justify-center p-4 md:p-8 pt-24 md:pt-32">
         <Dashboard />
       </main>
     </div>
