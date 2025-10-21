@@ -29,10 +29,10 @@ export default function ExploreInnovations() {
                                     <Image
                                         src={item.imageUrl}
                                         alt={item.title}
-                                        layout="fill"
+                                        fill
                                         objectFit="cover"
                                     />
-                                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent"></div>
+                                    <div className="absolute inset-0 bg-gradient-to-t from-black/80 to-transparent"></div>
                                     <div className="absolute bottom-4 left-4">
                                         <CardTitle className="text-xl font-headline text-white">{item.title}</CardTitle>
                                     </div>

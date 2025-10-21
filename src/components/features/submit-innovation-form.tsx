@@ -114,7 +114,7 @@ export default function SubmitInnovationForm() {
                             )}
                             <div className="space-y-2">
                                 <Label htmlFor="title">Innovation Title</Label>
-                                <Input id="title" name="title" placeholder="e.g., Solar-Powered Water Pump" required value={title} onChange={(e) => setTitle(e.target.value)} className="bg-background/50 border-primary/30" />
+                                <Input id="title" name="title" placeholder="e.g., Solar-Powered Automated Irrigation System" required value={title} onChange={(e) => setTitle(e.target.value)} className="bg-background/50 border-primary/30" />
                             </div>
                             <div className="space-y-2">
                                 <Label htmlFor="description">Detailed Description</Label>
@@ -122,7 +122,7 @@ export default function SubmitInnovationForm() {
                             </div>
                             <div className="space-y-2">
                                 <Label>Attach an Image (Optional)</Label>
-                                <div className="relative aspect-video w-full border-2 border-dashed border-primary/30 rounded-lg flex items-center justify-center bg-background/50 overflow-hidden">
+                                <div className="relative p-2 aspect-video w-full border-2 border-dashed border-primary/30 rounded-lg flex items-center justify-center bg-background/50 overflow-hidden">
                                     {imageUri ? (
                                     <>
                                         <Image src={imageUri} alt="Innovation preview" fill className="object-contain" />
@@ -133,7 +133,7 @@ export default function SubmitInnovationForm() {
                                     ) : (
                                     <label htmlFor="innovation-image" className="text-center cursor-pointer p-4">
                                         <UploadCloud className="mx-auto h-10 w-10 text-primary/50" />
-                                        <p className="mt-2 text-sm text-primary/70">Click to upload an image</p>
+                                        <p className="mt-2 text-sm text-primary/70">Click to upload an image or sketch</p>
                                         <p className="text-xs text-primary/50">PNG or JPG, up to 4MB</p>
                                     </label>
                                     )}
