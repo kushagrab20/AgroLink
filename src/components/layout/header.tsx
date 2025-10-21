@@ -40,22 +40,26 @@ export default function Header() {
   return (
     <header className="absolute top-0 left-0 right-0 p-4 md:p-6 flex justify-between items-center w-full z-30">
       <div className="flex items-center gap-3">
-        <Leaf className="w-8 h-8 text-primary" />
-        <h1 className="text-2xl md:text-3xl font-headline font-bold text-primary">
-          AgroLink
-        </h1>
-        <p className="hidden md:block text-sm text-primary/80 font-body">The Pop-Up Farmverse</p>
+         <div className="w-12 h-12 flex items-center justify-center rounded-full bg-background/50 backdrop-blur-sm border border-primary/20 shadow-lg">
+            <Leaf className="w-7 h-7 text-primary animate-glow" />
+        </div>
+        <div>
+            <h1 className="text-2xl md:text-3xl font-headline font-bold text-primary text-shadow shadow-primary/50">
+            AgroLink
+            </h1>
+            <p className="hidden md:block text-sm text-foreground/70 font-body -mt-1">The Pop-Up Farmverse</p>
+        </div>
       </div>
       <Dialog>
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
-            <Avatar className="cursor-pointer">
+            <Avatar className="cursor-pointer border-2 border-primary/50 hover:border-accent transition-colors">
               <AvatarFallback className="bg-primary/20 text-primary font-bold">
                 {isUserLoading ? <Sprout className="animate-spin" /> : <UserIcon />}
               </AvatarFallback>
             </Avatar>
           </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-56" align="end">
+          <DropdownMenuContent className="w-56 bg-background/80 backdrop-blur-md border-accent/50" align="end">
             {user && !user.isAnonymous && (
               <>
                 <DropdownMenuLabel className='truncate'>

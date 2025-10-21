@@ -4,65 +4,65 @@
 
 @layer base {
   :root {
-    --background: 210 40% 98%;
-    --foreground: 222 84% 4.9%;
+    --background: 84 14% 96%; /* Off-white, like parchment */
+    --foreground: 90 25% 15%; /* Dark, earthy green for text */
 
-    --card: 210 40% 98%;
-    --card-foreground: 222 84% 4.9%;
+    --card: 84 14% 96%;
+    --card-foreground: 90 25% 15%;
 
-    --popover: 210 40% 98%;
-    --popover-foreground: 222 84% 4.9%;
+    --popover: 84 14% 96%;
+    --popover-foreground: 90 25% 15%;
 
-    --primary: 142 76% 36%;
-    --primary-foreground: 142 76% 98%;
+    --primary: 88 45% 45%; /* Vibrant, leafy green */
+    --primary-foreground: 90 25% 98%;
 
-    --secondary: 210 40% 96.1%;
-    --secondary-foreground: 222 47% 11.2%;
+    --secondary: 195 53% 79%; /* Soft sky blue */
+    --secondary-foreground: 195 53% 15%;
 
-    --muted: 210 40% 96.1%;
-    --muted-foreground: 215.4 16.3% 46.9%;
+    --muted: 195 20% 92%;
+    --muted-foreground: 90 10% 40%;
 
-    --accent: 48 96% 59%;
-    --accent-foreground: 222.2 47.4% 11.2%;
+    --accent: 45 93% 62%; /* Bright, golden-yellow/sunflower */
+    --accent-foreground: 45 93% 10%;
 
     --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 210 40% 98%;
+    --destructive-foreground: 0 0% 98%;
 
-    --border: 214.3 31.8% 91.4%;
-    --input: 214.3 31.8% 91.4%;
-    --ring: 142 76% 36%;
+    --border: 88 45% 45%; /* Green border */
+    --input: 88 20% 90%; /* Light green for input */
+    --ring: 88 45% 45%; /* Green ring for focus */
 
-    --radius: 0.5rem;
+    --radius: 0.75rem;
   }
 
   .dark {
-    --background: 222 84% 4.9%;
-    --foreground: 210 40% 98%;
+    --background: 90 25% 12%; /* Deep, dark soil brown/green */
+    --foreground: 90 15% 94%; /* Light, soft green text */
 
-    --card: 222 84% 4.9%;
-    --card-foreground: 210 40% 98%;
+    --card: 90 25% 12%;
+    --card-foreground: 90 15% 94%;
 
-    --popover: 222 84% 4.9%;
-    --popover-foreground: 210 40% 98%;
+    --popover: 90 25% 12%;
+    --popover-foreground: 90 15% 94%;
 
-    --primary: 142 76% 36%;
-    --primary-foreground: 142 76% 98%;
+    --primary: 90 70% 65%; /* Glowing green for primary actions */
+    --primary-foreground: 90 70% 10%;
 
-    --secondary: 217 33% 17%;
-    --secondary-foreground: 210 40% 98%;
+    --secondary: 195 53% 20%; /* Deep blue for secondary elements */
+    --secondary-foreground: 195 53% 90%;
 
-    --muted: 217 33% 17%;
-    --muted-foreground: 215 20% 65%;
+    --muted: 90 25% 18%; /* Slightly lighter dark background */
+    --muted-foreground: 90 15% 70%;
 
-    --accent: 48 96% 59%;
-    --accent-foreground: 48 96% 10%;
+    --accent: 190 80% 70%; /* Neon blue for accents */
+    --accent-foreground: 190 80% 10%;
 
     --destructive: 0 63% 31%;
     --destructive-foreground: 0 0% 98%;
 
-    --border: 217 33% 17%;
-    --input: 217 33% 17%;
-    --ring: 142 76% 36%;
+    --border: 90 70% 30%; /* Border with a green tint */
+    --input: 90 25% 18%;
+    --ring: 90 70% 65%;
   }
 }
 

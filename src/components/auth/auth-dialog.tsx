@@ -14,19 +14,21 @@ import { useToast } from "@/hooks/use-toast";
 
 export default function AuthDialog() {
     return (
-        <DialogContent className="bg-background/80 border-accent text-foreground p-0 max-w-md w-[95vw] data-[state=open]:animate-sprout-up backdrop-blur-xl rounded-lg">
+        <DialogContent className="bg-background/80 border-accent/50 text-foreground p-0 max-w-md w-[95vw] data-[state=open]:animate-sprout-up backdrop-blur-xl rounded-lg shadow-2xl shadow-accent/10">
             <DialogHeader className="p-6 pb-0">
                  <div className="flex items-center gap-4">
-                    <LogIn className="w-8 h-8 text-accent" />
+                    <div className="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center">
+                        <LogIn className="w-6 h-6 text-accent" />
+                    </div>
                     <div>
-                        <DialogTitle className="text-2xl font-headline text-accent">Join or Sign In</DialogTitle>
-                        <DialogDescription>Create an account or sign in to access all features.</DialogDescription>
+                        <DialogTitle className="text-2xl font-headline text-accent tracking-wider">Join or Sign In</DialogTitle>
+                        <DialogDescription>Unlock the full potential of your Farmverse.</DialogDescription>
                     </div>
                 </div>
             </DialogHeader>
             <div className="p-6">
                  <Tabs defaultValue="login" className="w-full">
-                    <TabsList className="grid w-full grid-cols-2 bg-primary/10">
+                    <TabsList className="grid w-full grid-cols-2 bg-primary/10 border border-primary/20">
                         <TabsTrigger value="login">Login</TabsTrigger>
                         <TabsTrigger value="register">Register</TabsTrigger>
                     </TabsList>
@@ -89,7 +91,7 @@ function AuthForm({ type }: { type: 'login' | 'register' }) {
                     </div>
                 </CardContent>
                 <CardFooter>
-                    <Button type="submit" className="w-full font-bold" disabled={isPending}>
+                    <Button type="submit" className="w-full font-bold text-lg py-6 bg-gradient-to-r from-primary to-green-400 hover:from-primary/90 hover:to-green-400/90 text-primary-foreground shadow-lg shadow-primary/20 transform hover:scale-105 transition-transform duration-300" disabled={isPending}>
                         {isPending ? 'Processing...' : (type === 'login' ? 'Sign In' : 'Create Account')}
                     </Button>
                 </CardFooter>
@@ -97,4 +99,3 @@ function AuthForm({ type }: { type: 'login' | 'register' }) {
         </Card>
     );
 }
-

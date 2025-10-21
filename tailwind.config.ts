@@ -98,11 +98,11 @@ export default {
         },
         'float': {
             '0%, 100%': { transform: 'translateY(0px)' },
-            '50%': { transform: 'translateY(-10px)' },
+            '50%': { transform: 'translateY(-20px)' },
         },
         'glow': {
-            '0%, 100%': { 'text-shadow': '0 0 5px hsla(var(--accent), 0.7), 0 0 10px hsla(var(--accent), 0.5)' },
-            '50%': { 'text-shadow': '0 0 10px hsla(var(--accent), 0.7), 0 0 20px hsla(var(--accent), 0.5)' },
+            '0%, 100%': { 'text-shadow': '0 0 8px hsla(var(--primary), 0.6), 0 0 20px hsla(var(--primary), 0.4)' },
+            '50%': { 'text-shadow': '0 0 12px hsla(var(--primary), 0.8), 0 0 30px hsla(var(--primary), 0.6)' },
         },
         'background-pan': {
           '0%': { 'background-position': '0% 50%' },
@@ -117,8 +117,11 @@ export default {
         'fade-in': 'fade-in 0.7s ease-out forwards',
         'float': 'float 8s ease-in-out infinite',
         'glow': 'glow 4s ease-in-out infinite',
-        'background-pan': 'background-pan 15s ease-in-out infinite',
+        'background-pan': 'background-pan 20s ease-in-out infinite',
       },
+       backgroundImage: {
+        'grid-pattern': "url(\"data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32' width='32' height='32' fill='none' stroke='hsl(var(--primary))' stroke-opacity='0.1'%3e%3cpath d='M0 .5H31.5V32'/%3e%3c/svg%3e\")",
+      }
     },
   },
   plugins: [require('tailwindcss-animate')],
