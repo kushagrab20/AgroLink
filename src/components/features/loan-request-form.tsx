@@ -1,4 +1,3 @@
-
 "use client";
 
 import { useState, useTransition } from "react";
@@ -43,7 +42,6 @@ export default function LoanRequestForm() {
         setSuccess(false);
 
         const formData = new FormData(event.currentTarget);
-        formData.set('organization', organization);
         formData.set('userId', user.uid);
 
 
@@ -141,5 +139,3 @@ export default function LoanRequestForm() {
         </>
     );
 }
-
-    

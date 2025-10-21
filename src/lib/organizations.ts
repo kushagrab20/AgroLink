@@ -15,44 +15,44 @@ export type Organization = {
 
 export const organizations: Organization[] = [
     { 
-        id: "kvk", 
+        id: "kvk-nashik", 
         name: "Krishi Vikas Kendra", 
         location: "Nashik District", 
         contact: "9876543210", 
         services: ["Loans", "Equipment", "Booking"],
         rates: {
-            tractor: 200,
-            harvester: 550,
+            tractor: 20000,
+            harvester: 55000,
         }
     },
     { 
-        id: "gas", 
+        id: "gas-pune", 
         name: "Gramin Agri Society", 
         location: "Pune Division", 
         contact: "8765432109", 
         services: ["Equipment", "Booking", "Seeds"],
         rates: {
-            tractor: 220,
-            drone: 160,
+            tractor: 22000,
+            drone: 16000,
         }
     },
     { 
-        id: "fff", 
+        id: "fff-nagpur", 
         name: "FarmFuture Foundation", 
         location: "Nagpur", 
         contact: "7654321098", 
         services: ["Loans", "Seeds"] 
     },
     { 
-        id: "dps", 
+        id: "dps-aurangabad", 
         name: "Dharti Putra Sahakari", 
         location: "Aurangabad", 
         contact: "6543210987", 
         services: ["Equipment", "Booking"],
         rates: {
-            tractor: 210,
-            harvester: 500,
-            drone: 150,
+            tractor: 21000,
+            harvester: 50000,
+            drone: 15000,
         }
     },
 ];

@@ -2,15 +2,15 @@
 
 import DashboardCard from './dashboard-card';
 import AiAgroAssistant from '../features/ai-agro-assistant';
-import GovernmentSupport from '../features/government-support';
 import UberForFarming from '../features/uber-for-farming';
-import { Landmark, Tractor, Rocket, Users, Store, User, Bot } from 'lucide-react';
+import { Landmark, Tractor, Rocket, Users, Store, User, Bot, Network } from 'lucide-react';
 import InnovationGarden from '../features/innovation-garden';
 import TrainingAndJobs from '../features/training-and-jobs';
 import MagicalMarketplace from '../features/magical-marketplace';
 import ProfileDashboard from '../features/profile-dashboard';
 import { useLanguage } from '@/context/language-context';
 import { translations } from '@/lib/translations';
+import GovernmentNetwork from '../features/government-network';
 
 export default function Dashboard() {
   const { language } = useLanguage();
@@ -20,8 +20,8 @@ export default function Dashboard() {
     {
       title: t.governmentHelp.title,
       description: t.governmentHelp.description,
-      icon: <Landmark className="w-10 h-10" />,
-      content: <GovernmentSupport />,
+      icon: <Network className="w-10 h-10" />,
+      content: <GovernmentNetwork />,
       delay: '0.1s',
     },
     {

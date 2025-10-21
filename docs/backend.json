@@ -34,6 +34,10 @@
           "type": "string",
           "description": "The date and time the loan was requested.",
           "format": "date-time"
+        },
+        "organizationId": {
+          "type": "string",
+          "description": "The ID of the local organization handling the request."
         }
       },
       "required": [
@@ -43,7 +47,8 @@
         "purpose",
         "duration",
         "status",
-        "dateRequested"
+        "dateRequested",
+        "organizationId"
       ]
     },
     "EquipmentRental": {
@@ -81,6 +86,10 @@
         "governmentSupportPercentage": {
           "type": "number",
           "description": "The percentage of the cost covered by government support."
+        },
+        "organizationId": {
+            "type": "string",
+            "description": "The ID of the local organization handling the request."
         }
       },
       "required": [
@@ -90,7 +99,8 @@
         "rentalStartDate",
         "rentalEndDate",
         "cost",
-        "governmentSupportPercentage"
+        "governmentSupportPercentage",
+        "organizationId"
       ]
     },
     "FarmingGroupBooking": {

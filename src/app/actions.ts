@@ -238,7 +238,11 @@ export async function submitLoanRequestAction(formData: FormData) {
 
     try {
         await addDoc(loanRequestsCollection, {
-            ...validation.data,
+            purpose: validation.data.purpose,
+            amount: validation.data.amount,
+            duration: validation.data.duration,
+            organizationId: validation.data.organization,
+            userId: validation.data.userId,
             status: "Pending",
             dateRequested: serverTimestamp(),
         });
@@ -276,7 +280,11 @@ export async function rentEquipmentAction(formData: FormData) {
     
     try {
         await addDoc(equipmentRentalsCollection, {
-            ...validation.data,
+            equipmentType: validation.data.equipment,
+            duration: validation.data.duration,
+            durationUnit: validation.data.durationUnit,
+            organizationId: validation.data.organization,
+            userId: validation.data.userId,
             status: "Pending",
             requestDate: serverTimestamp(),
         });
