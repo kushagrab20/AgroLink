@@ -11,7 +11,6 @@ import ProfileDashboard from '../features/profile-dashboard';
 import { useLanguage } from '@/context/language-context';
 import { translations } from '@/lib/translations';
 import GovernmentNetwork from '../features/government-network';
-import CharacterAnimation from './character-animation';
 
 export default function Dashboard() {
   const { language } = useLanguage();
@@ -63,17 +62,12 @@ export default function Dashboard() {
   ];
 
   return (
-    <div className="w-full max-w-7xl mx-auto mt-12 md:mt-16">
-      <div className="grid grid-cols-1 lg:grid-cols-3 gap-8 md:gap-12 items-center mb-12">
-        <div className="lg:col-span-2 text-center lg:text-left animate-fade-in">
-            <h2 className="text-4xl md:text-5xl font-headline font-bold text-foreground">
-                {t.welcome.title}
-            </h2>
-            <p className="text-lg text-muted-foreground mt-2">{t.welcome.description}</p>
-        </div>
-        <div className="lg:col-span-1 row-start-1 lg:row-start-auto">
-            <CharacterAnimation />
-        </div>
+    <div className="w-full max-w-6xl mx-auto mt-12 md:mt-16">
+      <div className="text-center mb-12">
+        <h2 className="text-4xl md:text-5xl font-headline font-bold text-foreground animate-glow">
+            {t.welcome.title}
+        </h2>
+        <p className="text-lg text-muted-foreground mt-2">{t.welcome.description}</p>
       </div>
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
         {features.map((feature, index) => (
