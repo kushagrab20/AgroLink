@@ -6,6 +6,8 @@ import { calculateFertilizer } from "@/ai/flows/fertilizer-calculator";
 import type { FertilizerCalculatorInput } from "@/ai/flows/fertilizer-calculator";
 import { getWeatherForecast } from "@/ai/flows/weather-forecast";
 import type { WeatherForecastInput } from "@/ai/flows/weather-forecast";
+import { getMandiPrice } from "@/ai/flows/mandi-prices";
+import type { MandiPriceInput } from "@/ai/flows/mandi-prices";
 import { z } from "zod";
 
 const DiagnoseActionInputSchema = z.object({
@@ -89,5 +91,31 @@ export async function getWeatherForecastAction(formData: FormData) {
     } catch (e) {
         console.error(e);
         return { error: "An unexpected error occurred while fetching the forecast." };
+    }
+}
+
+const MandiPriceActionInputSchema = z.object({
+    cropName: z.string().min(1, { message: "Crop name is required." }),
+});
+
+export async function getMandiPriceAction(formData: FormData) {
+    const rawInput = {
+        cropName: formData.get('cropName'),
+    };
+
+    const validation = MandiPriceActionInputSchema.safeParse(rawInput);
+
+    if (!validation.success) {
+        return { error: "Invalid input.", details: validation.error.format() };
+    }
+
+    const input: MandiPriceInput = validation.data;
+
+    try {
+        const result = await getMandiPrice(input);
+        return { data: result };
+    } catch (e) {
+        console.error(e);
+        return { error: "An unexpected error occurred while fetching the price." };
     }
 }
