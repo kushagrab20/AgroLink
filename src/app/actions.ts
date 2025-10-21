@@ -15,6 +15,8 @@ import type { WaterUseAdvisorInput } from "@/ai/flows/water-use-advisor";
 import { askChatAssistant } from "@/ai/flows/chat-assistant";
 import type { ChatAssistantInput } from "@/ai/flows/chat-assistant";
 import { z } from "zod";
+import { collection, addDoc, serverTimestamp } from "firebase/firestore";
+import { initializeFirebase } from "@/firebase";
 
 const DiagnoseActionInputSchema = z.object({
   photoDataUri: z.string().min(1, { message: "Photo is required." }),
@@ -209,6 +211,7 @@ export async function askChatAssistantAction(formData: FormData) {
 }
 
 const LoanRequestSchema = z.object({
+    userId: z.string().min(1),
     purpose: z.string().min(1, { message: "Loan purpose is required." }),
     amount: z.coerce.number().min(1, { message: "Loan amount is required." }),
     duration: z.coerce.number().min(1, { message: "Loan duration is required." }),
@@ -217,6 +220,7 @@ const LoanRequestSchema = z.object({
 
 export async function submitLoanRequestAction(formData: FormData) {
     const rawInput = {
+        userId: formData.get('userId'),
         purpose: formData.get('purpose'),
         amount: formData.get('amount'),
         duration: formData.get('duration'),
@@ -225,21 +229,27 @@ export async function submitLoanRequestAction(formData: FormData) {
 
     const validation = LoanRequestSchema.safeParse(rawInput);
 
-
-
     if (!validation.success) {
         return { error: "Invalid input. Please fill out all fields." };
     }
+    
+    const {firestore} = initializeFirebase();
+    const loanRequestsCollection = collection(firestore, 'users', validation.data.userId, 'loanRequests');
 
-    // In a real app, you would save this to a database.
-    // For now, we just simulate a success response.
-    console.log("Loan Request Submitted:", validation.data);
-    await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate network delay
-
-    return { data: { message: "Loan application submitted successfully!" } };
+    try {
+        await addDoc(loanRequestsCollection, {
+            ...validation.data,
+            status: "Pending",
+            dateRequested: serverTimestamp(),
+        });
+        return { data: { message: "Loan application submitted successfully!" } };
+    } catch (e: any) {
+        return { error: e.message || "Failed to submit loan request." };
+    }
 }
 
 const RentEquipmentSchema = z.object({
+    userId: z.string().min(1),
     equipment: z.string().min(1, { message: "Equipment type is required." }),
     duration: z.coerce.number().min(1, { message: "Duration is required." }),
     durationUnit: z.enum(['days', 'months', 'year']),
@@ -248,6 +258,7 @@ const RentEquipmentSchema = z.object({
 
 export async function rentEquipmentAction(formData: FormData) {
     const rawInput = {
+        userId: formData.get('userId'),
         equipment: formData.get('equipment'),
         duration: formData.get('duration'),
         durationUnit: formData.get('durationUnit'),
@@ -259,15 +270,24 @@ export async function rentEquipmentAction(formData: FormData) {
     if (!validation.success) {
         return { error: "Invalid input. Please fill out all fields." };
     }
-
-    // In a real app, this would be saved to a database.
-    console.log("Equipment Rental Submitted:", validation.data);
-    await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate network delay
-
-    return { data: { message: "Rental request submitted successfully!" } };
+    
+    const {firestore} = initializeFirebase();
+    const equipmentRentalsCollection = collection(firestore, 'users', validation.data.userId, 'equipmentRentals');
+    
+    try {
+        await addDoc(equipmentRentalsCollection, {
+            ...validation.data,
+            status: "Pending",
+            requestDate: serverTimestamp(),
+        });
+        return { data: { message: "Rental request submitted successfully!" } };
+    } catch (e: any) {
+        return { error: e.message || "Failed to submit rental request." };
+    }
 }
 
 const BookServiceSchema = z.object({
+    userId: z.string().min(1),
     service: z.string().min(1, { message: "Service type is required." }),
     area: z.coerce.number().min(0.1, { message: "Area is required." }),
     date: z.string().min(1, { message: "Date is required." }),
@@ -277,6 +297,7 @@ const BookServiceSchema = z.object({
 
 export async function bookServiceAction(formData: FormData) {
     const rawInput = {
+        userId: formData.get('userId'),
         service: formData.get('service'),
         area: formData.get('area'),
         date: formData.get('date'),
@@ -290,14 +311,26 @@ export async function bookServiceAction(formData: FormData) {
         return { error: "Invalid input. Please fill out all fields." };
     }
 
-    // In a real app, this would be saved to a database.
-    console.log("Service Booking Submitted:", validation.data);
-    await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate network delay
+    const {firestore} = initializeFirebase();
+    const bookingsCollection = collection(firestore, 'users', validation.data.userId, 'farmingGroupBookings');
 
-    return { data: { message: "Service booked successfully!" } };
+    try {
+        await addDoc(bookingsCollection, {
+            cropType: validation.data.service, // Re-using for simplicity
+            fieldSize: validation.data.area,
+            bookingDate: validation.data.date,
+            status: "Pending",
+            ...validation.data,
+            requestDate: serverTimestamp(),
+        });
+        return { data: { message: "Service booked successfully!" } };
+    } catch (e: any) {
+        return { error: e.message || "Failed to book service." };
+    }
 }
 
 const SubmitInnovationSchema = z.object({
+    userId: z.string().min(1),
     title: z.string().min(1, { message: "Innovation title is required." }),
     description: z.string().min(1, { message: "Description is required." }),
     imageUri: z.string().optional(),
@@ -305,6 +338,7 @@ const SubmitInnovationSchema = z.object({
 
 export async function submitInnovationAction(formData: FormData) {
     const rawInput = {
+        userId: formData.get('userId'),
         title: formData.get('title'),
         description: formData.get('description'),
         imageUri: formData.get('imageUri'),
@@ -315,15 +349,25 @@ export async function submitInnovationAction(formData: FormData) {
     if (!validation.success) {
         return { error: "Invalid input. Please fill out all required fields." };
     }
+    
+    const {firestore} = initializeFirebase();
+    // Assuming a top-level collection for innovations for admin review
+    const innovationsCollection = collection(firestore, 'innovations');
 
-    // In a real app, this would be saved to a database for review.
-    console.log("Innovation Submission:", validation.data);
-    await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate network delay
-
-    return { data: { message: "Innovation submitted for approval!" } };
+    try {
+        await addDoc(innovationsCollection, {
+            ...validation.data,
+            status: "PendingReview",
+            submittedAt: serverTimestamp(),
+        });
+        return { data: { message: "Innovation submitted for approval!" } };
+    } catch (e: any) {
+        return { error: e.message || "Failed to submit innovation." };
+    }
 }
 
 const SellProduceSchema = z.object({
+    sellerId: z.string().min(1),
     crop: z.string().min(1, { message: "Crop type is required." }),
     grade: z.string().min(1, { message: "Quality grade is required." }),
     quantity: z.coerce.number().min(0.1, { message: "Quantity is required." }),
@@ -333,6 +377,7 @@ const SellProduceSchema = z.object({
 
 export async function sellProduceAction(formData: FormData) {
     const rawInput = {
+        sellerId: formData.get('sellerId'),
         crop: formData.get('crop'),
         grade: formData.get('grade'),
         quantity: formData.get('quantity'),
@@ -347,9 +392,19 @@ export async function sellProduceAction(formData: FormData) {
         return { error: `Invalid input: ${errorMessages}` };
     }
 
-    // In a real app, this would be saved to a database.
-    console.log("Produce Listing Submitted:", validation.data);
-    await new Promise(resolve => setTimeout(resolve, 1000)); // Simulate network delay
-
-    return { data: { message: "Produce listed successfully!" } };
+    const {firestore} = initializeFirebase();
+    const cropOffersCollection = collection(firestore, 'cropOffers');
+    
+    try {
+        await addDoc(cropOffersCollection, {
+            cropType: validation.data.crop,
+            quality: validation.data.grade,
+            offererType: 'Individual', // Assuming seller is always an individual for now
+            ...validation.data,
+            listedAt: serverTimestamp(),
+        });
+        return { data: { message: "Produce listed successfully!" } };
+    } catch (e: any) {
+        return { error: e.message || "Failed to list produce." };
+    }
 }

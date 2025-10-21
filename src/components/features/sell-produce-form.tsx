@@ -13,12 +13,14 @@ import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 import { UploadCloud, X } from "lucide-react";
 import { Progress } from "../ui/progress";
 import { produceData } from "@/lib/produce";
+import { useUser } from "@/firebase";
 
 export default function SellProduceForm() {
     const [isPending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState<boolean>(false);
     const { toast } = useToast();
+    const { user, isUserLoading } = useUser();
 
     const [formState, setFormState] = useState({
         crop: "",
@@ -72,6 +74,10 @@ export default function SellProduceForm() {
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+        if (!user) {
+            setError("You must be logged in to sell produce.");
+            return;
+        }
         setError(null);
         setSuccess(false);
 
@@ -79,6 +85,7 @@ export default function SellProduceForm() {
         if(imageUri) {
             formData.set('imageUri', imageUri);
         }
+        formData.set('sellerId', user.uid);
 
         startTransition(async () => {
             const response = await sellProduceAction(formData);
@@ -177,7 +184,7 @@ export default function SellProduceForm() {
                         )}
                     </div>
 
-                    <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending}>
+                    <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending || isUserLoading}>
                         {isPending ? "Listing your produce..." : "List on Marketplace"}
                     </Button>
                 </CardContent>

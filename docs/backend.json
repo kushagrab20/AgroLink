@@ -107,22 +107,22 @@
           "type": "string",
           "description": "Reference to UserProfile. (Relationship: UserProfile 1:N FarmingGroupBooking)"
         },
-        "farmingGroupId": {
+        "service": {
           "type": "string",
-          "description": "Reference to FarmingGroup. (Relationship: FarmingGroup 1:N FarmingGroupBooking)"
+          "description": "The type of service requested."
         },
         "bookingDate": {
           "type": "string",
           "description": "The date and time the booking was made.",
           "format": "date-time"
         },
-        "fieldSize": {
+        "area": {
           "type": "number",
           "description": "The size of the field for which the booking is made."
         },
-        "cropType": {
+        "plan": {
           "type": "string",
-          "description": "The type of crop being grown."
+          "description": "The service plan selected (e.g., Basic, Standard, Premium)."
         },
         "status": {
           "type": "string",
@@ -132,10 +132,10 @@
       "required": [
         "id",
         "userId",
-        "farmingGroupId",
+        "service",
         "bookingDate",
-        "fieldSize",
-        "cropType",
+        "area",
+        "plan",
         "status"
       ]
     },

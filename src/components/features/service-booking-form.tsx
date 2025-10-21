@@ -10,12 +10,13 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { Calendar } from "@/components/ui/calendar";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { Card, CardContent } from "@/components/ui/card";
-import { Wrench, CalendarIcon, CircleDollarSign, Percent, Tag, Star } from "lucide-react";
+import { Wrench, CalendarIcon, CircleDollarSign } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
 import { bookServiceAction } from "@/app/actions";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 import { organizations } from "@/lib/organizations";
 import { cn } from "@/lib/utils";
+import { useUser } from "@/firebase";
 
 const serviceOrganizations = organizations.filter(org => org.services.includes("Booking"));
 
@@ -30,6 +31,7 @@ export default function ServiceBookingForm() {
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState<boolean>(false);
     const { toast } = useToast();
+    const { user, isUserLoading } = useUser();
 
     const [service, setService] = useState("");
     const [area, setArea] = useState("");
@@ -45,9 +47,10 @@ export default function ServiceBookingForm() {
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        setError(null);
-        setSuccess(false);
-
+        if (!user) {
+            setError("You must be logged in to submit a request.");
+            return;
+        }
         if (!date) {
             setError("Please select a date for the service.");
             return;
@@ -55,6 +58,7 @@ export default function ServiceBookingForm() {
 
         const formData = new FormData(event.currentTarget);
         formData.set('date', format(date, "PPP"));
+        formData.set('userId', user.uid);
 
 
         startTransition(async () => {
@@ -134,6 +138,7 @@ export default function ServiceBookingForm() {
                                         </Button>
                                     ))}
                                 </div>
+                                <input type="hidden" name="plan" value={plan} />
                             </div>
                             
                             <Card className="bg-background/30 p-4 border-primary/20">
@@ -195,7 +200,7 @@ export default function ServiceBookingForm() {
                                 <InfoBox icon={<CircleDollarSign/>} title="Estimated Total Cost" value={`₹${totalCost.toLocaleString()}`} isAccent/>
                             </div>
 
-                            <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending || !service || !area || !date || !organization}>
+                            <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending || isUserLoading || !service || !area || !date || !organization}>
                                 {isPending ? "Booking..." : "Book Service"}
                             </Button>
                         </CardContent>
@@ -212,4 +217,3 @@ const InfoBox = ({ icon, title, value, isAccent }: { icon: React.ReactNode, titl
         <p className={cn("text-2xl font-bold mt-2", isAccent ? "text-accent" : "text-foreground")}>{value}</p>
     </div>
 );
-

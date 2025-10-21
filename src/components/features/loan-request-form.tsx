@@ -12,6 +12,7 @@ import { useToast } from "@/hooks/use-toast";
 import { submitLoanRequestAction } from "@/app/actions";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 import { organizations } from "@/lib/organizations";
+import { useUser } from "@/firebase";
 
 const loanOrganizations = organizations.filter(org => org.services.includes("Loans"));
 
@@ -20,6 +21,7 @@ export default function LoanRequestForm() {
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState<boolean>(false);
     const { toast } = useToast();
+    const { user, isUserLoading } = useUser();
 
     const [purpose, setPurpose] = useState("");
     const [amount, setAmount] = useState("");
@@ -29,11 +31,17 @@ export default function LoanRequestForm() {
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+        if (!user) {
+            setError("You must be logged in to submit a request.");
+            return;
+        }
+
         setError(null);
         setSuccess(false);
 
         const formData = new FormData(event.currentTarget);
         formData.set('organization', organization);
+        formData.set('userId', user.uid);
 
 
         startTransition(async () => {
@@ -120,7 +128,7 @@ export default function LoanRequestForm() {
                                     </SelectContent>
                                 </Select>
                             </div>
-                            <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending}>
+                            <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending || isUserLoading}>
                                 {isPending ? "Submitting..." : "Submit Loan Application"}
                             </Button>
                         </CardContent>

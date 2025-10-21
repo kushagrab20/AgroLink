@@ -12,6 +12,7 @@ import { rentEquipmentAction } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 import { organizations } from "@/lib/organizations";
+import { useUser } from "@/firebase";
 
 const equipmentData: { [key: string]: { name: string; subsidy: number; } } = {
     tractor: { name: "Tractor", subsidy: 40 },
@@ -26,6 +27,7 @@ export default function EquipmentRentHub() {
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState<boolean>(false);
     const { toast } = useToast();
+    const { user, isUserLoading } = useUser();
 
     const [equipment, setEquipment] = useState("tractor");
     const [duration, setDuration] = useState("1");
@@ -57,12 +59,18 @@ export default function EquipmentRentHub() {
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+        if (!user) {
+            setError("You must be logged in to submit a request.");
+            return;
+        }
+
         setError(null);
         setSuccess(false);
 
         const formData = new FormData(event.currentTarget);
         formData.set('equipment', equipment);
         formData.set('organization', organizationId);
+        formData.set('userId', user.uid);
 
 
         startTransition(async () => {
@@ -166,7 +174,7 @@ export default function EquipmentRentHub() {
                                 <InfoBox icon={<CalendarDays/>} title="Daily Rate" value={organizationId ? `₹${dailyRate}/day` : 'N/A'} />
                             </div>
 
-                            <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending || !equipment || !duration || !organizationId}>
+                            <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending || isUserLoading || !equipment || !duration || !organizationId}>
                                 {isPending ? "Submitting..." : "Rent Equipment"}
                             </Button>
                         </CardContent>

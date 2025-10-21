@@ -12,12 +12,14 @@ import { submitInnovationAction } from "@/app/actions";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 import { UploadCloud, X } from "lucide-react";
 import { Progress } from "../ui/progress";
+import { useUser } from "@/firebase";
 
 export default function SubmitInnovationForm() {
     const [isPending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
     const [success, setSuccess] = useState<boolean>(false);
     const { toast } = useToast();
+    const { user, isUserLoading } = useUser();
 
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
@@ -58,6 +60,11 @@ export default function SubmitInnovationForm() {
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+        if (!user) {
+            setError("You must be logged in to submit an innovation.");
+            return;
+        }
+
         setError(null);
         setSuccess(false);
 
@@ -65,6 +72,7 @@ export default function SubmitInnovationForm() {
         if(imageUri) {
             formData.set('imageUri', imageUri);
         }
+        formData.set('userId', user.uid);
 
         startTransition(async () => {
             const response = await submitInnovationAction(formData);
@@ -130,7 +138,7 @@ export default function SubmitInnovationForm() {
                             <Progress value={uploadProgress} className="h-2 bg-primary/20" />
                         )}
                     </div>
-                    <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending}>
+                    <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending || isUserLoading}>
                         {isPending ? "Submitting..." : "Submit for Approval"}
                     </Button>
                 </CardContent>
