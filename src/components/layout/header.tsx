@@ -1,6 +1,6 @@
 "use client";
 
-import { Leaf, Sprout, LogIn, LogOut, User as UserIcon, Sun, Moon, Laptop } from 'lucide-react';
+import { Leaf, Sprout, LogIn, LogOut, User as UserIcon, Sun, Moon, Laptop, Languages } from 'lucide-react';
 import { Avatar, AvatarFallback } from '@/components/ui/avatar';
 import { useUser } from '@/firebase';
 import {
@@ -47,10 +47,10 @@ export default function Header() {
     <header className="absolute top-0 left-0 right-0 p-4 md:p-6 flex justify-between items-center w-full z-30">
       <div className="flex items-center gap-3">
          <div className="w-12 h-12 flex items-center justify-center rounded-full bg-background/50 backdrop-blur-sm border border-primary/20 shadow-lg">
-            <Leaf className="w-7 h-7 text-primary animate-glow" />
+            <Leaf className="w-7 h-7 text-primary" />
         </div>
         <div>
-            <h1 className="text-2xl md:text-3xl font-headline font-bold text-primary text-shadow shadow-primary/50">
+            <h1 className="text-2xl md:text-3xl font-headline font-bold text-primary">
             AgroLink
             </h1>
             <p className="hidden md:block text-sm text-foreground/70 font-body -mt-1">The Pop-Up Farmverse</p>
@@ -100,6 +100,23 @@ export default function Header() {
                          <DropdownMenuItem onClick={() => setTheme("system")}>
                             <Laptop className="mr-2 h-4 w-4" />
                             <span>System</span>
+                        </DropdownMenuItem>
+                    </DropdownMenuSubContent>
+                </DropdownMenuPortal>
+            </DropdownMenuSub>
+            
+            <DropdownMenuSub>
+                <DropdownMenuSubTrigger>
+                    <Languages className="mr-2 h-4 w-4" />
+                    <span>Language</span>
+                </DropdownMenuSubTrigger>
+                <DropdownMenuPortal>
+                    <DropdownMenuSubContent className="bg-background/80 backdrop-blur-md border-accent/50">
+                        <DropdownMenuItem>
+                            <span>English</span>
+                        </DropdownMenuItem>
+                        <DropdownMenuItem>
+                            <span>हिंदी</span>
                         </DropdownMenuItem>
                     </DropdownMenuSubContent>
                 </DropdownMenuPortal>
