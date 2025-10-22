@@ -1,3 +1,4 @@
+
 {
   "entities": {
     "GovernmentLoanRequest": {
@@ -119,12 +120,15 @@
         },
         "service": {
           "type": "string",
-          "description": "The type of service requested."
+          "description": "The type of service requested (e.g., 'Full Crop Plan')."
+        },
+        "crop": {
+            "type": "string",
+            "description": "The crop to be grown."
         },
         "bookingDate": {
           "type": "string",
-          "description": "The date and time the booking was made.",
-          "format": "date-time"
+          "description": "The requested start date for the farming plan."
         },
         "area": {
           "type": "number",
@@ -143,6 +147,7 @@
         "id",
         "userId",
         "service",
+        "crop",
         "bookingDate",
         "area",
         "plan",
@@ -508,3 +513,5 @@
     "reasoning": "The Firestore structure is designed to ensure Authorization Independence, DBAC, and support secure list operations (QAPs). User-owned data is stored under `/users/{userId}`. Collaborative data (like farming group bookings) relies on path-based ownership. AI assistant results are stored under the user's document to ensure only the user can access their own results.\n\nAuthorization Independence is achieved by storing all authorization data directly within the documents that need protection. For example, `GovernmentLoanRequest`, `EquipmentRental`, `FarmingGroupBooking`, and `AiAssistantResult` entities include the `userId`, enabling rules to validate ownership based on `request.auth.uid == resource.data.userId` without needing `get()` calls. This avoids hierarchical authorization dependencies. This is a path based ownership model, granting the user access to entities nested beneath their user id.\n\nQAPs (Rules are not Filters) are supported by segregating data based on ownership and ensuring that list operations can be secured without needing to filter based on document content. For example, listing loan requests under `/users/{userId}/loanRequests` inherently limits the results to only those owned by the authenticated user.\n\nGlobal roles (DBAC) are not explicitly defined in the provided data entities. If global roles were required (e.g., an 'admin' role), a separate collection like `/roles_admin/{uid}` would be used, and rules would check for the existence of a document at that path."
   }
 }
+
+    

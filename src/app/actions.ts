@@ -1,3 +1,4 @@
+
 "use server";
 
 import { diagnoseCropDisease } from "@/ai/flows/crop-doctor-disease-diagnosis";
@@ -296,7 +297,7 @@ export async function rentEquipmentAction(formData: FormData) {
 
 const BookServiceSchema = z.object({
     userId: z.string().min(1),
-    service: z.string().min(1, { message: "Service type is required." }),
+    crop: z.string().min(1, { message: "Crop type is required." }),
     area: z.coerce.number().min(0.1, { message: "Area is required." }),
     date: z.string().min(1, { message: "Date is required." }),
     organization: z.string().min(1, { message: "Organization is required." }),
@@ -306,7 +307,7 @@ const BookServiceSchema = z.object({
 export async function bookServiceAction(formData: FormData) {
     const rawInput = {
         userId: formData.get('userId'),
-        service: formData.get('service'),
+        crop: formData.get('crop'),
         area: formData.get('area'),
         date: formData.get('date'),
         organization: formData.get('organization'),
@@ -324,11 +325,9 @@ export async function bookServiceAction(formData: FormData) {
 
     try {
         await addDoc(bookingsCollection, {
-            cropType: validation.data.service, // Re-using for simplicity
-            fieldSize: validation.data.area,
-            bookingDate: validation.data.date,
-            status: "Pending",
             ...validation.data,
+            service: "Full Crop Plan",
+            status: "Pending",
             requestDate: serverTimestamp(),
         });
         return { data: { message: "Service booked successfully!" } };
@@ -416,3 +415,5 @@ export async function sellProduceAction(formData: FormData) {
         return { error: e.message || "Failed to list produce." };
     }
 }
+
+    

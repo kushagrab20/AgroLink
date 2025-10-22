@@ -19,13 +19,14 @@ import { organizations } from "@/lib/organizations";
 import { cn } from "@/lib/utils";
 import { useUser } from "@/firebase";
 import { useLanguage } from "@/context/language-context";
+import { produceData } from "@/lib/produce";
 
 const serviceOrganizations = organizations.filter(org => org.services.includes("Booking"));
 
 const servicePlans: { [key: string]: { name: string; pricePerAcre: number; features: string[] } } = {
-    basic: { name: "Basic", pricePerAcre: 500, features: ["Standard equipment"] },
-    standard: { name: "Standard", pricePerAcre: 800, features: ["Advanced equipment", "Soil moisture check"] },
-    premium: { name: "Premium", pricePerAcre: 1200, features: ["Top-tier equipment", "Soil moisture check", "Post-service report"] },
+    basic: { name: "Affordable", pricePerAcre: 8000, features: ["Standard seeds & soil prep", "Basic harvesting", "Longer turnaround time"] },
+    standard: { name: "Standard", pricePerAcre: 15000, features: ["Certified seeds & advanced prep", "Optimized harvesting", "Basic progress report"] },
+    premium: { name: "Premium", pricePerAcre: 25000, features: ["Premium seeds & soil analysis", "Precision harvesting", "Fastest turnaround", "Detailed analytics report"] },
 };
 
 export default function ServiceBookingForm() {
@@ -36,7 +37,7 @@ export default function ServiceBookingForm() {
     const { toast } = useToast();
     const { user, isUserLoading } = useUser();
 
-    const [service, setService] = useState("");
+    const [crop, setCrop] = useState("");
     const [area, setArea] = useState("");
     const [date, setDate] = useState<Date | undefined>();
     const [organization, setOrganization] = useState("");
@@ -70,14 +71,14 @@ export default function ServiceBookingForm() {
                 setError(response.error);
             } else {
                 setSuccess(true);
-                setService("");
+                setCrop("");
                 setArea("");
                 setDate(undefined);
                 setOrganization("");
                 setPlan("standard");
                 toast({
                     title: "Service Booked!",
-                    description: "Your service request has been sent.",
+                    description: "Your farming plan request has been sent.",
                 });
             }
         });
@@ -90,8 +91,8 @@ export default function ServiceBookingForm() {
                 <div className="flex items-center gap-4">
                     <Wrench className="w-8 h-8 text-accent" />
                     <div>
-                        <DialogTitle className="text-2xl font-headline text-accent">{t.forms.bookServiceDialogTitle}</DialogTitle>
-                        <DialogDescription>{t.forms.bookServiceDialogDescription}</DialogDescription>
+                        <DialogTitle className="text-2xl font-headline text-accent">Book a Full Crop Plan</DialogTitle>
+                        <DialogDescription>Let experts manage your entire crop cycle, from seed to harvest.</DialogDescription>
                     </div>
                 </div>
             </DialogHeader>
@@ -112,15 +113,15 @@ export default function ServiceBookingForm() {
                                 </Alert>
                             )}
                             <div className="space-y-2">
-                                <Label htmlFor="service">{t.forms.serviceLabel}</Label>
-                                <Select name="service" required value={service} onValueChange={setService}>
-                                    <SelectTrigger id="service" className="bg-background/50 border-primary/30">
-                                        <SelectValue placeholder={t.forms.servicePlaceholder} />
+                                <Label htmlFor="crop">Which crop do you want to grow?</Label>
+                                <Select name="crop" required value={crop} onValueChange={setCrop}>
+                                    <SelectTrigger id="crop" className="bg-background/50 border-primary/30">
+                                        <SelectValue placeholder="Select a crop..." />
                                     </SelectTrigger>
                                     <SelectContent>
-                                        <SelectItem value="plowing">{t.forms.plowing}</SelectItem>
-                                        <SelectItem value="harvesting">{t.forms.harvesting}</SelectItem>
-                                        <SelectItem value="spraying">{t.forms.spraying}</SelectItem>
+                                        {produceData.map(p => (
+                                            <SelectItem key={p.id} value={p.name}>{p.name}</SelectItem>
+                                        ))}
                                     </SelectContent>
                                 </Select>
                             </div>
@@ -160,7 +161,7 @@ export default function ServiceBookingForm() {
                                     <Input id="area" name="area" type="number" placeholder={t.forms.areaPlaceholder} required value={area} onChange={(e) => setArea(e.target.value)} className="bg-background/50 border-primary/30" />
                                 </div>
                                 <div className="space-y-2">
-                                    <Label htmlFor="date">{t.forms.dateLabel}</Label>
+                                    <Label htmlFor="date">Planting Start Date</Label>
                                     <Popover>
                                         <PopoverTrigger asChild>
                                         <Button
@@ -203,8 +204,8 @@ export default function ServiceBookingForm() {
                                 <InfoBox icon={<CircleDollarSign/>} title={t.forms.estimatedCost} value={`₹${totalCost.toLocaleString()}`} isAccent/>
                             </div>
 
-                            <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending || isUserLoading || !service || !area || !date || !organization}>
-                                {isPending ? t.forms.booking : t.forms.bookButton}
+                            <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending || isUserLoading || !crop || !area || !date || !organization}>
+                                {isPending ? t.forms.booking : 'Book Full Crop Plan'}
                             </Button>
                         </CardContent>
                     </form>
