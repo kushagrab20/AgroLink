@@ -24,9 +24,9 @@ import { produceData } from "@/lib/produce";
 const serviceOrganizations = organizations.filter(org => org.services.includes("Booking"));
 
 const servicePlans: { [key: string]: { name: string; pricePerAcre: number; features: string[] } } = {
-    basic: { name: "Affordable", pricePerAcre: 8000, features: ["Standard seeds & soil prep", "Basic harvesting", "Longer turnaround time"] },
-    standard: { name: "Standard", pricePerAcre: 15000, features: ["Certified seeds & advanced prep", "Optimized harvesting", "Basic progress report"] },
-    premium: { name: "Premium", pricePerAcre: 25000, features: ["Premium seeds & soil analysis", "Precision harvesting", "Fastest turnaround", "Detailed analytics report"] },
+    affordable: { name: "Affordable", pricePerAcre: 5000, features: ["Standard seeds & soil prep", "Basic harvesting", "Longer turnaround time"] },
+    standard: { name: "Standard", pricePerAcre: 10000, features: ["Certified seeds & advanced prep", "Optimized harvesting", "Basic progress report"] },
+    premium: { name: "Premium", pricePerAcre: 18000, features: ["Premium seeds & soil analysis", "Precision harvesting", "Fastest turnaround", "Detailed analytics report"] },
 };
 
 export default function ServiceBookingForm() {
@@ -221,5 +221,3 @@ const InfoBox = ({ icon, title, value, isAccent }: { icon: React.ReactNode, titl
         <p className={cn("text-2xl font-bold mt-2", isAccent ? "text-accent" : "text-foreground")}>{value}</p>
     </div>
 );
-
-    

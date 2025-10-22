@@ -2,7 +2,7 @@
 "use client";
 
 import { DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { Tractor, Wrench, Building2 } from 'lucide-react';
+import { Tractor, Wrench, Sprout } from 'lucide-react';
 import SupportCard from './support-card';
 import ServiceBookingForm from './service-booking-form';
 import FindLocalServices from './find-local-services';
@@ -13,15 +13,15 @@ export default function UberForFarming() {
 
     const serviceFeatures = [
         {
-            title: t.rentServices.bookServiceTitle,
-            description: t.rentServices.bookServiceDescription,
-            icon: <Wrench className="w-12 h-12" />,
+            title: "Book a Full Crop Plan",
+            description: "End-to-end crop management, from seed to harvest.",
+            icon: <Sprout className="w-12 h-12" />,
             content: <ServiceBookingForm />,
         },
         {
-            title: t.rentServices.findHelpersTitle,
-            description: t.rentServices.findHelpersDescription,
-            icon: <Building2 className="w-12 h-12" />,
+            title: "Book a Single Service",
+            description: "Find local help for specific tasks like plowing or harvesting.",
+            icon: <Wrench className="w-12 h-12" />,
             content: <FindLocalServices />,
         },
     ];
@@ -54,5 +54,3 @@ export default function UberForFarming() {
     </div>
   );
 }
-
-    
