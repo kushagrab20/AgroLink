@@ -36,3 +36,12 @@ export const innovations: Innovation[] = [
         imageUrl: "https://images.unsplash.com/photo-1612442456541-f1c92a635889?q=80&w=800",
     },
 ];
+
+export type CropShieldInnovation = {
+    id: string;
+    title: string;
+    description: string;
+    imageUrl: string;
+    category: string;
+    Icon: React.ElementType;
+};
