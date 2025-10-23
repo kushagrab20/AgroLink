@@ -1,3 +1,4 @@
+
 export type EquipmentRates = {
     tractor?: number;
     harvester?: number;
@@ -21,8 +22,9 @@ export const organizations: Organization[] = [
         contact: "9876543210", 
         services: ["Loans", "Equipment", "Booking"],
         rates: {
-            tractor: 20000,
-            harvester: 55000,
+            tractor: 3000,
+            harvester: 8000,
+            drone: 4500,
         }
     },
     { 
@@ -32,8 +34,8 @@ export const organizations: Organization[] = [
         contact: "8765432109", 
         services: ["Equipment", "Booking", "Seeds"],
         rates: {
-            tractor: 22000,
-            drone: 16000,
+            tractor: 2800,
+            drone: 4000,
         }
     },
     { 
@@ -50,9 +52,9 @@ export const organizations: Organization[] = [
         contact: "6543210987", 
         services: ["Equipment", "Booking"],
         rates: {
-            tractor: 21000,
-            harvester: 50000,
-            drone: 15000,
+            tractor: 2500,
+            harvester: 7500,
+            drone: 5000,
         }
     },
 ];
