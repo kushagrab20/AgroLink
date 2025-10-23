@@ -78,7 +78,7 @@ export default function ExploreInnovations({ highlightId }: { highlightId?: stri
                         </div>
                         <div className="relative min-h-[250px] md:min-h-0 order-1 md:order-2">
                             <Image src={item.imageUrl} alt={item.title} fill className="object-cover"/>
-                            <div className="absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-transparent"></div>
+                            <div className="absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-transparent md:bg-gradient-to-l"></div>
                         </div>
                     </div>
                     </Card>
