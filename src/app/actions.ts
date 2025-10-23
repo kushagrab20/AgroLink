@@ -378,8 +378,8 @@ export async function submitInnovationAction(formData: FormData) {
 
 const SellProduceSchema = z.object({
     sellerId: z.string().min(1),
-    crop: z.string().min(1, { message: "Crop type is required." }),
-    grade: z.string().min(1, { message: "Quality grade is required." }),
+    cropType: z.string().min(1, { message: "Crop type is required." }),
+    quality: z.string().min(1, { message: "Quality grade is required." }),
     quantity: z.coerce.number().min(0.1, { message: "Quantity is required." }),
     price: z.coerce.number().min(1, { message: "Price is required." }),
     imageUri: z.string().optional(),
@@ -388,8 +388,8 @@ const SellProduceSchema = z.object({
 export async function sellProduceAction(formData: FormData) {
     const rawInput = {
         sellerId: formData.get('sellerId'),
-        crop: formData.get('crop'),
-        grade: formData.get('grade'),
+        cropType: formData.get('crop'),
+        quality: formData.get('grade'),
         quantity: formData.get('quantity'),
         price: formData.get('price'),
         imageUri: formData.get('imageUri'),
@@ -407,10 +407,8 @@ export async function sellProduceAction(formData: FormData) {
     
     try {
         await addDoc(cropOffersCollection, {
-            cropType: validation.data.crop,
-            quality: validation.data.grade,
-            offererType: 'Individual', // Assuming seller is always an individual for now
             ...validation.data,
+            offererType: 'Individual', // Assuming seller is always an individual for now
             listedAt: serverTimestamp(),
         });
         return { data: { message: "Produce listed successfully!" } };
@@ -418,5 +416,7 @@ export async function sellProduceAction(formData: FormData) {
         return { error: e.message || "Failed to list produce." };
     }
 }
+
+    
 
     
