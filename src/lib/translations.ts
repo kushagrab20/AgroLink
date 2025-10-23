@@ -1,4 +1,3 @@
-
 export type Language = 'en' | 'hi';
 
 export type TranslationContent = {
@@ -175,7 +174,7 @@ export const translations: Translations = {
     },
     governmentHelp: {
       title: "Government Help",
-      description: "Get loans & rent tools.",
+      description: "Get loans &amp; rent tools.",
       dialogTitle: "Government Help Center",
       dialogDescription: "Apply for loans and rent cheaper tools from the government.",
       applyLoanTitle: "Apply for Loan",
@@ -188,9 +187,9 @@ export const translations: Translations = {
       checkStatusDescription: "See the status of your requests.",
     },
     rentServices: {
-      title: "Rent Tractors & Services",
+      title: "Uber for Farming",
       description: "Book services for your farm.",
-      dialogTitle: "Rent Tractors & Services",
+      dialogTitle: "Uber for Farming",
       dialogDescription: "Book on-demand farming services from local self-help groups and organizations.",
       bookServiceTitle: "Book a Service",
       bookServiceDescription: "Schedule plowing, harvesting, or drone services.",
@@ -206,9 +205,9 @@ export const translations: Translations = {
       submitTitle: "Submit Your Innovation",
     },
     trainingJobs: {
-      title: "Training & Jobs",
+      title: "Training &amp; Jobs",
       description: "Find work or learn new skills.",
-      dialogTitle: "Training & Jobs Arena",
+      dialogTitle: "Training &amp; Jobs Arena",
       dialogDescription: "Find skilled workers or join training programs to enhance your skills.",
       findJobsTitle: "Find Jobs",
       trainingProgramsTitle: "Training Programs",
@@ -239,7 +238,7 @@ export const translations: Translations = {
       loanPurposePlaceholder: "Select a reason...",
       purposeCrop: "For crops",
       purposeTractor: "To buy a tractor",
-      purposeSeeds: "For seeds & fertilizers",
+      purposeSeeds: "For seeds &amp; fertilizers",
       purposeIrrigation: "For water system",
       purposeOther: "Other reason",
       amountLabel: "How much money? (₹)",
@@ -267,7 +266,7 @@ export const translations: Translations = {
       bookServiceDialogDescription: "Fill the form to book a service from a local helper.",
       serviceLabel: "What service do you need?",
       servicePlaceholder: "Select a service...",
-      plowing: "Plowing & Tilling",
+      plowing: "Plowing &amp; Tilling",
       harvesting: "Harvesting",
       spraying: "Pesticide Spraying",
       planLabel: "Select a Plan",
@@ -328,9 +327,9 @@ export const translations: Translations = {
       checkStatusDescription: "अपने अनुरोधों की स्थिति देखें।",
     },
     rentServices: {
-      title: "ट्रैक्टर और सेवाएं किराए पर लें",
+      title: "खेती के लिए उबर",
       description: "अपने खेत के लिए सेवाएं बुक करें।",
-      dialogTitle: "ट्रैक्टर और सेवाएं किराए पर लें",
+      dialogTitle: "खेती के लिए उबर",
       dialogDescription: "स्थानीय स्वयं सहायता समूहों और संगठनों से मांग पर खेती सेवाएं बुक करें।",
       bookServiceTitle: "सेवा बुक करें",
       bookServiceDescription: "जुताई, कटाई, या ड्रोन सेवाओं की अनुसूची बनाएं।",
@@ -434,5 +433,3 @@ export const translations: Translations = {
     }
   },
 };
-
-    

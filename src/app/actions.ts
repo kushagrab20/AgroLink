@@ -304,7 +304,7 @@ const BookServiceSchema = z.object({
     area: z.coerce.number().min(0.1, { message: "Area is required." }),
     date: z.string().min(1, { message: "Date is required." }),
     organization: z.string().min(1, { message: "Organization is required." }),
-    plan: z.string().min(1, { message: "Plan is required." }),
+    plan: z.enum(['affordable', 'standard', 'premium']),
 });
 
 export async function bookServiceAction(formData: FormData) {
