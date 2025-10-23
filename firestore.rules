@@ -1,34 +1,36 @@
 /**
- * @fileoverview Firestore Security Rules for AgroLink Platform
- *
- * Core Philosophy: This ruleset enforces a strict user-ownership model for data stored under /users/{userId} and its subcollections, and applies owner-write with public-read for top-level collections such as /farmingGroups and /cropOffers. It prioritizes secure access to user-specific data and allows public access to certain data intended for broad consumption while protecting modification rights.
+ * @file Firestore Security Rules
+ * @description This ruleset enforces a strict user-ownership model for most data,
+ *              with some publicly readable data for farming groups.
  *
  * Data Structure:
- * - /users/{userId}: Root for all user-specific data. Only the user can read/write their profile.
- * - /users/{userId}/loanRequests/{loanRequestId}: Loan requests owned by the user.
- * - /users/{userId}/equipmentRentals/{equipmentRentalId}: Equipment rental requests owned by the user.
- * - /users/{userId}/farmingGroupBookings/{farmingGroupBookingId}: Farming group bookings owned by the user.
- * - /users/{userId}/aiAssistantResults/{aiAssistantResultId}: AI assistant results owned by the user.
- * - /farmingGroups/{farmingGroupId}: Publicly readable data about farming groups, but create/update/delete is disallowed in this prototype.
- * - /cropOffers/{cropOfferId}: Publicly readable crop offers, with owner-only writes. The 'sellerId' field within the document determines ownership.
- * - /cropOffers/{cropOfferId}/negotiations/{negotiationId}: Negotiations associated with a crop offer, where 'buyerId' must match the authenticated user.
+ * - User profiles and their associated data (loan requests, equipment rentals,
+ *   farming group bookings, and AI assistant results) are nested under
+ *   /users/{userId}.
+ * - Farming group information is stored in a top-level /farmingGroups/{farmingGroupId}
+ *   collection and is publicly readable.
+ * - Crop offers and negotiations are stored in the top-level /cropOffers and /cropOffers/{cropOfferId}/negotiations collections.
  *
  * Key Security Decisions:
- * - User listing is disallowed.
- * - All user-owned data is nested under /users/{userId}.
- * - Top-level collections such as /farmingGroups and /cropOffers are publicly readable in the prototype.
- * - Data validation is minimal in this prototyping phase, focusing only on ownership and relational integrity.
+ * - User data is strictly controlled, with each user only able to access their own data.
+ * - Farming group data is publicly readable to facilitate discovery.
+ * - Listing of user subcollections is allowed for the owner.
+ * - All write operations require a verified, authenticated user.
  *
  * Denormalization for Authorization:
- * - The 'userId' field is included in subcollection documents under /users/{userId} (e.g., loanRequests) to allow direct ownership checks without additional reads.
- * - The 'sellerId' field exists in CropOffer documents to identify the owner for write operations.
+ * - The userId is included in GovernmentLoanRequest, EquipmentRental,
+ *   FarmingGroupBooking, and AiAssistantResult to allow direct ownership checks.
  */
 rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
     /**
-     * @description Defines a function to check if the request is authenticated.
+     * @description Checks if the request is made by an authenticated user.
+     * @path N/A (Helper function)
+     * @allow N/A (Helper function)
+     * @deny N/A (Helper function)
+     * @principle Requires authentication for all protected resources.
      */
     function isSignedIn() {
       return request.auth != null;
@@ -36,116 +38,92 @@ service cloud.firestore {
 
     /**
      * @description Checks if the authenticated user ID matches the provided user ID.
+     * @path N/A (Helper function)
+     * @allow N/A (Helper function)
+     * @deny N/A (Helper function)
+     * @principle Enforces user-ownership for data access.
      */
     function isOwner(userId) {
       return isSignedIn() && request.auth.uid == userId;
     }
 
     /**
-     * @description Checks if the authenticated user ID matches the resource's owner ID and that the resource exists.
+     * @description Checks if the authenticated user ID matches the provided user ID and the resource exists.
+     * @path N/A (Helper function)
+     * @allow N/A (Helper function)
+     * @deny N/A (Helper function)
+     * @principle Enforces user-ownership and resource existence for destructive operations.
      */
-    function isExistingOwner(ownerId) {
-      return isSignedIn() && request.auth.uid == ownerId && resource != null;
+    function isExistingOwner(userId) {
+      return isOwner(userId) && resource != null;
     }
 
     /**
-     * @description Checks if the authenticated user is attempting to create the document with the correct ownership ID.
-     */
-    function isCreatingWithOwnerId(ownerId) {
-      return isSignedIn() && request.resource.data.id == ownerId;
-    }
-
-    /**
-     * @description Enforces immutability for ownership.
-     */
-    function isOwnerIdImmutable(ownerId) {
-      return request.resource.data.id == ownerId;
-    }
-
-    /**
-     * @description
+     * @description Grants access to user profiles.
      * @path /users/{userId}
-     * @allow (create) User with ID 'user123' creates their profile.
-     *   request.auth.uid: 'user123'
-     *   request.resource.data.id: 'user123'
-     * @deny (create) User with ID 'user123' tries to create a profile for 'user456'.
-     *   request.auth.uid: 'user123'
-     *   request.resource.data.id: 'user456'
-     * @principle Enforces document ownership for writes.
+     * @allow (create) User with UID 'user123' can create their profile at /users/user123.
+     * @deny (create) User with UID 'user123' cannot create a profile at /users/user456.
+     * @principle Enforces document ownership for writes; self-creation allowed.
      */
     match /users/{userId} {
-      allow get: if isOwner(userId);
+      allow get: if false;
       allow list: if false;
-      allow create: if isOwner(userId) && isCreatingWithOwnerId(userId);
-      allow update: if isOwner(userId) && isOwnerIdImmutable(userId);
+      allow create: if isOwner(userId) && request.resource.data.id == userId;
+      allow update: if isExistingOwner(userId) && request.resource.data.id == resource.data.id;
       allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description
+     * @description Grants access to loan requests associated with a specific user.
      * @path /users/{userId}/loanRequests/{loanRequestId}
-     * @allow (create) User 'user123' creates a loan request under their profile.
-     *   request.auth.uid: 'user123'
-     *   request.resource.data.userId: 'user123'
-     * @deny (update) User 'user123' tries to update loan request to belong to 'user456'.
-     *   request.auth.uid: 'user123'
-     *   request.resource.data.userId: 'user456'
+     * @allow (create) User with UID 'user123' can create a loan request under /users/user123/loanRequests/loanRequest001.
+     * @deny (create) User with UID 'user123' cannot create a loan request under /users/user456/loanRequests/loanRequest001.
      * @principle Enforces document ownership for writes.
      */
     match /users/{userId}/loanRequests/{loanRequestId} {
       allow get: if isOwner(userId);
       allow list: if isOwner(userId);
       allow create: if isOwner(userId) && request.resource.data.userId == userId;
-      allow update: if isOwner(userId) && isOwnerIdImmutable(userId);
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
       allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description
+     * @description Grants access to equipment rentals associated with a specific user.
      * @path /users/{userId}/equipmentRentals/{equipmentRentalId}
-     * @allow (create) User 'user123' creates an equipment rental under their profile.
-     *   request.auth.uid: 'user123'
-     *   request.resource.data.userId: 'user123'
-     * @deny (update) User 'user123' tries to update equipment rental to belong to 'user456'.
-     *   request.auth.uid: 'user123'
-     *   request.resource.data.userId: 'user456'
+     * @allow (create) User with UID 'user123' can create an equipment rental under /users/user123/equipmentRentals/rental001.
+     * @deny (create) User with UID 'user123' cannot create an equipment rental under /users/user456/equipmentRentals/rental001.
      * @principle Enforces document ownership for writes.
      */
     match /users/{userId}/equipmentRentals/{equipmentRentalId} {
       allow get: if isOwner(userId);
       allow list: if isOwner(userId);
       allow create: if isOwner(userId) && request.resource.data.userId == userId;
-      allow update: if isOwner(userId) && isOwnerIdImmutable(userId);
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
       allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description
+     * @description Grants access to farming group bookings associated with a specific user.
      * @path /users/{userId}/farmingGroupBookings/{farmingGroupBookingId}
-     * @allow (create) User 'user123' creates a farming group booking under their profile.
-     *   request.auth.uid: 'user123'
-     *   request.resource.data.userId: 'user123'
-     * @deny (update) User 'user123' tries to update farming group booking to belong to 'user456'.
-     *   request.auth.uid: 'user123'
-     *   request.resource.data.userId: 'user456'
+     * @allow (create) User with UID 'user123' can create a farming group booking under /users/user123/farmingGroupBookings/booking001.
+     * @deny (create) User with UID 'user123' cannot create a farming group booking under /users/user456/farmingGroupBookings/booking001.
      * @principle Enforces document ownership for writes.
      */
     match /users/{userId}/farmingGroupBookings/{farmingGroupBookingId} {
       allow get: if isOwner(userId);
       allow list: if isOwner(userId);
       allow create: if isOwner(userId) && request.resource.data.userId == userId;
-      allow update: if isOwner(userId) && isOwnerIdImmutable(userId);
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
       allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description
+     * @description Grants read access to farming groups; no write access.
      * @path /farmingGroups/{farmingGroupId}
-     * @allow (get) Any user can retrieve a farming group's information.
-     *   request.auth.uid: 'user123' or null
-     * @deny (create) No one can create a farming group document.
-     *   request.auth.uid: 'user123' or null
-     * @principle Allows public read access, with owner-only writes (currently disabled).
+     * @allow (get) Any user can read farming group data at /farmingGroups/group001.
+     * @deny (create) No user can create farming group data.
+     * @principle Allows public read access with owner-only writes (currently no owner).
      */
     match /farmingGroups/{farmingGroupId} {
       allow get: if true;
@@ -156,59 +134,53 @@ service cloud.firestore {
     }
 
     /**
-     * @description
+     * @description Grants access to AI assistant results associated with a specific user.
      * @path /users/{userId}/aiAssistantResults/{aiAssistantResultId}
-     * @allow (create) User 'user123' creates an AI assistant result under their profile.
-     *   request.auth.uid: 'user123'
-     *   request.resource.data.userId: 'user123'
-     * @deny (update) User 'user123' tries to update AI assistant result to belong to 'user456'.
-     *   request.auth.uid: 'user123'
-     *   request.resource.data.userId: 'user456'
+     * @allow (create) User with UID 'user123' can create an AI assistant result under /users/user123/aiAssistantResults/result001.
+     * @deny (create) User with UID 'user123' cannot create an AI assistant result under /users/user456/aiAssistantResults/result001.
      * @principle Enforces document ownership for writes.
      */
     match /users/{userId}/aiAssistantResults/{aiAssistantResultId} {
       allow get: if isOwner(userId);
       allow list: if isOwner(userId);
       allow create: if isOwner(userId) && request.resource.data.userId == userId;
-      allow update: if isOwner(userId) && isOwnerIdImmutable(userId);
+      allow update: if isExistingOwner(userId) && request.resource.data.userId == resource.data.userId;
       allow delete: if isExistingOwner(userId);
     }
 
     /**
-     * @description
+     * @description Grants access to crop offers. Seller can modify. Anyone can read.
      * @path /cropOffers/{cropOfferId}
-     * @allow (get) Any user can retrieve a crop offer's information.
-     *   request.auth.uid: 'user123' or null
-     * @deny (create) User 'user123' tries to create a crop offer for 'user456'.
-     *   request.auth.uid: 'user123'
-     *   request.resource.data.sellerId: 'user456'
-     * @principle Allows public read access, with owner-only writes.
+     * @allow (get) Any user can read a crop offer at /cropOffers/offer123.
+     * @allow (create) User 'user123' can create a crop offer at /cropOffers/offer456 if the sellerId matches.
+     * @deny (update) User 'user456' cannot update crop offer 'offer123' if they are not the seller.
+     * @principle Allows public read access with owner-only writes.
      */
     match /cropOffers/{cropOfferId} {
       allow get: if true;
       allow list: if true;
       allow create: if isSignedIn() && request.resource.data.sellerId == request.auth.uid;
-      allow update: if isExistingOwner(resource.data.sellerId);
-      allow delete: if isExistingOwner(resource.data.sellerId);
+      allow update: if isSignedIn() && resource != null && resource.data.sellerId == request.auth.uid;
+      allow delete: if isSignedIn() && resource != null && resource.data.sellerId == request.auth.uid;
     }
 
     /**
-     * @description
+     * @description Grants access to negotiations for a specific crop offer. Buyer can create. Seller can modify or delete.
      * @path /cropOffers/{cropOfferId}/negotiations/{negotiationId}
-     * @allow (create) User 'user123' creates a negotiation for a crop offer, with their ID as the buyer.
-     *   request.auth.uid: 'user123'
-     *   request.resource.data.buyerId: 'user123'
-     * @deny (get) User 'user456' tries to get a negotiation where they are not the buyer.
-     *   request.auth.uid: 'user456'
-     *   resource.data.buyerId: 'user123'
-     * @principle Enforces buyer-only access to negotiations.
+     * @allow (create) User 'buyer789' can create a negotiation under /cropOffers/offer123/negotiations/nego456 if the buyerId matches.
+     * @deny (update) User 'hacker' cannot update negotiation 'nego456' if they are not the buyer or seller.
+     * @principle Enforces buyer-ownership for creates, seller-ownership for updates and deletes.
      */
     match /cropOffers/{cropOfferId}/negotiations/{negotiationId} {
-      allow get: if isSignedIn() && resource.data.buyerId == request.auth.uid;
-      allow list: if false;
+      allow get: if isSignedIn();
+      allow list: if isSignedIn();
       allow create: if isSignedIn() && request.resource.data.buyerId == request.auth.uid;
-      allow update: if false;
-      allow delete: if false;
+      allow update: if isSignedIn() && (resource.data.buyerId == request.auth.uid || cropOfferSellerId(cropOfferId) == request.auth.uid);
+      allow delete: if isSignedIn() && cropOfferSellerId(cropOfferId) == request.auth.uid && resource != null;
+    }
+
+    function cropOfferSellerId(cropOfferId) {
+        return get(/databases/$(database)/documents/cropOffers/$(cropOfferId)).data.sellerId;
     }
   }
 }

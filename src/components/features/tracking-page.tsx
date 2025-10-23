@@ -1,3 +1,4 @@
+
 import { DialogHeader, DialogTitle, DialogDescription } from "@/components/ui/dialog";
 import { GanttChartSquare, CircleCheck, CircleHelp, CircleX } from "lucide-react";
 import { Separator } from "@/components/ui/separator";
@@ -60,3 +61,5 @@ const StatusStep = ({ label, isComplete, isActive, isFinal = false }: { label: s
         <p className={`text-xs mt-1 ${isComplete ? 'text-foreground' : 'text-muted-foreground'}`}>{label}</p>
     </div>
 )
+
+    
