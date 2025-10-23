@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useTransition } from "react";
@@ -9,11 +10,11 @@ import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@
 import { HandCoins } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { submitLoanRequestAction } from "@/app/actions";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 import { organizations } from "@/lib/organizations";
-import { useUser } from "@/firebase";
+import { useUser, useFirestore } from "@/firebase";
 import { useLanguage } from "@/context/language-context";
+import { submitLoanRequest } from "@/firebase/firestore/mutations";
 
 const loanOrganizations = organizations.filter(org => org.services.includes("Loans"));
 
@@ -24,6 +25,7 @@ export default function LoanRequestForm() {
     const [success, setSuccess] = useState<boolean>(false);
     const { toast } = useToast();
     const { user, isUserLoading } = useUser();
+    const firestore = useFirestore();
 
     const [purpose, setPurpose] = useState("");
     const [amount, setAmount] = useState("");
@@ -33,7 +35,7 @@ export default function LoanRequestForm() {
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        if (!user) {
+        if (!user || !firestore) {
             setError("You must be logged in to submit a request.");
             return;
         }
@@ -41,15 +43,17 @@ export default function LoanRequestForm() {
         setError(null);
         setSuccess(false);
 
-        const formData = new FormData(event.currentTarget);
-        formData.set('userId', user.uid);
+        const loanData = {
+            purpose: purpose,
+            amount: Number(amount),
+            duration: Number(duration),
+            organizationId: organization,
+        };
 
 
         startTransition(async () => {
-            const response = await submitLoanRequestAction(formData);
-            if (response.error) {
-                setError(response.error);
-            } else {
+           try {
+                await submitLoanRequest(firestore, user.uid, loanData);
                 setSuccess(true);
                 setPurpose("");
                 setAmount("");
@@ -59,7 +63,9 @@ export default function LoanRequestForm() {
                     title: "Application Sent!",
                     description: "Your loan request has been sent.",
                 });
-            }
+           } catch (e: any) {
+                setError(e.message);
+           }
         });
     };
 

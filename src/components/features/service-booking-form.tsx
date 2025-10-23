@@ -13,13 +13,13 @@ import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover
 import { Card, CardContent } from "@/components/ui/card";
 import { Wrench, CalendarIcon, CircleDollarSign } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
-import { bookServiceAction } from "@/app/actions";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 import { organizations } from "@/lib/organizations";
 import { cn } from "@/lib/utils";
-import { useUser } from "@/firebase";
+import { useUser, useFirestore } from "@/firebase";
 import { useLanguage } from "@/context/language-context";
 import { produceData } from "@/lib/produce";
+import { bookService } from "@/firebase/firestore/mutations";
 
 const serviceOrganizations = organizations.filter(org => org.services.includes("Booking"));
 
@@ -36,6 +36,7 @@ export default function ServiceBookingForm() {
     const [success, setSuccess] = useState<boolean>(false);
     const { toast } = useToast();
     const { user, isUserLoading } = useUser();
+    const firestore = useFirestore();
 
     const [crop, setCrop] = useState("");
     const [area, setArea] = useState("");
@@ -51,7 +52,7 @@ export default function ServiceBookingForm() {
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        if (!user) {
+        if (!user || !firestore) {
             setError("You must be logged in to submit a request.");
             return;
         }
@@ -60,16 +61,17 @@ export default function ServiceBookingForm() {
             return;
         }
 
-        const formData = new FormData(event.currentTarget);
-        formData.set('date', format(date, "PPP"));
-        formData.set('userId', user.uid);
-
+        const bookingData = {
+            crop: crop,
+            area: Number(area),
+            bookingDate: format(date, "PPP"),
+            organizationId: organization,
+            plan: plan,
+        };
 
         startTransition(async () => {
-            const response = await bookServiceAction(formData);
-            if (response.error) {
-                setError(response.error);
-            } else {
+            try {
+                await bookService(firestore, user.uid, bookingData);
                 setSuccess(true);
                 setCrop("");
                 setArea("");
@@ -80,6 +82,8 @@ export default function ServiceBookingForm() {
                     title: "Service Booked!",
                     description: "Your farming plan request has been sent.",
                 });
+            } catch (e: any) {
+                setError(e.message);
             }
         });
     };
@@ -221,5 +225,3 @@ const InfoBox = ({ icon, title, value, isAccent }: { icon: React.ReactNode, titl
         <p className={cn("text-2xl font-bold mt-2", isAccent ? "text-accent" : "text-foreground")}>{value}</p>
     </div>
 );
-
-    

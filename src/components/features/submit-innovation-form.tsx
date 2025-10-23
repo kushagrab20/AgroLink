@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useTransition, ChangeEvent, useRef } from "react";
@@ -8,11 +9,11 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { submitInnovationAction } from "@/app/actions";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 import { UploadCloud, X } from "lucide-react";
 import { Progress } from "../ui/progress";
-import { useUser } from "@/firebase";
+import { useUser, useFirestore } from "@/firebase";
+import { submitInnovation } from "@/firebase/firestore/mutations";
 
 export default function SubmitInnovationForm() {
     const [isPending, startTransition] = useTransition();
@@ -20,6 +21,7 @@ export default function SubmitInnovationForm() {
     const [success, setSuccess] = useState<boolean>(false);
     const { toast } = useToast();
     const { user, isUserLoading } = useUser();
+    const firestore = useFirestore();
 
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
@@ -60,7 +62,7 @@ export default function SubmitInnovationForm() {
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        if (!user) {
+        if (!user || !firestore) {
             setError("You must be logged in to submit an innovation.");
             return;
         }
@@ -68,17 +70,15 @@ export default function SubmitInnovationForm() {
         setError(null);
         setSuccess(false);
 
-        const formData = new FormData(event.currentTarget);
-        if(imageUri) {
-            formData.set('imageUri', imageUri);
-        }
-        formData.set('userId', user.uid);
+        const innovationData = {
+            title,
+            description,
+            imageUri: imageUri || undefined,
+        };
 
         startTransition(async () => {
-            const response = await submitInnovationAction(formData);
-            if (response.error) {
-                setError(response.error);
-            } else {
+            try {
+                await submitInnovation(firestore, user.uid, innovationData);
                 setSuccess(true);
                 setTitle("");
                 setDescription("");
@@ -87,6 +87,8 @@ export default function SubmitInnovationForm() {
                     title: "Submission Received!",
                     description: "Your innovation has been sent for approval. Thank you!",
                 });
+            } catch (e: any) {
+                setError(e.message);
             }
         });
     };

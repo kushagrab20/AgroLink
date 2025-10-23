@@ -9,12 +9,12 @@ import { Label } from "@/components/ui/label";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { Card, CardContent } from "@/components/ui/card";
 import { useToast } from "@/hooks/use-toast";
-import { sellProduceAction } from "@/app/actions";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 import { UploadCloud, X } from "lucide-react";
 import { Progress } from "../ui/progress";
 import { produceData } from "@/lib/produce";
-import { useUser } from "@/firebase";
+import { useUser, useFirestore } from "@/firebase";
+import { listProduceForSale } from "@/firebase/firestore/mutations";
 
 export default function SellProduceForm() {
     const [isPending, startTransition] = useTransition();
@@ -22,6 +22,7 @@ export default function SellProduceForm() {
     const [success, setSuccess] = useState<boolean>(false);
     const { toast } = useToast();
     const { user, isUserLoading } = useUser();
+    const firestore = useFirestore();
 
     const [formState, setFormState] = useState({
         cropType: "",
@@ -75,24 +76,24 @@ export default function SellProduceForm() {
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        if (!user) {
+        if (!user || !firestore) {
             setError("You must be logged in to sell produce.");
             return;
         }
         setError(null);
         setSuccess(false);
 
-        const formData = new FormData(event.currentTarget);
-        if(imageUri) {
-            formData.set('imageUri', imageUri);
-        }
-        formData.set('sellerId', user.uid);
+        const offerData = {
+            cropType: formState.cropType,
+            quality: formState.grade,
+            quantity: Number(formState.quantity),
+            price: Number(formState.price),
+            imageUri: imageUri || undefined
+        };
 
         startTransition(async () => {
-            const response = await sellProduceAction(formData);
-            if (response.error) {
-                setError(response.error);
-            } else {
+            try {
+                await listProduceForSale(firestore, user.uid, offerData);
                 setSuccess(true);
                 setFormState({ cropType: "", grade: "A", quantity: "", price: "" });
                 clearImage();
@@ -100,6 +101,8 @@ export default function SellProduceForm() {
                     title: "Produce Listed!",
                     description: "Your produce has been successfully listed on the marketplace.",
                 });
+            } catch (e: any) {
+                setError(e.message);
             }
         });
     };
@@ -124,7 +127,7 @@ export default function SellProduceForm() {
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="space-y-2">
                             <Label htmlFor="cropType">Crop Type</Label>
-                            <Select name="crop" required value={formState.cropType} onValueChange={(v) => handleSelectChange('cropType', v)}>
+                            <Select name="cropType" required value={formState.cropType} onValueChange={(v) => handleSelectChange('cropType', v)}>
                                 <SelectTrigger id="cropType" className="bg-background/50 border-primary/30">
                                     <SelectValue placeholder="Select crop..." />
                                 </SelectTrigger>
@@ -193,7 +196,3 @@ export default function SellProduceForm() {
         </form>
     );
 }
-
-    
-
-    

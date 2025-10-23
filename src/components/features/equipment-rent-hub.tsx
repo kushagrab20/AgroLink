@@ -9,12 +9,12 @@ import { Tractor, Percent, CalendarDays, CircleDollarSign } from "lucide-react";
 import { Card, CardContent } from "@/components/ui/card";
 import { Label } from "@/components/ui/label";
 import { Input } from "@/components/ui/input";
-import { rentEquipmentAction } from "@/app/actions";
 import { useToast } from "@/hooks/use-toast";
 import { Alert, AlertDescription, AlertTitle } from "../ui/alert";
 import { organizations } from "@/lib/organizations";
-import { useUser } from "@/firebase";
+import { useUser, useFirestore } from "@/firebase";
 import { useLanguage } from "@/context/language-context";
+import { rentEquipment } from "@/firebase/firestore/mutations";
 
 const equipmentData: { [key: string]: { name: string; subsidy: number; } } = {
     tractor: { name: "Tractor", subsidy: 40 },
@@ -41,6 +41,7 @@ export default function EquipmentRentHub() {
     const [success, setSuccess] = useState<boolean>(false);
     const { toast } = useToast();
     const { user, isUserLoading } = useUser();
+    const firestore = useFirestore();
 
     const [equipment, setEquipment] = useState("tractor");
     const [duration, setDuration] = useState("1");
@@ -72,7 +73,7 @@ export default function EquipmentRentHub() {
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
-        if (!user) {
+        if (!user || !firestore) {
             setError("You must be logged in to submit a request.");
             return;
         }
@@ -80,22 +81,23 @@ export default function EquipmentRentHub() {
         setError(null);
         setSuccess(false);
 
-        const formData = new FormData(event.currentTarget);
-        formData.set('equipment', equipment);
-        formData.set('organization', organizationId);
-        formData.set('userId', user.uid);
-
+        const rentalData = {
+            equipmentType: equipment,
+            duration: Number(duration),
+            durationUnit: durationUnit,
+            organizationId: organizationId,
+        };
 
         startTransition(async () => {
-            const response = await rentEquipmentAction(formData);
-            if (response.error) {
-                setError(response.error);
-            } else {
+            try {
+                await rentEquipment(firestore, user.uid, rentalData);
                 setSuccess(true);
                 toast({
                     title: "Rental Request Sent!",
                     description: `${selectedEquipment.name} has been requested for ${duration} ${durationUnit}.`,
                 });
+            } catch (e: any) {
+                 setError(e.message);
             }
         });
     }
