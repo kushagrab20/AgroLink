@@ -20,6 +20,16 @@ const equipmentData: { [key: string]: { name: string; subsidy: number; } } = {
     tractor: { name: "Tractor", subsidy: 40 },
     harvester: { name: "Harvester", subsidy: 35 },
     drone: { name: "Farming Drone", subsidy: 50 },
+    plough: { name: "Plough", subsidy: 45 },
+    rotavator: { name: "Rotavator", subsidy: 40 },
+    seedDrill: { name: "Seed Drill", subsidy: 55 },
+    sprayer: { name: "Power Sprayer", subsidy: 30 },
+    transplanter: { name: "Transplanter", subsidy: 50 },
+    cultivator: { name: "Cultivator", subsidy: 40 },
+    waterPump: { name: "Water Pump", subsidy: 60 },
+    thresher: { name: "Thresher", subsidy: 35 },
+    reaper: { name: "Reaper", subsidy: 35 },
+    laserLeveler: { name: "Laser Land Leveler", subsidy: 65 },
 };
 
 const equipmentOrganizations = organizations.filter(org => org.services.includes("Equipment"));
