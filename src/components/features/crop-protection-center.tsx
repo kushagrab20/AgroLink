@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState, useMemo } from 'react';
@@ -7,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { cropProblems, seasonalTips, type CropProblem } from '@/lib/crop-problems';
 import { Button } from '../ui/button';
-import { ArrowLeft, Search, Lightbulb, Shield, Heart } from 'lucide-react';
+import { ArrowLeft, Search, Lightbulb, Shield, Heart, CloudRain } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../ui/dialog';
 import ExploreInnovations from './explore-innovations';
@@ -80,6 +81,7 @@ export default function CropProtectionCenter() {
                                 </Card>
                             </DialogTrigger>
                              <DialogContent className="bg-background/80 border-accent text-foreground p-0 max-w-4xl w-[95vw] data-[state=open]:animate-sprout-up backdrop-blur-xl rounded-lg">
+                                <DialogTitle className="sr-only">Explore Innovations</DialogTitle>
                                 <ExploreInnovations highlightId={selectedProblem.relatedInnovation.id}/>
                             </DialogContent>
                         </Dialog>
