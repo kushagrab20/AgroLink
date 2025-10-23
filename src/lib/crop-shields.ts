@@ -7,7 +7,7 @@ export const cropShieldInnovations: CropShieldInnovation[] = [
         title: "Eco-Sonic Crop Defender",
         description: "Uses nature’s rhythm — soft vibration frequencies — to repel insects like locusts, beetles, and grasshoppers safely. 100% eco-friendly and solar-powered.",
         category: "Pest Control",
-        imageUrl: "https://images.unsplash.com/photo-1599769395425-a136b81d6c8f?q=80&w=1287&auto=format&fit=crop",
+        imageUrl: "https://images.unsplash.com/photo-1579581910976-fc040a1b5d14?q=80&w=1287&auto=format&fit=crop",
         Icon: Mic,
     },
     {
