@@ -32,14 +32,14 @@ export const organizations: Organization[] = [
         contact: "9876543210", 
         services: ["Loans", "Equipment", "Booking"],
         rates: {
-            tractor: 1250,
-            harvester: 3000,
-            drone: 2250,
-            plough: 600,
-            rotavator: 900,
-            seedDrill: 1100,
-            waterPump: 500,
-            laserLeveler: 3500,
+            tractor: 1000,
+            harvester: 2400,
+            drone: 1800,
+            plough: 500,
+            rotavator: 700,
+            seedDrill: 900,
+            waterPump: 400,
+            laserLeveler: 2800,
         }
     },
     { 
@@ -49,12 +49,12 @@ export const organizations: Organization[] = [
         contact: "8765432109", 
         services: ["Equipment", "Booking", "Seeds"],
         rates: {
-            tractor: 1400,
-            drone: 2000,
-            sprayer: 750,
-            transplanter: 1500,
-            cultivator: 650,
-            reaper: 1250,
+            tractor: 1100,
+            drone: 1600,
+            sprayer: 600,
+            transplanter: 1200,
+            cultivator: 500,
+            reaper: 1000,
         }
     },
     { 
@@ -71,12 +71,12 @@ export const organizations: Organization[] = [
         contact: "6543210987", 
         services: ["Equipment", "Booking"],
         rates: {
-            tractor: 1300,
-            harvester: 3750,
-            drone: 2500,
-            rotavator: 1000,
-            thresher: 1750,
-            waterPump: 600,
+            tractor: 1050,
+            harvester: 3000,
+            drone: 2000,
+            rotavator: 800,
+            thresher: 1400,
+            waterPump: 500,
         }
     },
 ];
