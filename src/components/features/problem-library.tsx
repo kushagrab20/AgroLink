@@ -8,7 +8,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { Badge } from '@/components/ui/badge';
 import { cropProblems, seasonalTips, type CropProblem } from '@/lib/crop-problems';
 import { Button } from '../ui/button';
-import { ArrowLeft, Search, Lightbulb, Shield, Heart, CloudRain } from 'lucide-react';
+import { ArrowLeft, Search, Lightbulb, Shield, Heart, CloudRain, Rocket } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Dialog, DialogTrigger, DialogContent, DialogHeader, DialogTitle, DialogDescription } from '../ui/dialog';
 import ExploreInnovations from './explore-innovations';
