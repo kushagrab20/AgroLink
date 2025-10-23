@@ -18,10 +18,6 @@ import type { ChatAssistantInput } from "@/ai/flows/chat-assistant";
 import { z } from "zod";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { initializeFirebase } from "@/firebase/server-init";
-import { addDocumentNonBlocking } from "@/firebase/non-blocking-updates";
-import { FirestorePermissionError } from "@/firebase/errors";
-import { errorEmitter } from "@/firebase/error-emitter";
-
 
 const DiagnoseActionInputSchema = z.object({
   photoDataUri: z.string().min(1, { message: "Photo is required." }),
@@ -250,9 +246,14 @@ export async function submitLoanRequestAction(formData: FormData) {
     };
     const loanRequestsCollection = collection(firestore, 'users', validation.data.userId, 'loanRequests');
 
-    addDocumentNonBlocking(loanRequestsCollection, loanData);
-    
-    return { data: { message: "Loan application submitted successfully!" } };
+    try {
+        await addDoc(loanRequestsCollection, loanData);
+        return { data: { message: "Loan application submitted successfully!" } };
+    } catch (e: any) {
+        // Handle potential errors, such as permission denied
+        console.error("Firestore Error:", e);
+        return { error: e.message || "Failed to submit loan application due to a server error." };
+    }
 }
 
 const RentEquipmentSchema = z.object({
