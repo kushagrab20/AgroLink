@@ -2,7 +2,7 @@
 "use client";
 
 import { DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { Rocket, Lightbulb, PlusCircle, ShieldCheck } from 'lucide-react';
+import { Rocket, Lightbulb, PlusCircle } from 'lucide-react';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import ExploreInnovations from './explore-innovations';
 import SubmitInnovationForm from './submit-innovation-form';
