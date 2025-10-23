@@ -24,7 +24,7 @@ export default function SellProduceForm() {
     const { user, isUserLoading } = useUser();
 
     const [formState, setFormState] = useState({
-        crop: "",
+        cropType: "",
         grade: "A",
         quantity: "",
         price: "",
@@ -94,7 +94,7 @@ export default function SellProduceForm() {
                 setError(response.error);
             } else {
                 setSuccess(true);
-                setFormState({ crop: "", grade: "A", quantity: "", price: "" });
+                setFormState({ cropType: "", grade: "A", quantity: "", price: "" });
                 clearImage();
                 toast({
                     title: "Produce Listed!",
@@ -123,9 +123,9 @@ export default function SellProduceForm() {
                     
                     <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
                         <div className="space-y-2">
-                            <Label htmlFor="crop">Crop Type</Label>
-                            <Select name="crop" required value={formState.crop} onValueChange={(v) => handleSelectChange('crop', v)}>
-                                <SelectTrigger id="crop" className="bg-background/50 border-primary/30">
+                            <Label htmlFor="cropType">Crop Type</Label>
+                            <Select name="crop" required value={formState.cropType} onValueChange={(v) => handleSelectChange('cropType', v)}>
+                                <SelectTrigger id="cropType" className="bg-background/50 border-primary/30">
                                     <SelectValue placeholder="Select crop..." />
                                 </SelectTrigger>
                                 <SelectContent>
@@ -193,5 +193,7 @@ export default function SellProduceForm() {
         </form>
     );
 }
+
+    
 
     
