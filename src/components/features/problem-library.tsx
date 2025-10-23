@@ -81,13 +81,23 @@ export default function ProblemLibrary() {
                                 </Card>
                             </DialogTrigger>
                              <DialogContent className="bg-background/80 border-accent text-foreground p-0 max-w-4xl w-[95vw] data-[state=open]:animate-sprout-up backdrop-blur-xl rounded-lg">
-                                <DialogTitle className="sr-only">Explore Innovations</DialogTitle>
-                                <ExploreInnovations highlightId={selectedProblem.relatedInnovation.id}/>
+                                <DialogHeader className="p-6 border-b border-border/10 sticky top-0 bg-background/80 backdrop-blur-lg z-20">
+                                    <div className="flex items-center gap-4">
+                                    <Rocket className="w-8 h-8 text-accent" />
+                                    <div>
+                                        <DialogTitle className="text-2xl font-headline text-accent">Agri-Innovate Hub</DialogTitle>
+                                        <DialogDescription>Explore the future of farming technology</DialogDescription>
+                                    </div>
+                                    </div>
+                                </DialogHeader>
+                                <div className='p-6'>
+                                    <ExploreInnovations highlightId={selectedProblem.relatedInnovation.id}/>
+                                </div>
                             </DialogContent>
                         </Dialog>
 
                          <div className="text-center mt-4">
-                             <Button onClick={() => handleVote(selectedProblem.id)} size="lg" className="bg-white/10 border-2 border-white/20 text-white hover:bg-white/20">
+                             <Button onClick={() => handleVote(selectedProblem.id)} size="lg">
                                 <Heart className="w-5 h-5 mr-2 fill-pink-500 text-pink-500"/>
                                 Vote for this Solution ({votes[selectedProblem.id] || 0})
                             </Button>
@@ -168,4 +178,3 @@ export default function ProblemLibrary() {
         </div>
     );
 }
-

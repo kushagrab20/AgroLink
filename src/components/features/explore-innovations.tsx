@@ -53,7 +53,7 @@ export default function ExploreInnovations({ highlightId }: { highlightId?: stri
           <CarouselContent>
             {cropShieldInnovations.map((item) => (
                <CarouselItem key={item.id}>
-                 <Card className="bg-gradient-to-br from-green-900/40 to-green-800/20 border-2 border-primary/50 overflow-hidden shadow-2xl shadow-primary/10">
+                 <Card className="bg-gradient-to-br from-card/60 to-background/60 border-2 border-primary/20 overflow-hidden shadow-2xl shadow-primary/10">
                     <div className="grid md:grid-cols-2">
                         <div className="p-6 md:p-8 flex flex-col justify-center order-2 md:order-1">
                         {topInnovationId === item.id && (
@@ -61,16 +61,16 @@ export default function ExploreInnovations({ highlightId }: { highlightId?: stri
                                 <Award className="w-4 h-4 mr-2" /> Top Innovation
                             </Badge>
                         )}
-                        <h2 className="text-3xl font-headline text-green-300 mb-2 flex items-center gap-2">
+                        <h2 className="text-3xl font-headline text-primary mb-2 flex items-center gap-3">
                             <item.Icon className="w-8 h-8"/> {item.title}
                         </h2>
-                        <p className="text-green-100/80 mb-4">{item.description}</p>
-                        <div className="flex items-center gap-4 text-sm text-green-200/70 mb-6">
+                        <p className="text-foreground/80 mb-4">{item.description}</p>
+                        <div className="flex items-center gap-4 text-sm text-muted-foreground mb-6">
                             <span className="flex items-center gap-1.5"><Sun className="w-4 h-4 text-yellow-400"/>Solar-Powered</span>
                             <span className="flex items-center gap-1.5"><Wind className="w-4 h-4 text-sky-300"/>Eco-Friendly</span>
                         </div>
                         <div className="flex items-center gap-4">
-                            <Button onClick={() => handleVote(item.id)} size="lg" className="bg-white/10 border-2 border-white/20 text-white hover:bg-white/20">
+                            <Button onClick={() => handleVote(item.id)} size="lg">
                                 <Heart className="w-5 h-5 mr-2 fill-pink-500 text-pink-500"/>
                                 Vote ({votes[item.id]})
                             </Button>
@@ -78,15 +78,15 @@ export default function ExploreInnovations({ highlightId }: { highlightId?: stri
                         </div>
                         <div className="relative min-h-[250px] md:min-h-0 order-1 md:order-2">
                             <Image src={item.imageUrl} alt={item.title} fill className="object-cover"/>
-                            <div className="absolute inset-0 bg-green-950/20"></div>
+                            <div className="absolute inset-0 bg-gradient-to-t from-background/50 via-transparent to-transparent"></div>
                         </div>
                     </div>
                     </Card>
                </CarouselItem>
             ))}
           </CarouselContent>
-           <CarouselPrevious className="left-2" />
-           <CarouselNext className="right-2" />
+           <CarouselPrevious className="left-2 bg-background/50 hover:bg-background" />
+           <CarouselNext className="right-2 bg-background/50 hover:bg-background" />
         </Carousel>
         <div className="py-2 text-center text-sm text-muted-foreground">
             Slide {current} of {cropShieldInnovations.length}

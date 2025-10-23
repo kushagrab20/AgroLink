@@ -13,12 +13,12 @@ export default function InnovationGarden() {
 
   return (
     <div className="max-h-[85vh] h-full flex flex-col">
-      <DialogHeader className="p-6 border-b border-white/10 sticky top-0 bg-background/80 backdrop-blur-lg z-20">
+      <DialogHeader className="p-6 border-b border-border/10 sticky top-0 bg-background/80 backdrop-blur-lg z-20">
         <div className="flex items-center gap-4">
-          <ShieldCheck className="w-8 h-8 text-accent" />
+          <Rocket className="w-8 h-8 text-accent" />
           <div>
-            <DialogTitle className="text-2xl font-headline text-accent">Smart Crop Shield Hub</DialogTitle>
-            <DialogDescription>Protecting Every Leaf with the Power of Innovation.</DialogDescription>
+            <DialogTitle className="text-2xl font-headline text-accent">{t.newIdeas.dialogTitle}</DialogTitle>
+            <DialogDescription>{t.newIdeas.dialogDescription}</DialogDescription>
           </div>
         </div>
       </DialogHeader>
@@ -27,11 +27,11 @@ export default function InnovationGarden() {
           <TabsList className="m-6 bg-primary/10">
             <TabsTrigger value="explore" className="gap-2">
               <Lightbulb className="w-4 h-4" />
-              Explore Innovations
+              {t.newIdeas.exploreTitle}
             </TabsTrigger>
             <TabsTrigger value="submit" className="gap-2">
               <PlusCircle className="w-4 h-4" />
-              Farmer’s Creative Corner
+              {t.newIdeas.submitTitle}
             </TabsTrigger>
           </TabsList>
           <TabsContent value="explore" className="flex-1 overflow-y-auto px-6 pb-6 mt-0">
