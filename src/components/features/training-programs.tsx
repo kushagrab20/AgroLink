@@ -27,16 +27,14 @@ export default function TrainingPrograms() {
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             {trainingPrograms.map((program) => (
                 <Card key={program.id} className="bg-card/50 border-primary/20 overflow-hidden flex flex-col animate-sprout-up">
-                    <CardHeader className="p-0">
-                        <div className="relative w-full h-48">
-                            <Image
-                                src={program.imageUrl}
-                                alt={program.title}
-                                fill
-                                className="object-cover"
-                            />
-                        </div>
-                    </CardHeader>
+                    <div className="relative w-full h-48">
+                        <Image
+                            src={program.imageUrl}
+                            alt={program.title}
+                            fill
+                            className="object-cover"
+                        />
+                    </div>
                     <div className="p-4 flex flex-col flex-grow">
                         <CardTitle className="text-xl font-headline text-accent">{program.title}</CardTitle>
                         <CardDescription className="text-sm text-accent/80">{program.provider}</CardDescription>
