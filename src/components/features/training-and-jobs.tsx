@@ -1,4 +1,3 @@
-
 "use client";
 
 import { DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -7,6 +6,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import FindJobs from './find-jobs';
 import TrainingPrograms from './training-programs';
 import { useLanguage } from '@/context/language-context';
+import JoinCooperative from './join-cooperative';
 
 export default function TrainingAndJobs() {
   const { t } = useLanguage();
@@ -32,6 +32,10 @@ export default function TrainingAndJobs() {
               <GraduationCap className="w-4 h-4" />
               {t.trainingJobs.trainingProgramsTitle}
             </TabsTrigger>
+            <TabsTrigger value="cooperatives" className="gap-2">
+              <Users className="w-4 h-4" />
+              Join a Cooperative
+            </TabsTrigger>
           </TabsList>
           <TabsContent value="jobs" className="flex-1 overflow-y-auto px-6 pb-6 mt-0">
             <FindJobs />
@@ -39,10 +43,11 @@ export default function TrainingAndJobs() {
           <TabsContent value="training" className="flex-1 overflow-y-auto px-6 pb-6 mt-0">
             <TrainingPrograms />
           </TabsContent>
+          <TabsContent value="cooperatives" className="flex-1 overflow-y-auto px-6 pb-6 mt-0">
+            <JoinCooperative />
+          </TabsContent>
         </Tabs>
       </div>
     </div>
   );
 }
-
-    
