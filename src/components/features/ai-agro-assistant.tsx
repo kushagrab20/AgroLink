@@ -1,8 +1,8 @@
 "use client";
 
 import { useState } from 'react';
-import { Bot, Leaf, Droplets, Cloud, Tag, Layers, TestTube, MessageSquare } from 'lucide-react';
-import CropDoctor from './crop-doctor';
+import { Bot, Leaf, Droplets, Cloud, Tag, Layers, TestTube, MessageSquare, Shield } from 'lucide-react';
+import CropProtectionCenter from './crop-protection-center';
 import FertilizerCalculator from './fertilizer-calculator';
 import WeatherForecast from './weather-forecast';
 import MandiPrices from './mandi-prices';
@@ -21,7 +21,7 @@ export default function AiAgroAssistant() {
   
   const features = [
     { id: 'chat-assistant', title: t.aiAssistant.featureChatAssistant, icon: <MessageSquare className="w-5 h-5" />, component: <ChatAssistant /> },
-    { id: 'crop-doctor', title: t.aiAssistant.featureCropDoctor, icon: <Leaf className="w-5 h-5" />, component: <CropDoctor /> },
+    { id: 'crop-protection', title: 'Crop Protection', icon: <Shield className="w-5 h-5" />, component: <CropProtectionCenter /> },
     { id: 'fertilizer-calculator', title: t.aiAssistant.featureFertilizerCalculator, icon: <TestTube className="w-5 h-5" />, component: <FertilizerCalculator /> },
     { id: 'weather-forecast', title: t.aiAssistant.featureWeatherForecast, icon: <Cloud className="w-5 h-5" />, component: <WeatherForecast /> },
     { id: 'mandi-prices', title: t.aiAssistant.featureMandiPrices, icon: <Tag className="w-5 h-5" />, component: <MandiPrices /> },
