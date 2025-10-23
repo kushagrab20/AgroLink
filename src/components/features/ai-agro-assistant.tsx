@@ -1,3 +1,4 @@
+
 "use client";
 
 import { useState } from 'react';
@@ -5,7 +6,7 @@ import { Bot, Leaf, Droplets, Cloud, Tag, Layers, TestTube, MessageSquare, Shiel
 import CropProtectionCenter from './crop-protection-center';
 import FertilizerCalculator from './fertilizer-calculator';
 import WeatherForecast from './weather-forecast';
-import MandiPrices from './mandi-prices';
+import MarketView from './market-view';
 import SoilHealthGuide from './soil-health-guide';
 import WaterUseAdvisor from './water-use-advisor';
 import ChatAssistant from './chat-assistant';
@@ -14,6 +15,7 @@ import { Button } from '../ui/button';
 import { useLanguage } from '@/context/language-context';
 import CharacterAnimation from '../dashboard/character-animation';
 import { Card } from '../ui/card';
+import MagicalMarketplace from './magical-marketplace';
 
 export default function AiAgroAssistant() {
   const { t } = useLanguage();
@@ -24,7 +26,7 @@ export default function AiAgroAssistant() {
     { id: 'crop-protection', title: 'Crop Protection', icon: <Shield className="w-5 h-5" />, component: <CropProtectionCenter /> },
     { id: 'fertilizer-calculator', title: t.aiAssistant.featureFertilizerCalculator, icon: <TestTube className="w-5 h-5" />, component: <FertilizerCalculator /> },
     { id: 'weather-forecast', title: t.aiAssistant.featureWeatherForecast, icon: <Cloud className="w-5 h-5" />, component: <WeatherForecast /> },
-    { id: 'mandi-prices', title: t.aiAssistant.featureMandiPrices, icon: <Tag className="w-5 h-5" />, component: <MandiPrices /> },
+    { id: 'mandi-prices', title: t.aiAssistant.featureMandiPrices, icon: <Tag className="w-5 h-5" />, component: <MarketView /> },
     { id: 'soil-health', title: t.aiAssistant.featureSoilHealth, icon: <Layers className="w-5 h-5" />, component: <SoilHealthGuide /> },
     { id: 'water-advisor', title: t.aiAssistant.featureWaterAdvisor, icon: <Droplets className="w-5 h-5" />, component: <WaterUseAdvisor /> },
   ];
@@ -69,3 +71,4 @@ export default function AiAgroAssistant() {
     </Card>
   );
 }
+
