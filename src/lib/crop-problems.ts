@@ -1,4 +1,4 @@
-import { Shield, Bug, Droplets, Sun, Wind, CloudSnow, Flame } from 'lucide-react';
+import { Shield, Bug, Droplets, Sun, Wind, CloudSnow, Flame, CloudRain } from 'lucide-react';
 import type { LucideIcon } from 'lucide-react';
 
 export type SolutionStep = {
