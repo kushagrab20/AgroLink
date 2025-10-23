@@ -18,6 +18,10 @@ import type { ChatAssistantInput } from "@/ai/flows/chat-assistant";
 import { z } from "zod";
 import { collection, addDoc, serverTimestamp } from "firebase/firestore";
 import { initializeFirebase } from "@/firebase/server-init";
+import { addDocumentNonBlocking } from "@/firebase/non-blocking-updates";
+import { FirestorePermissionError } from "@/firebase/errors";
+import { errorEmitter } from "@/firebase/error-emitter";
+
 
 const DiagnoseActionInputSchema = z.object({
   photoDataUri: z.string().min(1, { message: "Photo is required." }),
@@ -235,22 +239,20 @@ export async function submitLoanRequestAction(formData: FormData) {
     }
     
     const {firestore} = initializeFirebase();
+    const loanData = {
+        purpose: validation.data.purpose,
+        amount: validation.data.amount,
+        duration: validation.data.duration,
+        organizationId: validation.data.organization,
+        userId: validation.data.userId,
+        status: "Pending",
+        dateRequested: serverTimestamp(),
+    };
     const loanRequestsCollection = collection(firestore, 'users', validation.data.userId, 'loanRequests');
 
-    try {
-        await addDoc(loanRequestsCollection, {
-            purpose: validation.data.purpose,
-            amount: validation.data.amount,
-            duration: validation.data.duration,
-            organizationId: validation.data.organization,
-            userId: validation.data.userId,
-            status: "Pending",
-            dateRequested: serverTimestamp(),
-        });
-        return { data: { message: "Loan application submitted successfully!" } };
-    } catch (e: any) {
-        return { error: e.message || "Failed to submit loan request." };
-    }
+    addDocumentNonBlocking(loanRequestsCollection, loanData);
+    
+    return { data: { message: "Loan application submitted successfully!" } };
 }
 
 const RentEquipmentSchema = z.object({
