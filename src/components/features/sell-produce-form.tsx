@@ -14,6 +14,7 @@ import { UploadCloud, X } from "lucide-react";
 import { Progress } from "../ui/progress";
 import { produceData } from "@/lib/produce";
 import { useUser, useFirestore } from "@/firebase";
+import { listProduceForSaleAction } from "@/app/actions";
 import { listProduceForSale } from "@/firebase/firestore/mutations";
 
 export default function SellProduceForm() {
@@ -88,7 +89,7 @@ export default function SellProduceForm() {
             quality: formState.grade,
             quantity: Number(formState.quantity),
             price: Number(formState.price),
-            imageUri: imageUri || undefined
+            imageUri: imageUri || undefined,
         };
 
         startTransition(async () => {

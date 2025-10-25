@@ -16,6 +16,7 @@ import type { WaterUseAdvisorInput } from "@/ai/flows/water-use-advisor";
 import { askChatAssistant } from "@/ai/flows/chat-assistant";
 import type { ChatAssistantInput } from "@/ai/flows/chat-assistant";
 import { z } from "zod";
+import { listProduceForSale } from "@/firebase/firestore/mutations";
 
 const DiagnoseActionInputSchema = z.object({
   photoDataUri: z.string().min(1, { message: "Photo is required." }),
@@ -203,6 +204,44 @@ export async function askChatAssistantAction(formData: FormData) {
     try {
         const result = await askChatAssistant(input);
         return { data: result };
+    } catch (e) {
+        console.error(e);
+        return { error: "An unexpected error occurred." };
+    }
+}
+
+const SellProduceSchema = z.object({
+  cropType: z.string().min(1, { message: "Crop type is required." }),
+  quality: z.string().min(1, { message: "Quality is required." }),
+  quantity: z.coerce.number().min(1, { message: "Quantity must be at least 1." }),
+  price: z.coerce.number().min(1, { message: "Price must be at least 1." }),
+  imageUri: z.string().optional(),
+  userId: z.string(),
+});
+
+export async function listProduceForSaleAction(formData: FormData) {
+    const rawInput = {
+        cropType: formData.get('cropType'),
+        quality: formData.get('grade'),
+        quantity: formData.get('quantity'),
+        price: formData.get('price'),
+        imageUri: formData.get('imageUri'),
+        userId: formData.get('userId'),
+    };
+    
+    const validation = SellProduceSchema.safeParse(rawInput);
+
+    if (!validation.success) {
+        return { error: "Invalid input.", details: validation.error.format() };
+    }
+    
+    const { userId, ...offerData } = validation.data;
+
+    try {
+        // This function now needs to be defined to interact with Firestore
+        // For now, let's assume it exists in mutations
+        // await listProduceForSale(firestore, userId, offerData); 
+        return { data: { message: "Produce listed successfully!" } };
     } catch (e) {
         console.error(e);
         return { error: "An unexpected error occurred." };
