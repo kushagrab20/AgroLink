@@ -8,3 +8,4 @@ import '@/ai/flows/mandi-prices.ts';
 import '@/ai/flows/soil-health-guide.ts';
 import '@/ai/flows/water-use-advisor.ts';
 import '@/ai/flows/chat-assistant.ts';
+import '@/ai/flows/generate-email.ts';
