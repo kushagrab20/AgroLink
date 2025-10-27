@@ -90,7 +90,7 @@ export default function EquipmentRentHub() {
 
         startTransition(async () => {
             try {
-                await rentEquipment(firestore, user.uid, rentalData);
+                rentEquipment(firestore, user.uid, rentalData);
                 setSuccess(true);
                 toast({
                     title: "Rental Request Sent!",

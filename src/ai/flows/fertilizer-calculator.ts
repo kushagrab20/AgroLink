@@ -20,7 +20,7 @@ export type FertilizerCalculatorInput = z.infer<typeof FertilizerCalculatorInput
 const FertilizerCalculatorOutputSchema = z.object({
   fertilizerType: z.string().describe('The recommended type of fertilizer.'),
   quantity: z.string().describe('The recommended quantity of fertilizer.'),
-  estimatedCost: z.string().describe('An estimated cost for the recommended fertilizer.'),
+  estimatedCost: z.string().describe('An estimated cost for the recommended fertilizer in Indian Rupees (₹).'),
   applicationSchedule: z.string().describe('A safe and effective application schedule.'),
 });
 export type FertilizerCalculatorOutput = z.infer<typeof FertilizerCalculatorOutputSchema>;
@@ -42,7 +42,7 @@ const prompt = ai.definePrompt({
   Based on this, provide the following:
   1.  **Fertilizer Type**: Recommend a suitable fertilizer (e.g., NPK 10-20-20, Urea).
   2.  **Quantity**: Calculate the total quantity needed for the specified area.
-  3.  **Estimated Cost**: Provide a rough cost estimate in the local currency (assume INR).
+  3.  **Estimated Cost**: Provide a rough cost estimate in Indian Rupees (₹).
   4.  **Application Schedule**: Suggest a safe and effective schedule for applying the fertilizer (e.g., "Apply 50% at sowing, 25% after 30 days, 25% after 60 days").
 
   Generate a concise and practical recommendation.`,
