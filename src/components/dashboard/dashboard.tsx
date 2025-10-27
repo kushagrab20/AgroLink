@@ -1,3 +1,4 @@
+
 "use client";
 
 import DashboardCard from './dashboard-card';
@@ -7,7 +8,7 @@ import TrainingAndJobs from '../features/training-and-jobs';
 import MagicalMarketplace from '../features/magical-marketplace';
 import { useLanguage } from '@/context/language-context';
 import GovernmentNetwork from '../features/government-network';
-import UberForFarming from '../features/uber-for-farming';
+import AgroService from '../features/agro-service';
 import CharacterAnimation from './character-animation';
 import AiAgroAssistant from '../features/ai-agro-assistant';
 import { cn } from '@/lib/utils';
@@ -35,7 +36,7 @@ export default function Dashboard() {
       title: t.rentServices.title,
       description: t.rentServices.description,
       icon: <Tractor className="w-8 h-8" />,
-      content: <UberForFarming />,
+      content: <AgroService />,
       className: "lg:col-span-1",
     },
     {

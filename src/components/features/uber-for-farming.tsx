@@ -1,3 +1,4 @@
+
 "use client";
 
 import { DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
@@ -7,7 +8,7 @@ import ServiceBookingForm from './service-booking-form';
 import FindLocalServices from './find-local-services';
 import { useLanguage } from '@/context/language-context';
 
-export default function UberForFarming() {
+export default function AgroService() {
     const { t } = useLanguage();
 
     const serviceFeatures = [

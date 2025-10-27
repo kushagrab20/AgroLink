@@ -189,9 +189,9 @@ const enTranslations: TranslationContent = {
     checkStatusDescription: "See the status of your requests.",
   },
   rentServices: {
-    title: "Uber for Farming",
+    title: "Agro Service",
     description: "Book services for your farm.",
-    dialogTitle: "Uber for Farming",
+    dialogTitle: "Agro Service",
     dialogDescription: "Book on-demand farming services from local self-help groups and organizations.",
     bookServiceTitle: "Book a Service",
     bookServiceDescription: "Schedule plowing, harvesting, or drone services.",
@@ -320,9 +320,9 @@ export const translations: Translations = {
     },
     rentServices: {
         ...enTranslations.rentServices,
-        title: "खेती के लिए उबर",
+        title: "एग्रो सर्विस",
         description: "अपने खेत के लिए सेवाएं बुक करें।",
-        dialogTitle: "खेती के लिए उबर",
+        dialogTitle: "एग्रो सर्विस",
         dialogDescription: "स्थानीय स्वयं सहायता समूहों और संगठनों से मांग पर खेती सेवाएं बुक करें।",
     },
     newIdeas: {
@@ -500,5 +500,3 @@ export const translations: Translations = {
     welcome: { title: "آپ کے فارمورس میں خوش آمدید", description: "آپ کو جس چیز کی ضرورت ہے، آپ کی انگلیوں پر۔" }
   },
 };
-
-    
