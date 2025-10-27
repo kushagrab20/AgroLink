@@ -15,8 +15,11 @@ import { getWaterUseAdvice } from "@/ai/flows/water-use-advisor";
 import type { WaterUseAdvisorInput } from "@/ai/flows/water-use-advisor";
 import { askChatAssistant } from "@/ai/flows/chat-assistant";
 import type { ChatAssistantInput } from "@/ai/flows/chat-assistant";
+import { generateEmail } from "@/ai/flows/generate-email";
 import { z } from "zod";
 import { listProduceForSale } from "@/firebase/firestore/mutations";
+import fs from 'fs/promises';
+import path from 'path';
 
 const DiagnoseActionInputSchema = z.object({
   photoDataUri: z.string().min(1, { message: "Photo is required." }),
@@ -245,5 +248,43 @@ export async function listProduceForSaleAction(formData: FormData) {
     } catch (e) {
         console.error(e);
         return { error: "An unexpected error occurred." };
+    }
+}
+
+
+const DraftEmailActionInputSchema = z.object({
+  userName: z.string(),
+  userEmail: z.string().email(),
+});
+
+export async function draftEmailFromNoteAction(formData: FormData) {
+    const rawInput = {
+        userName: formData.get('userName'),
+        userEmail: formData.get('userEmail'),
+    };
+
+    const validation = DraftEmailActionInputSchema.safeParse(rawInput);
+
+    if (!validation.success) {
+        return { error: "Invalid input.", details: validation.error.format() };
+    }
+
+    try {
+        const notesPath = path.join(process.cwd(), 'Notes.txt');
+        const userQuery = await fs.readFile(notesPath, 'utf-8');
+
+        const { userName } = validation.data;
+        const emailContent = await generateEmail({ userName, userQuery });
+        
+        const mailtoLink = `mailto:?subject=${encodeURIComponent(emailContent.subject)}&body=${encodeURIComponent(emailContent.body)}`;
+        
+        return { data: { mailtoLink } };
+
+    } catch (e: any) {
+        console.error(e);
+        if (e.code === 'ENOENT') {
+            return { error: "The Notes.txt file could not be found." };
+        }
+        return { error: "An unexpected error occurred while drafting the email." };
     }
 }

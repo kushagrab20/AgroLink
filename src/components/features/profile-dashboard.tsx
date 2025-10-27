@@ -1,14 +1,18 @@
 
 "use client";
 
+import { useTransition } from 'react';
 import { DialogContent, DialogHeader, DialogTitle, DialogDescription } from '@/components/ui/dialog';
-import { User, Sprout, Tractor, Star, HandCoins, History } from 'lucide-react';
+import { User, Sprout, Tractor, Star, HandCoins, History, Mail } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Separator } from '../ui/separator';
+import { Button } from '../ui/button';
 import { useUser } from '@/firebase';
 import { useLanguage } from '@/context/language-context';
+import { useToast } from '@/hooks/use-toast';
+import { draftEmailFromNoteAction } from '@/app/actions';
 
 const achievements = [
     { icon: <HandCoins className="w-4 h-4"/>, label: 'First Loan Approved' },
@@ -26,6 +30,8 @@ const recentActivity = [
 export default function ProfileDashboard() {
   const { user } = useUser();
   const { t } = useLanguage();
+  const [isDrafting, startDrafting] = useTransition();
+  const { toast } = useToast();
 
   const profile = {
     name: user?.isAnonymous ? 'Anonymous Farmer' : (user?.displayName || user?.email?.split('@')[0] || 'New Farmer'),
@@ -35,6 +41,40 @@ export default function ProfileDashboard() {
     farmSize: '15 Acres',
     primaryCrops: ['Grapes', 'Onions', 'Tomatoes'],
 };
+
+  const handleSendNote = () => {
+    if (!user || user.isAnonymous || !user.email) {
+      toast({
+        variant: "destructive",
+        title: "Login Required",
+        description: "Please log in with an email account to send notes.",
+      });
+      return;
+    }
+
+    startDrafting(async () => {
+      const formData = new FormData();
+      formData.append('userName', profile.name);
+      formData.append('userEmail', user.email!);
+
+      const result = await draftEmailFromNoteAction(formData);
+
+      if (result.error) {
+        toast({
+          variant: "destructive",
+          title: "Error Drafting Email",
+          description: result.error,
+        });
+      } else if (result.data?.mailtoLink) {
+        // Open the user's default email client
+        window.location.href = result.data.mailtoLink;
+        toast({
+          title: "Email Drafted!",
+          description: "Your email client should now be open with the draft.",
+        });
+      }
+    });
+  };
 
   return (
     <DialogContent className="bg-background/80 border-accent text-foreground p-0 max-w-4xl w-[95vw] data-[state=open]:animate-sprout-up backdrop-blur-xl rounded-lg">
@@ -50,15 +90,19 @@ export default function ProfileDashboard() {
       </DialogHeader>
       <div className="flex-1 overflow-y-auto p-6 space-y-6">
         <Card className="bg-card/50 border-primary/20">
-            <CardContent className="pt-6 flex items-center gap-4">
+            <CardContent className="pt-6 flex flex-col sm:flex-row items-center gap-4">
                  <Avatar className="w-20 h-20 border-2 border-primary">
                     <AvatarImage src={profile.avatar} alt={profile.name} />
                     <AvatarFallback><Sprout /></AvatarFallback>
                 </Avatar>
-                <div>
-                    <h2 className="text-2xl font-bold font-headline text-primary">{profile.name}</h2>
-                    <p className="text-muted-foreground">{user?.isAnonymous ? 'Anonymous User' : profile.email}</p>
+                <div className="flex-1">
+                    <h2 className="text-2xl font-bold font-headline text-primary text-center sm:text-left">{profile.name}</h2>
+                    <p className="text-muted-foreground text-center sm:text-left">{user?.isAnonymous ? 'Anonymous User' : profile.email}</p>
                 </div>
+                 <Button onClick={handleSendNote} disabled={isDrafting}>
+                  <Mail className="mr-2 h-4 w-4" />
+                  {isDrafting ? 'Drafting...' : 'Send Note via Email'}
+                </Button>
             </CardContent>
         </Card>
 
@@ -120,5 +164,3 @@ export default function ProfileDashboard() {
     </DialogContent>
   );
 }
-
-    
