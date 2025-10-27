@@ -121,6 +121,7 @@ type ProduceOfferData = {
     quality: string;
     quantity: number;
     price: number;
+    description?: string;
     imageUri?: string;
 };
 

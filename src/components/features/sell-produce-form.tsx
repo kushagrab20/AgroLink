@@ -14,8 +14,8 @@ import { UploadCloud, X } from "lucide-react";
 import { Progress } from "../ui/progress";
 import { produceData } from "@/lib/produce";
 import { useUser, useFirestore } from "@/firebase";
-import { listProduceForSaleAction } from "@/app/actions";
 import { listProduceForSale } from "@/firebase/firestore/mutations";
+import { Textarea } from "../ui/textarea";
 
 export default function SellProduceForm() {
     const [isPending, startTransition] = useTransition();
@@ -30,12 +30,13 @@ export default function SellProduceForm() {
         grade: "A",
         quantity: "",
         price: "",
+        description: "",
     });
     const [imageUri, setImageUri] = useState<string | null>(null);
     const [uploadProgress, setUploadProgress] = useState(0);
     const fileInputRef = useRef<HTMLInputElement>(null);
 
-    const handleInputChange = (e: ChangeEvent<HTMLInputElement>) => {
+    const handleInputChange = (e: ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
         const { name, value } = e.target;
         setFormState(prev => ({...prev, [name]: value}));
     };
@@ -89,6 +90,7 @@ export default function SellProduceForm() {
             quality: formState.grade,
             quantity: Number(formState.quantity),
             price: Number(formState.price),
+            description: formState.description,
             imageUri: imageUri || undefined,
         };
 
@@ -96,7 +98,7 @@ export default function SellProduceForm() {
             try {
                 await listProduceForSale(firestore, user.uid, offerData);
                 setSuccess(true);
-                setFormState({ cropType: "", grade: "A", quantity: "", price: "" });
+                setFormState({ cropType: "", grade: "A", quantity: "", price: "", description: "" });
                 clearImage();
                 toast({
                     title: "Produce Listed!",
@@ -163,6 +165,18 @@ export default function SellProduceForm() {
                             <Label htmlFor="price">Expected Price (₹ per Quintal)</Label>
                             <Input id="price" name="price" type="number" placeholder="e.g., 2200" required value={formState.price} onChange={handleInputChange} className="bg-background/50 border-primary/30" />
                         </div>
+                    </div>
+
+                    <div className="space-y-2">
+                        <Label htmlFor="description">Description (Optional)</Label>
+                        <Textarea
+                            id="description"
+                            name="description"
+                            placeholder="e.g., 'Organically grown, fresh from our farm in Nashik.'"
+                            value={formState.description}
+                            onChange={handleInputChange}
+                            className="bg-background/50 border-primary/30"
+                        />
                     </div>
 
                     <div className="space-y-2">
