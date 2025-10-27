@@ -22,6 +22,33 @@ import AuthDialog from '../auth/auth-dialog';
 import ProfileDashboard from '../features/profile-dashboard';
 import { useTheme } from 'next-themes';
 import { useLanguage } from '@/context/language-context';
+import type { Language } from '@/lib/translations';
+
+const languageOptions: { code: Language; name: string }[] = [
+    { code: 'en', name: 'English' },
+    { code: 'hi', name: 'हिंदी' },
+    { code: 'as', name: 'অসমীয়া' },
+    { code: 'bn', name: 'বাংলা' },
+    { code: 'brx', name: 'बोड़ो' },
+    { code: 'doi', name: 'डोगरी' },
+    { code: 'gu', name: 'ગુજરાતી' },
+    { code: 'kn', name: 'ಕನ್ನಡ' },
+    { code: 'ks', name: 'کٲشُر' },
+    { code: 'kok', name: 'कोंकणी' },
+    { code: 'mai', name: 'मैथिली' },
+    { code: 'ml', name: 'മലയാളം' },
+    { code: 'mni', name: 'মৈতৈ' },
+    { code: 'mr', name: 'मराठी' },
+    { code: 'ne', name: 'नेपाली' },
+    { code: 'or', name: 'ଓଡ଼ିଆ' },
+    { code: 'pa', name: 'ਪੰਜਾਬੀ' },
+    { code: 'sa', name: 'संस्कृतम्' },
+    { code: 'sat', name: 'संताली' },
+    { code: 'sd', name: 'सिंधी' },
+    { code: 'ta', name: 'தமிழ்' },
+    { code: 'te', name: 'తెలుగు' },
+    { code: 'ur', name: 'اردو' },
+];
 
 export default function Header() {
   const { user, isUserLoading } = useUser();
@@ -113,13 +140,12 @@ export default function Header() {
                     <span>Language</span>
                 </DropdownMenuSubTrigger>
                 <DropdownMenuPortal>
-                    <DropdownMenuSubContent className="bg-background/80 backdrop-blur-md border-border">
-                        <DropdownMenuItem onClick={() => setLanguage('en')}>
-                            <span>English</span>
-                        </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => setLanguage('hi')}>
-                            <span>हिंदी</span>
-                        </DropdownMenuItem>
+                    <DropdownMenuSubContent className="bg-background/80 backdrop-blur-md border-border max-h-96 overflow-y-auto">
+                        {languageOptions.map(lang => (
+                            <DropdownMenuItem key={lang.code} onClick={() => setLanguage(lang.code)}>
+                                <span>{lang.name}</span>
+                            </DropdownMenuItem>
+                        ))}
                     </DropdownMenuSubContent>
                 </DropdownMenuPortal>
             </DropdownMenuSub>
