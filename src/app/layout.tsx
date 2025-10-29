@@ -38,12 +38,12 @@ export default function RootLayout({
         >
           <LanguageProvider>
             <FirebaseClientProvider>
-                <AuthProvider>
-                  <AuthModalProvider>
+                <AuthModalProvider>
+                  <AuthProvider>
                     {children}
-                    <AuthDialog />
-                  </AuthModalProvider>
-                </AuthProvider>
+                  </AuthProvider>
+                  <AuthDialog />
+                </AuthModalProvider>
             </FirebaseClientProvider>
           </LanguageProvider>
           <Toaster />

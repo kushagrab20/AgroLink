@@ -1,24 +1,36 @@
+
 "use client";
 
 import { useEffect } from 'react';
 import { useAuth, useUser } from '@/firebase';
 import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 import { Sprout } from 'lucide-react';
+import AuthDialog from '@/components/auth/auth-dialog';
+import { useAuthModal } from '@/context/auth-modal-context';
 
 export default function AuthProvider({ children }: { children: React.ReactNode }) {
   const auth = useAuth();
   const { user, isUserLoading } = useUser();
+  const { setIsAuthModalOpen } = useAuthModal();
 
   useEffect(() => {
     // If there is no user and we are not in a loading state,
     // it means the initial auth check is complete and no user was found.
-    // In this case, we initiate an anonymous sign-in.
+    // In this case, we initiate an anonymous sign-in to get a temporary UID.
     if (!isUserLoading && !user && auth) {
       initiateAnonymousSignIn(auth);
     }
   }, [user, isUserLoading, auth]);
 
-  if (isUserLoading) {
+  useEffect(() => {
+    // If loading is complete and the user is anonymous, open the auth modal.
+    if (!isUserLoading && user?.isAnonymous) {
+      setIsAuthModalOpen(true);
+    }
+  }, [user, isUserLoading, setIsAuthModalOpen]);
+
+
+  if (isUserLoading || !user) {
     // Show a loading screen while Firebase is determining the auth state,
     // or while the anonymous user is being created.
     return (
@@ -29,8 +41,16 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
     );
   }
 
-  // If loading is complete, but there is still no user for any reason,
-  // we can show a minimal UI or an error, but for now we'll show the main app
-  // as anonymous sign-in should be in progress.
+  // If the user is anonymous, we keep the AuthDialog open and don't render the main app children
+  // until they log in or register.
+  if (user.isAnonymous) {
+      return (
+        <div className="fixed inset-0 bg-background z-50 flex flex-col items-center justify-center">
+            {/* The AuthDialog will be open due to the effect above */}
+        </div>
+      );
+  }
+
+  // If the user is a real, authenticated user, show the app.
   return <>{children}</>;
 }
