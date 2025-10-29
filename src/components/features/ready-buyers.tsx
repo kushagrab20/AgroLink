@@ -39,7 +39,7 @@ export default function ReadyBuyers() {
                             </div>
                              <div className="flex justify-around text-sm text-muted-foreground">
                                 <span className="flex items-center gap-1"><Weight className="w-4 h-4"/> {buyer.quantity} Quintals</span>
-                                <span className="flex items-center gap-1"><CircleDollarSign className="w-4 h-4"/> ₹{buyer.price}/Quintal</span>
+                                <span className="flex items-center gap-1"><CircleDollarSign className="w-4 h-4"/> ₹{buyer.price.toLocaleString('en-IN')}/Quintal</span>
                             </div>
                         </CardContent>
                         <CardFooter className="p-4 pt-0">

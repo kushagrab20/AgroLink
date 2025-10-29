@@ -115,11 +115,11 @@ export default function LoanRequestForm() {
                             <div className="grid grid-cols-2 gap-4">
                                 <div className="space-y-2">
                                     <Label htmlFor="amount">{t.forms.amountLabel}</Label>
-                                    <Input id="amount" name="amount" type="number" placeholder={t.forms.amountPlaceholder} required value={amount} onChange={(e) => setAmount(e.target.value)} className="bg-background/50 border-primary/30" />
+                                    <Input id="amount" name="amount" type="number" placeholder="e.g., 50000" required value={amount} onChange={(e) => setAmount(e.target.value)} className="bg-background/50 border-primary/30" />
                                 </div>
                                 <div className="space-y-2">
                                     <Label htmlFor="duration">{t.forms.durationLabel}</Label>
-                                    <Input id="duration" name="duration" type="number" placeholder={t.forms.durationPlaceholder} required value={duration} onChange={(e) => setDuration(e.target.value)} className="bg-background/50 border-primary/30" />
+                                    <Input id="duration" name="duration" type="number" placeholder="e.g., 24" required value={duration} onChange={(e) => setDuration(e.target.value)} className="bg-background/50 border-primary/30" />
                                 </div>
                             </div>
                              <div className="space-y-2">

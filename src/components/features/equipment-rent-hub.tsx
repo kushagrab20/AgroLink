@@ -68,7 +68,7 @@ export default function EquipmentRentHub() {
         return totalMonths * rentPerMonth;
     };
     
-    const dailyRate = rentPerMonth ? (rentPerMonth / 30).toFixed(2) : "0.00";
+    const dailyRate = rentPerMonth ? (rentPerMonth / 30) : 0;
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -183,9 +183,9 @@ export default function EquipmentRentHub() {
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-                                <InfoBox icon={<CircleDollarSign/>} title={t.forms.totalRent} value={organizationId ? `₹${calculateTotal().toLocaleString()}` : 'N/A'} />
+                                <InfoBox icon={<CircleDollarSign/>} title={t.forms.totalRent} value={organizationId ? `₹${calculateTotal().toLocaleString('en-IN')}` : 'N/A'} />
                                 <InfoBox icon={<Percent/>} title={t.forms.govtDiscount} value={organizationId ? `${selectedEquipment.subsidy}%` : 'N/A'} />
-                                <InfoBox icon={<CalendarDays/>} title={t.forms.costPerDay} value={organizationId ? `₹${dailyRate}/day` : 'N/A'} />
+                                <InfoBox icon={<CalendarDays/>} title={t.forms.costPerDay} value={organizationId ? `₹${dailyRate.toLocaleString('en-IN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}/day` : 'N/A'} />
                             </div>
 
                             <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending || isUserLoading || !equipment || !duration || !organizationId}>

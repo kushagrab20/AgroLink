@@ -33,7 +33,7 @@ const prompt = ai.definePrompt({
 
   Generate a realistic but *simulated* real-time market price (Mandi price) for the following crop: {{{cropName}}}.
 
-  - The price should be in Indian Rupees (₹) per quintal.
+  - The price must be in Indian Rupees (₹) per quintal. Use the "₹" symbol.
   - The price should fluctuate slightly each time to simulate real-time changes.
   - Also provide a price trend: 'up', 'down', or 'stable'.
 

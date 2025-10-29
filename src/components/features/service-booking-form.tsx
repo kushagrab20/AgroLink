@@ -141,7 +141,7 @@ export default function ServiceBookingForm() {
                                             className="h-auto flex flex-col items-center justify-center p-3"
                                         >
                                             <span className="font-bold text-base">{servicePlans[planKey].name}</span>
-                                            <span className="text-xs text-muted-foreground">₹{servicePlans[planKey].pricePerAcre}/acre</span>
+                                            <span className="text-xs text-muted-foreground">₹{servicePlans[planKey].pricePerAcre.toLocaleString('en-IN')}/acre</span>
                                         </Button>
                                     ))}
                                 </div>
@@ -204,7 +204,7 @@ export default function ServiceBookingForm() {
                             </div>
 
                              <div className="grid grid-cols-1 gap-4 text-center">
-                                <InfoBox icon={<CircleDollarSign/>} title={t.forms.estimatedCost} value={`₹${totalCost.toLocaleString()}`} isAccent/>
+                                <InfoBox icon={<CircleDollarSign/>} title={t.forms.estimatedCost} value={`₹${totalCost.toLocaleString('en-IN')}`} isAccent/>
                             </div>
 
                             <Button type="submit" className="w-full font-bold text-lg py-6" disabled={isPending || isUserLoading || !crop || !area || !date || !organization}>

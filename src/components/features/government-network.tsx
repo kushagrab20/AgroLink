@@ -14,10 +14,10 @@ import LocalOrganizationsList from './local-organizations-list';
 import TrackingPage from './tracking-page';
 
 const fundingData = [
-  { name: 'Nashik', 'State Funds': 4000, 'Central Funds': 2400, amt: 2400 },
-  { name: 'Pune', 'State Funds': 3000, 'Central Funds': 1398, amt: 2210 },
-  { name: 'Nagpur', 'State Funds': 2000, 'Central Funds': 9800, amt: 2290 },
-  { name: 'Aurangabad', 'State Funds': 2780, 'Central Funds': 3908, amt: 2000 },
+  { name: 'Nashik', 'State Funds': 4000000, 'Central Funds': 2400000 },
+  { name: 'Pune', 'State Funds': 3000000, 'Central Funds': 1398000 },
+  { name: 'Nagpur', 'State Funds': 2000000, 'Central Funds': 9800000 },
+  { name: 'Aurangabad', 'State Funds': 2780000, 'Central Funds': 3908000 },
 ];
 
 
@@ -120,14 +120,14 @@ export default function GovernmentNetwork() {
                     <ResponsiveContainer>
                         <RechartsBarChart data={fundingData}>
                             <XAxis dataKey="name" stroke="hsl(var(--muted-foreground))" fontSize={12} />
-                            <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickFormatter={(value) => `₹${Number(value) / 1000}k`}/>
+                            <YAxis stroke="hsl(var(--muted-foreground))" fontSize={12} tickFormatter={(value) => `₹${Number(value) / 100000}L`}/>
                             <Tooltip
                                 contentStyle={{
                                     background: "hsl(var(--background))",
                                     border: "1px solid hsl(var(--border))",
                                     color: "hsl(var(--foreground))"
                                 }}
-                                 formatter={(value: number) => `₹${value.toLocaleString()}`}
+                                 formatter={(value: number) => `₹${value.toLocaleString('en-IN')}`}
                             />
                             <Bar dataKey="State Funds" stackId="a" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
                             <Bar dataKey="Central Funds" stackId="a" fill="hsl(var(--accent))" radius={[4, 4, 0, 0]}/>

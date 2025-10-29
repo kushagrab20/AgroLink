@@ -76,7 +76,7 @@ export default function NegotiateForm({ buyer }: { buyer: Buyer }) {
                                 <>
                                     <div className="grid grid-cols-2 gap-4 text-center">
                                         <InfoBox icon={<Weight/>} title="Required Qty" value={`${buyer.quantity} Quintals`} />
-                                        <InfoBox icon={<CircleDollarSign/>} title="Buyer's Offer" value={`₹${buyer.price}/Quintal`} />
+                                        <InfoBox icon={<CircleDollarSign/>} title="Buyer's Offer" value={`₹${buyer.price.toLocaleString('en-IN')}/Quintal`} />
                                     </div>
                                     <div className="space-y-2">
                                         <Label htmlFor="proposedPrice">Your Proposed Price (₹ per Quintal)</Label>
