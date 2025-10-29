@@ -41,7 +41,7 @@ const prompt = ai.definePrompt({
   - {{{this}}}
   {{/each}}
 
-  - The price must be in Indian Rupees (₹) per quintal. Use the "₹" symbol.
+  - The price **MUST** be in Indian Rupees (₹) per quintal. Always use the "₹" symbol and format it like "₹2,350 / quintal".
   - The price should fluctuate slightly each time to simulate real-time changes.
   - Also provide a price trend for each crop: 'up', 'down', or 'stable'.
   - Return the data as an array in the 'prices' field.
