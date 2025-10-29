@@ -17,7 +17,7 @@ export type MandiPriceInput = z.infer<typeof MandiPriceInputSchema>;
 
 const PriceDataSchema = z.object({
   cropName: z.string().describe("The name of the crop."),
-  price: z.string().describe("The simulated market price of the crop, including units (e.g., '₹2,500 / quintal')."),
+  price: z.number().describe("The simulated market price of the crop as a number, without any currency symbol or text."),
   trend: z.enum(['up', 'down', 'stable']).describe("The recent price trend."),
 });
 
@@ -41,13 +41,13 @@ const prompt = ai.definePrompt({
   - {{{this}}}
   {{/each}}
 
-  - The price **MUST** be in Indian Rupees (₹) per quintal. Always use the "₹" symbol and format it like "₹2,350 / quintal".
+  - The price **MUST** be a pure number, representing the value in Indian Rupees per quintal. Do not include any currency symbols or text.
   - The price should fluctuate slightly each time to simulate real-time changes.
   - Also provide a price trend for each crop: 'up', 'down', or 'stable'.
   - Return the data as an array in the 'prices' field.
 
-  Example for "Wheat": "₹2,350 / quintal", trend: "up"
-  Example for "Tomato": "₹1,800 / quintal", trend: "down"
+  Example for "Wheat": 2350, trend: "up"
+  Example for "Tomato": 1800, trend: "down"
   `,
 });
 

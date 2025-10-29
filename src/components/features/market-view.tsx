@@ -7,7 +7,6 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { getMandiPriceAction } from '@/app/actions';
 import { cn } from '@/lib/utils';
 import { produceData } from '@/lib/produce';
-import { Skeleton } from '../ui/skeleton';
 
 const trendIcons: { [key: string]: React.ReactNode } = {
   up: <ArrowUp className="w-5 h-5 text-green-500" />,
@@ -17,7 +16,7 @@ const trendIcons: { [key: string]: React.ReactNode } = {
 
 type PriceData = {
     cropName: string;
-    price: string;
+    price: number;
     trend: 'up' | 'down' | 'stable';
 };
 
@@ -27,7 +26,7 @@ const getInitialPrices = (): Record<string, PriceData> => {
     produceData.forEach((produce, index) => {
         initial[produce.name] = {
             cropName: produce.name,
-            price: `₹${(2000 + index * 150).toLocaleString('en-IN')}`, // Example initial price
+            price: 2000 + index * 150, // Example initial price
             trend: 'stable'
         };
     });
@@ -53,9 +52,9 @@ const PriceCard = ({ item, isLive }: { item: PriceData, isLive: boolean }) => (
         <CardContent>
             <div className={cn("flex items-center gap-3 transition-all duration-300", !isLive && "animate-pulse")}>
                 {isLive ? trendIcons[item.trend] : <Minus className="w-5 h-5 text-gray-500"/>}
-                <p className="text-2xl font-bold text-accent">{item.price}</p>
+                <p className="text-2xl font-bold text-accent">₹{item.price.toLocaleString('en-IN')}</p>
             </div>
-            <p className="text-xs text-muted-foreground mt-1">per quintal</p>
+            <p className="text-xs text-muted-foreground mt-1">/ quintal</p>
         </CardContent>
     </Card>
 );
