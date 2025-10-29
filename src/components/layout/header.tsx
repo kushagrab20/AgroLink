@@ -23,6 +23,7 @@ import ProfileDashboard from '../features/profile-dashboard';
 import { useTheme } from 'next-themes';
 import { useLanguage } from '@/context/language-context';
 import type { Language } from '@/lib/translations';
+import { Button } from '../ui/button';
 
 const languageOptions: { code: Language; name: string }[] = [
     { code: 'en', name: 'English' },
@@ -84,93 +85,92 @@ export default function Header() {
             </h1>
         </div>
       </div>
-      <Dialog>
+      <div className="flex items-center gap-2">
         <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Avatar className="cursor-pointer border-2 border-border hover:border-primary transition-colors">
-               <AvatarImage src={user && !user.isAnonymous ? `https://picsum.photos/seed/${user.uid}/100/100` : ''} alt={user?.displayName || ''} />
-              <AvatarFallback className="bg-secondary text-primary font-bold">
-                {isUserLoading ? <Sprout className="animate-spin" /> : <UserIcon />}
-              </AvatarFallback>
-            </Avatar>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent className="w-56 bg-background/80 backdrop-blur-md border-border" align="end">
-            {user && !user.isAnonymous && (
-              <>
-                <DropdownMenuLabel className='truncate'>
-                  {user.email}
-                </DropdownMenuLabel>
-                <DropdownMenuSeparator />
-              </>
-            )}
-            <DialogTrigger asChild>
-              <DropdownMenuItem>
-                <UserIcon className="mr-2 h-4 w-4" />
-                <span>My Profile</span>
-              </DropdownMenuItem>
-            </DialogTrigger>
-
-             <DropdownMenuSub>
-                <DropdownMenuSubTrigger>
-                    <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0 mr-2" />
-                    <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100 mr-2" />
-                    <span>Toggle theme</span>
-                </DropdownMenuSubTrigger>
-                <DropdownMenuPortal>
-                    <DropdownMenuSubContent className="bg-background/80 backdrop-blur-md border-border">
-                        <DropdownMenuItem onClick={() => setTheme("light")}>
-                            <Sun className="mr-2 h-4 w-4" />
-                            <span>Light</span>
-                        </DropdownMenuItem>
-                        <DropdownMenuItem onClick={() => setTheme("dark")}>
-                            <Moon className="mr-2 h-4 w-4" />
-                            <span>Dark</span>
-                        </DropdownMenuItem>
-                         <DropdownMenuItem onClick={() => setTheme("system")}>
-                            <Laptop className="mr-2 h-4 w-4" />
-                            <span>System</span>
-                        </DropdownMenuItem>
-                    </DropdownMenuSubContent>
-                </DropdownMenuPortal>
-            </DropdownMenuSub>
-            
-            <DropdownMenuSub>
-                <DropdownMenuSubTrigger>
-                    <Languages className="mr-2 h-4 w-4" />
-                    <span>Language</span>
-                </DropdownMenuSubTrigger>
-                <DropdownMenuPortal>
-                    <DropdownMenuSubContent className="bg-background/80 backdrop-blur-md border-border max-h-96 overflow-y-auto">
-                        {languageOptions.map(lang => (
-                            <DropdownMenuItem key={lang.code} onClick={() => setLanguage(lang.code)}>
-                                <span>{lang.name}</span>
-                            </DropdownMenuItem>
-                        ))}
-                    </DropdownMenuSubContent>
-                </DropdownMenuPortal>
-            </DropdownMenuSub>
-
-            <DropdownMenuSeparator />
-            
-            {user?.isAnonymous ? (
-              <DialogTrigger asChild>
-                 <DropdownMenuItem>
-                    <LogIn className="mr-2 h-4 w-4" />
-                    <span>Login/Register</span>
+            <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon">
+                    <Sun className="h-[1.2rem] w-[1.2rem] rotate-0 scale-100 transition-all dark:-rotate-90 dark:scale-0" />
+                    <Moon className="absolute h-[1.2rem] w-[1.2rem] rotate-90 scale-0 transition-all dark:rotate-0 dark:scale-100" />
+                    <span className="sr-only">Toggle theme</span>
+                </Button>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent align="end" className="bg-background/80 backdrop-blur-md border-border">
+                <DropdownMenuItem onClick={() => setTheme("light")}>
+                    Light
                 </DropdownMenuItem>
-              </DialogTrigger>
-            ) : (
-              <DropdownMenuItem onClick={handleLogout}>
-                <LogOut className="mr-2 h-4 w-4" />
-                <span>Logout</span>
-              </DropdownMenuItem>
-            )}
-          </DropdownMenuContent>
+                <DropdownMenuItem onClick={() => setTheme("dark")}>
+                    Dark
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={() => setTheme("system")}>
+                    System
+                </DropdownMenuItem>
+            </DropdownMenuContent>
         </DropdownMenu>
 
-        {/* The Dialog Content depends on the user's auth state */}
-        {user?.isAnonymous ? <AuthDialog /> : <ProfileDashboard />}
-      </Dialog>
+        <Dialog>
+            <DropdownMenu>
+            <DropdownMenuTrigger asChild>
+                <Avatar className="cursor-pointer border-2 border-border hover:border-primary transition-colors">
+                <AvatarImage src={user && !user.isAnonymous ? `https://picsum.photos/seed/${user.uid}/100/100` : ''} alt={user?.displayName || ''} />
+                <AvatarFallback className="bg-secondary text-primary font-bold">
+                    {isUserLoading ? <Sprout className="animate-spin" /> : <UserIcon />}
+                </AvatarFallback>
+                </Avatar>
+            </DropdownMenuTrigger>
+            <DropdownMenuContent className="w-56 bg-background/80 backdrop-blur-md border-border" align="end">
+                {user && !user.isAnonymous && (
+                <>
+                    <DropdownMenuLabel className='truncate'>
+                    {user.email}
+                    </DropdownMenuLabel>
+                    <DropdownMenuSeparator />
+                </>
+                )}
+                <DialogTrigger asChild>
+                <DropdownMenuItem>
+                    <UserIcon className="mr-2 h-4 w-4" />
+                    <span>My Profile</span>
+                </DropdownMenuItem>
+                </DialogTrigger>
+                
+                <DropdownMenuSub>
+                    <DropdownMenuSubTrigger>
+                        <Languages className="mr-2 h-4 w-4" />
+                        <span>Language</span>
+                    </DropdownMenuSubTrigger>
+                    <DropdownMenuPortal>
+                        <DropdownMenuSubContent className="bg-background/80 backdrop-blur-md border-border max-h-96 overflow-y-auto">
+                            {languageOptions.map(lang => (
+                                <DropdownMenuItem key={lang.code} onClick={() => setLanguage(lang.code)}>
+                                    <span>{lang.name}</span>
+                                </DropdownMenuItem>
+                            ))}
+                        </DropdownMenuSubContent>
+                    </DropdownMenuPortal>
+                </DropdownMenuSub>
+
+                <DropdownMenuSeparator />
+                
+                {user?.isAnonymous ? (
+                <DialogTrigger asChild>
+                    <DropdownMenuItem>
+                        <LogIn className="mr-2 h-4 w-4" />
+                        <span>Login/Register</span>
+                    </DropdownMenuItem>
+                </DialogTrigger>
+                ) : (
+                <DropdownMenuItem onClick={handleLogout}>
+                    <LogOut className="mr-2 h-4 w-4" />
+                    <span>Logout</span>
+                </DropdownMenuItem>
+                )}
+            </DropdownMenuContent>
+            </DropdownMenu>
+
+            {/* The Dialog Content depends on the user's auth state */}
+            {user?.isAnonymous ? <AuthDialog /> : <ProfileDashboard />}
+        </Dialog>
+      </div>
     </header>
   );
 }
