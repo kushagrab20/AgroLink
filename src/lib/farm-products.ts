@@ -14,7 +14,7 @@ export const farmProducts: FarmProduct[] = [
         name: "High-Yield Wheat Seeds",
         category: "Seeds",
         price: "₹850 / 10kg",
-        imageUrl: "https://images.unsplash.com/photo-1507633698782-f4461c3b5313?q=80&w=800",
+        imageUrl: "https://picsum.photos/seed/wheat-seeds/800/800",
         description: "Certified high-yield wheat seeds for rabi season."
     },
     {
@@ -22,7 +22,7 @@ export const farmProducts: FarmProduct[] = [
         name: "Organic NPK Fertilizer",
         category: "Fertilizers",
         price: "₹1,200 / 50kg bag",
-        imageUrl: "https://images.unsplash.com/photo-1591958643590-2181775f426a?q=80&w=800",
+        imageUrl: "https://picsum.photos/seed/fertilizer-bag/800/800",
         description: "Balanced NPK fertilizer for all crop types."
     },
     {
@@ -30,7 +30,7 @@ export const farmProducts: FarmProduct[] = [
         name: "Hand Trowel",
         category: "Tools",
         price: "₹350",
-        imageUrl: "https://images.unsplash.com/photo-1632734185197-b89e37b777a8?q=80&w=800",
+        imageUrl: "https://picsum.photos/seed/gardening-trowel/800/800",
         description: "Durable, rust-resistant hand trowel for planting and weeding."
     },
     {
@@ -38,7 +38,7 @@ export const farmProducts: FarmProduct[] = [
         name: "Neem Oil Bio-Pesticide",
         category: "Pesticides",
         price: "₹700 / liter",
-        imageUrl: "https://images.unsplash.com/photo-1627521554628-9c1b373b7d6a?q=80&w=800",
+        imageUrl: "https://picsum.photos/seed/pesticide-bottle/800/800",
         description: "Effective organic solution for controlling common pests."
     },
 ];
