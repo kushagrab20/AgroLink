@@ -21,7 +21,7 @@ export const farmProducts: FarmProduct[] = [
         id: "prod-2",
         name: "Organic NPK Fertilizer",
         category: "Fertilizers",
-        price: "₹1200 / 50kg bag",
+        price: "₹1,200 / 50kg bag",
         imageUrl: "https://images.unsplash.com/photo-1615114814213-954131038555?q=80&w=800",
         description: "Balanced NPK fertilizer for all crop types."
     },
