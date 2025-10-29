@@ -19,7 +19,7 @@ const DailyForecastSchema = z.object({
     day: z.string().describe("The day of the week (e.g., Monday)."),
     temperature: z.string().describe("The predicted temperature (e.g., '25°C')."),
     condition: z.string().describe("The weather condition (e.g., 'Sunny', 'Partly Cloudy')."),
-    icon: z.enum(['Sunny', 'PartlyCloudy', 'Cloudy', 'Rainy', 'Stormy']).describe("A single keyword representing the weather condition for icon mapping."),
+    icon: z.string().describe("A single keyword representing the weather condition for icon mapping (e.g., 'Sunny', 'PartlyCloudy', 'Cloudy', 'Rainy', 'Stormy')."),
 });
 
 const WeatherForecastOutputSchema = z.object({

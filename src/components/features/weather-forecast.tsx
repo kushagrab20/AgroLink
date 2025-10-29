@@ -145,7 +145,7 @@ export default function WeatherForecast() {
                     <Card key={index} className="bg-card/50 border-primary/20 p-4 flex flex-col items-center justify-between animate-sprout-up" style={{ animationDelay: `${index * 100}ms`}}>
                       <p className="font-bold font-headline text-primary">{day.day}</p>
                       <div className="my-2">
-                        {weatherIcons[day.icon] || <Sun className="w-10 h-10" />}
+                        {weatherIcons[day.icon] || <CloudSun className="w-10 h-10 text-gray-400" />}
                       </div>
                       <p className="font-semibold text-lg">{day.temperature}</p>
                       <p className="text-sm text-muted-foreground">{day.condition}</p>
