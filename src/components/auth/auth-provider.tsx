@@ -5,7 +5,6 @@ import { useEffect } from 'react';
 import { useAuth, useUser } from '@/firebase';
 import { initiateAnonymousSignIn } from '@/firebase/non-blocking-login';
 import { Sprout } from 'lucide-react';
-import AuthDialog from '@/components/auth/auth-dialog';
 import { useAuthModal } from '@/context/auth-modal-context';
 
 export default function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -22,17 +21,8 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
     }
   }, [user, isUserLoading, auth]);
 
-  useEffect(() => {
-    // If loading is complete and the user is anonymous, open the auth modal.
-    if (!isUserLoading && user?.isAnonymous) {
-      setIsAuthModalOpen(true);
-    }
-  }, [user, isUserLoading, setIsAuthModalOpen]);
-
-
-  if (isUserLoading || !user) {
-    // Show a loading screen while Firebase is determining the auth state,
-    // or while the anonymous user is being created.
+  if (isUserLoading) {
+    // Show a loading screen only during the initial auth check.
     return (
       <div className="fixed inset-0 bg-background z-50 flex flex-col items-center justify-center gap-4">
         <Sprout className="w-16 h-16 text-primary animate-bounce" />
@@ -41,16 +31,7 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
     );
   }
 
-  // If the user is anonymous, we keep the AuthDialog open and don't render the main app children
-  // until they log in or register.
-  if (user.isAnonymous) {
-      return (
-        <div className="fixed inset-0 bg-background z-50 flex flex-col items-center justify-center">
-            {/* The AuthDialog will be open due to the effect above */}
-        </div>
-      );
-  }
-
-  // If the user is a real, authenticated user, show the app.
+  // Once loading is complete, always render the app content.
+  // The useAuthRequired hook will handle showing the login modal for protected actions.
   return <>{children}</>;
 }
