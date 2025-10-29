@@ -1,9 +1,12 @@
+
 "use client";
 
+import { useState } from 'react';
 import { Dialog, DialogContent, DialogTrigger, DialogTitle } from '@/components/ui/dialog';
 import { Card, CardContent, CardHeader, CardTitle as CardTitleComponent, CardDescription } from '@/components/ui/card';
 import { cn } from '@/lib/utils';
 import type { ReactNode } from 'react';
+import { useAuthRequired } from '@/hooks/use-auth-required';
 
 type DashboardCardProps = {
   title: string;
@@ -16,10 +19,24 @@ type DashboardCardProps = {
 };
 
 export default function DashboardCard({ title, description, icon, children, triggerContent, className, dialogContentClassName }: DashboardCardProps) {
+  const [isOpen, setIsOpen] = useState(false);
+  const checkAuth = useAuthRequired();
+
+  const handleCardClick = (e: React.MouseEvent<HTMLDivElement>) => {
+    // Prevent the dialog from opening if the user is not authenticated.
+    if (!checkAuth()) {
+      e.preventDefault();
+      setIsOpen(false);
+    } else {
+      setIsOpen(true);
+    }
+  };
+
   return (
-    <Dialog>
+    <Dialog open={isOpen} onOpenChange={setIsOpen}>
       <DialogTrigger asChild>
         <Card
+          onClick={handleCardClick}
           className={cn(
             "group relative bg-card/60 border border-border/50 backdrop-blur-sm transition-all duration-300 cursor-pointer overflow-hidden transform hover:-translate-y-2 h-full shadow-lg hover:shadow-2xl hover:shadow-primary/10",
             "hover:border-primary/50",
