@@ -13,12 +13,12 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
     // If there is no user and we are not in a loading state,
     // it means the initial auth check is complete and no user was found.
     // In this case, we initiate an anonymous sign-in.
-    if (!isUserLoading && !user) {
+    if (!isUserLoading && !user && auth) {
       initiateAnonymousSignIn(auth);
     }
   }, [user, isUserLoading, auth]);
 
-  if (isUserLoading || !user) {
+  if (isUserLoading) {
     // Show a loading screen while Firebase is determining the auth state,
     // or while the anonymous user is being created.
     return (
@@ -29,6 +29,8 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
     );
   }
 
-  // Once we have a user (anonymous or registered), render the app.
+  // If loading is complete, but there is still no user for any reason,
+  // we can show a minimal UI or an error, but for now we'll show the main app
+  // as anonymous sign-in should be in progress.
   return <>{children}</>;
 }
