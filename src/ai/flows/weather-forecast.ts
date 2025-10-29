@@ -9,7 +9,6 @@
 
 import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
-import {googleAI} from '@genkit-ai/google-genai';
 
 const WeatherForecastInputSchema = z.object({
   location: z.string().describe('The city or area for the weather forecast.'),
