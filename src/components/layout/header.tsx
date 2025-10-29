@@ -78,6 +78,8 @@ export default function Header() {
   const handleLoginClick = () => {
     setIsAuthModalOpen(true);
   }
+  
+  const avatarUrl = user && !user.isAnonymous ? `https://picsum.photos/seed/${user.uid}/100/100` : undefined;
 
   return (
     <header className="fixed top-0 left-0 right-0 p-4 md:p-6 flex justify-between items-center w-full z-30 bg-background/30 backdrop-blur-lg border-b border-white/5">
@@ -117,7 +119,7 @@ export default function Header() {
             <DropdownMenu>
             <DropdownMenuTrigger asChild>
                 <Avatar className="cursor-pointer border-2 border-border hover:border-primary transition-colors">
-                <AvatarImage src={user && !user.isAnonymous ? `https://picsum.photos/seed/${user.uid}/100/100` : ''} alt={user?.displayName || ''} />
+                <AvatarImage src={avatarUrl} alt={user?.displayName || ''} />
                 <AvatarFallback className="bg-secondary text-primary font-bold">
                     {isUserLoading ? <Sprout className="animate-spin" /> : <UserIcon />}
                 </AvatarFallback>
