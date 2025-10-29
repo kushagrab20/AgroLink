@@ -7,6 +7,7 @@ import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/com
 import { getMandiPriceAction } from '@/app/actions';
 import { cn } from '@/lib/utils';
 import { produceData } from '@/lib/produce';
+import { Skeleton } from '../ui/skeleton';
 
 const trendIcons: { [key: string]: React.ReactNode } = {
   up: <ArrowUp className="w-5 h-5 text-green-500" />,
@@ -20,34 +21,66 @@ type PriceData = {
     trend: 'up' | 'down' | 'stable';
 };
 
+const PriceCard = ({ item }: { item: PriceData }) => (
+    <Card key={item.cropName} className={cn(
+        "bg-card/50 border-primary/10 transition-all duration-300 animate-sprout-up",
+        item.trend === 'up' && 'border-green-500/30',
+        item.trend === 'down' && 'border-red-500/30',
+    )}>
+        <CardHeader>
+            <CardTitle className="text-lg font-headline text-primary flex items-center gap-2"><Tag className='w-4 h-4' />{item.cropName}</CardTitle>
+            <CardDescription className="text-xs">Live Mandi Price</CardDescription>
+        </CardHeader>
+        <CardContent>
+            <div className="flex items-center gap-3">
+                {trendIcons[item.trend]}
+                <p className="text-2xl font-bold text-accent">{item.price}</p>
+            </div>
+            <p className="text-xs text-muted-foreground mt-1">per quintal</p>
+        </CardContent>
+    </Card>
+);
+
+const PriceCardSkeleton = () => (
+    <Card className="bg-card/50 border-primary/10 animate-pulse">
+        <CardHeader>
+            <Skeleton className="h-5 w-24 rounded-md" />
+            <Skeleton className="h-4 w-32 rounded-md mt-1" />
+        </CardHeader>
+        <CardContent>
+            <Skeleton className="h-8 w-28 rounded-md" />
+            <Skeleton className="h-4 w-20 rounded-md mt-2" />
+        </CardContent>
+    </Card>
+);
+
 export default function MarketView() {
-    const [prices, setPrices] = useState<PriceData[]>([]);
-    const [loading, setLoading] = useState(true);
+    const [prices, setPrices] = useState<Record<string, PriceData>>({});
+    const [loadingStates, setLoadingStates] = useState<Record<string, boolean>>({});
 
-    const fetchAllPrices = async () => {
-        setLoading(true);
-        const pricePromises = produceData.map(p => {
-            const formData = new FormData();
-            formData.append('cropName', p.name);
-            return getMandiPriceAction(formData);
-        });
-
-        const results = await Promise.all(pricePromises);
-        const newPrices: PriceData[] = results
-            .map((res, index) => {
-                if(res.data) {
-                    return {
-                        cropName: produceData[index].name,
-                        price: res.data.price,
-                        trend: res.data.trend,
-                    };
-                }
-                return null;
-            })
-            .filter((p): p is PriceData => p !== null);
+    const fetchPrice = async (cropName: string) => {
+        setLoadingStates(prev => ({ ...prev, [cropName]: true }));
         
-        setPrices(newPrices);
-        setLoading(false);
+        const formData = new FormData();
+        formData.append('cropName', cropName);
+        const res = await getMandiPriceAction(formData);
+
+        if (res.data) {
+            setPrices(prev => ({
+                ...prev,
+                [cropName]: {
+                    cropName: cropName,
+                    price: res.data.price,
+                    trend: res.data.trend,
+                }
+            }));
+        }
+        
+        setLoadingStates(prev => ({ ...prev, [cropName]: false }));
+    };
+
+    const fetchAllPrices = () => {
+        produceData.forEach(p => fetchPrice(p.name));
     };
 
     useEffect(() => {
@@ -56,46 +89,17 @@ export default function MarketView() {
         return () => clearInterval(interval);
     }, []);
 
-    if (loading && prices.length === 0) {
-        return (
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-                {Array(6).fill(0).map((_, index) => (
-                    <Card key={index} className="bg-card/50 border-primary/10 animate-pulse">
-                        <CardHeader>
-                            <div className="h-5 w-24 bg-muted rounded-md"></div>
-                            <div className="h-4 w-32 bg-muted rounded-md mt-1"></div>
-                        </CardHeader>
-                        <CardContent>
-                            <div className="h-8 w-28 bg-muted rounded-md"></div>
-                            <div className="h-4 w-20 bg-muted rounded-md mt-2"></div>
-                        </CardContent>
-                    </Card>
-                ))}
-            </div>
-        );
-    }
-    
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-            {prices.map((item) => (
-                <Card key={item.cropName} className={cn(
-                    "bg-card/50 border-primary/10 transition-all duration-300 animate-sprout-up",
-                    item.trend === 'up' && 'border-green-500/30',
-                    item.trend === 'down' && 'border-red-500/30',
-                )}>
-                    <CardHeader>
-                        <CardTitle className="text-lg font-headline text-primary flex items-center gap-2"><Tag className='w-4 h-4' />{item.cropName}</CardTitle>
-                        <CardDescription className="text-xs">Live Mandi Price</CardDescription>
-                    </CardHeader>
-                    <CardContent>
-                        <div className="flex items-center gap-3">
-                            {trendIcons[item.trend]}
-                            <p className="text-2xl font-bold text-accent">{item.price}</p>
-                        </div>
-                        <p className="text-xs text-muted-foreground mt-1">per quintal</p>
-                    </CardContent>
-                </Card>
-            ))}
+            {produceData.map((produce) => {
+                const priceData = prices[produce.name];
+                const isLoading = loadingStates[produce.name] !== false; // Consider loading if not explicitly false
+
+                if (priceData && !isLoading) {
+                    return <PriceCard key={produce.id} item={priceData} />;
+                }
+                return <PriceCardSkeleton key={produce.id} />;
+            })}
         </div>
     );
 }
