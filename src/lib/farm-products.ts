@@ -14,7 +14,7 @@ export const farmProducts: FarmProduct[] = [
         name: "High-Yield Wheat Seeds",
         category: "Seeds",
         price: "₹850 / 10kg",
-        imageUrl: "https://images.unsplash.com/photo-1615286522387-9a0d859736f8?q=80&w=800",
+        imageUrl: "https://images.unsplash.com/photo-1507633698782-f4461c3b5313?q=80&w=800",
         description: "Certified high-yield wheat seeds for rabi season."
     },
     {
