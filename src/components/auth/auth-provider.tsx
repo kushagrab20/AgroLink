@@ -3,14 +3,11 @@
 
 import { useEffect } from 'react';
 import { useAuth, useUser } from '@/firebase';
-import { Sprout } from 'lucide-react';
-import { useAuthModal } from '@/context/auth-modal-context';
 import { signInAnonymously } from 'firebase/auth';
 
 export default function AuthProvider({ children }: { children: React.ReactNode }) {
   const auth = useAuth();
   const { user, isUserLoading } = useUser();
-  const { isAuthModalOpen, setIsAuthModalOpen } = useAuthModal();
 
   useEffect(() => {
     // If there is no user and we are not in a loading state,
@@ -23,17 +20,8 @@ export default function AuthProvider({ children }: { children: React.ReactNode }
     }
   }, [user, isUserLoading, auth]);
 
-  // If loading, show a splash screen.
-  if (isUserLoading) {
-    return (
-      <div className="fixed inset-0 bg-background z-50 flex flex-col items-center justify-center gap-4">
-        <Sprout className="w-16 h-16 text-primary animate-bounce" />
-        <p className="text-primary/80">Connecting to Farmverse...</p>
-      </div>
-    );
-  }
-
-  // Once loading is complete, always render the app content.
-  // The useAuthRequired hook will handle showing the login modal for protected actions.
+  // Render the app content immediately.
+  // The useAuthRequired hook and other components will handle showing user-specific UI
+  // once the user state is determined.
   return <>{children}</>;
 }
