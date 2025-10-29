@@ -1,7 +1,7 @@
 
 "use client";
 
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { ArrowUp, ArrowDown, Minus, Tag } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { getMandiPriceAction } from '@/app/actions';
@@ -56,48 +56,44 @@ const PriceCardSkeleton = () => (
 
 export default function MarketView() {
     const [prices, setPrices] = useState<Record<string, PriceData>>({});
-    const [loadingStates, setLoadingStates] = useState<Record<string, boolean>>({});
+    const [isLoading, setIsLoading] = useState(true);
 
-    const fetchPrice = async (cropName: string) => {
-        setLoadingStates(prev => ({ ...prev, [cropName]: true }));
-        
-        const formData = new FormData();
-        formData.append('cropName', cropName);
-        const res = await getMandiPriceAction(formData);
+    const fetchAllPrices = useCallback(async () => {
+        setIsLoading(true);
+        const res = await getMandiPriceAction();
 
-        if (res.data) {
-            setPrices(prev => ({
-                ...prev,
-                [cropName]: {
-                    cropName: cropName,
-                    price: res.data.price,
-                    trend: res.data.trend,
-                }
-            }));
+        if (res.data && res.data.prices) {
+            const pricesMap = res.data.prices.reduce((acc: Record<string, PriceData>, priceData: PriceData) => {
+                acc[priceData.cropName] = priceData;
+                return acc;
+            }, {});
+            setPrices(pricesMap);
         }
-        
-        setLoadingStates(prev => ({ ...prev, [cropName]: false }));
-    };
-
-    const fetchAllPrices = () => {
-        produceData.forEach(p => fetchPrice(p.name));
-    };
+        setIsLoading(false);
+    }, []);
 
     useEffect(() => {
         fetchAllPrices();
         const interval = setInterval(fetchAllPrices, 30000); // Auto-refresh every 30 seconds
         return () => clearInterval(interval);
-    }, []);
+    }, [fetchAllPrices]);
+
+    if (isLoading && Object.keys(prices).length === 0) {
+        return (
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                {produceData.map((produce) => <PriceCardSkeleton key={produce.id} />)}
+            </div>
+        );
+    }
 
     return (
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
             {produceData.map((produce) => {
                 const priceData = prices[produce.name];
-                const isLoading = loadingStates[produce.name] !== false; // Consider loading if not explicitly false
-
-                if (priceData && !isLoading) {
+                if (priceData) {
                     return <PriceCard key={produce.id} item={priceData} />;
                 }
+                // Still show skeleton if a specific price hasn't loaded yet
                 return <PriceCardSkeleton key={produce.id} />;
             })}
         </div>

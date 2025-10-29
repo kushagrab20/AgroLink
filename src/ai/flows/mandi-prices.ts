@@ -11,13 +11,18 @@ import {ai} from '@/ai/genkit';
 import {z} from 'genkit';
 
 const MandiPriceInputSchema = z.object({
-  cropName: z.string().describe('The name of the crop to get the price for.'),
+  cropNames: z.array(z.string()).describe('The names of the crops to get the price for.'),
 });
 export type MandiPriceInput = z.infer<typeof MandiPriceInputSchema>;
 
-const MandiPriceOutputSchema = z.object({
+const PriceDataSchema = z.object({
+  cropName: z.string().describe("The name of the crop."),
   price: z.string().describe("The simulated market price of the crop, including units (e.g., '₹2,500 / quintal')."),
   trend: z.enum(['up', 'down', 'stable']).describe("The recent price trend."),
+});
+
+const MandiPriceOutputSchema = z.object({
+  prices: z.array(PriceDataSchema).describe("An array of price data for the requested crops."),
 });
 export type MandiPriceOutput = z.infer<typeof MandiPriceOutputSchema>;
 
@@ -31,11 +36,15 @@ const prompt = ai.definePrompt({
   output: {schema: MandiPriceOutputSchema},
   prompt: `You are an agricultural market data simulator.
 
-  Generate a realistic but *simulated* real-time market price (Mandi price) for the following crop: {{{cropName}}}.
+  For each of the following crop names, generate a realistic but *simulated* real-time market price (Mandi price):
+  {{#each cropNames}}
+  - {{{this}}}
+  {{/each}}
 
   - The price must be in Indian Rupees (₹) per quintal. Use the "₹" symbol.
   - The price should fluctuate slightly each time to simulate real-time changes.
-  - Also provide a price trend: 'up', 'down', or 'stable'.
+  - Also provide a price trend for each crop: 'up', 'down', or 'stable'.
+  - Return the data as an array in the 'prices' field.
 
   Example for "Wheat": "₹2,350 / quintal", trend: "up"
   Example for "Tomato": "₹1,800 / quintal", trend: "down"

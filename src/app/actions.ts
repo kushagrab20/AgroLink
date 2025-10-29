@@ -20,6 +20,7 @@ import { z } from "zod";
 import { listProduceForSale } from "@/firebase/firestore/mutations";
 import fs from 'fs/promises';
 import path from 'path';
+import { produceData } from "@/lib/produce";
 
 const DiagnoseActionInputSchema = z.object({
   photoDataUri: z.string().min(1, { message: "Photo is required." }),
@@ -105,29 +106,17 @@ export async function getWeatherForecastAction(formData: FormData) {
     }
 }
 
-const MandiPriceActionInputSchema = z.object({
-    cropName: z.string().min(1, { message: "Crop name is required." }),
-});
 
-export async function getMandiPriceAction(formData: FormData) {
-    const rawInput = {
-        cropName: formData.get('cropName'),
-    };
-
-    const validation = MandiPriceActionInputSchema.safeParse(rawInput);
-
-    if (!validation.success) {
-        return { error: "Invalid input.", details: validation.error.format() };
-    }
-
-    const input: MandiPriceInput = validation.data;
+export async function getMandiPriceAction() {
+    const cropNames = produceData.map(p => p.name);
+    const input: MandiPriceInput = { cropNames };
 
     try {
         const result = await getMandiPrice(input);
         return { data: result };
     } catch (e) {
         console.error(e);
-        return { error: "An unexpected error occurred while fetching the price." };
+        return { error: "An unexpected error occurred while fetching prices." };
     }
 }
 
