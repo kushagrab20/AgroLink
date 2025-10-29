@@ -37,7 +37,6 @@ const prompt = ai.definePrompt({
   name: 'weatherForecastPrompt',
   input: {schema: WeatherForecastInputSchema},
   output: {schema: WeatherForecastOutputSchema},
-  model: googleAI('gemini-1.5-flash-preview'),
   prompt: `You are a meteorological AI for farmers. Generate a 7-day weather forecast for {{{location}}}.
 
   Your output must be practical for farming. For each day, provide the day of the week, a realistic temperature, a simple weather condition, and an icon keyword.
