@@ -112,7 +112,7 @@ export default function SellProduceForm() {
                     description: "Your produce has been successfully listed on the marketplace.",
                 });
             } catch (e: any) {
-                setError(e.message);
+                setError(e.message || "An unexpected error occurred.");
             }
         });
     };

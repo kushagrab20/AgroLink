@@ -90,7 +90,7 @@ export default function ServiceBookingForm() {
                     description: "Your farming plan request has been sent.",
                 });
             } catch (e: any) {
-                setError(e.message);
+                setError(e.message || "An unexpected error occurred.");
             }
         });
     };

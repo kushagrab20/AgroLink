@@ -95,7 +95,7 @@ export default function SubmitInnovationForm() {
                     description: "Your innovation has been sent for approval. Thank you!",
                 });
             } catch (e: any) {
-                setError(e.message);
+                setError(e.message || "An unexpected error occurred.");
             }
         });
     };

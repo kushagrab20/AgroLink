@@ -1,7 +1,7 @@
 
 'use client';
 
-import { collection, addDoc, serverTimestamp, Firestore, doc, setDoc } from "firebase/firestore";
+import { collection, addDoc, serverTimestamp, Firestore } from "firebase/firestore";
 import { errorEmitter } from '@/firebase/error-emitter';
 import { FirestorePermissionError } from '@/firebase/errors';
 
@@ -13,7 +13,7 @@ type LoanRequestData = {
     organizationId: string;
 };
 
-export function submitLoanRequest(firestore: Firestore, userId: string, data: LoanRequestData) {
+export async function submitLoanRequest(firestore: Firestore, userId: string, data: LoanRequestData) {
     const loanRequestsCollection = collection(firestore, 'users', userId, 'loanRequests');
     const loanData = {
         ...data,
@@ -22,14 +22,16 @@ export function submitLoanRequest(firestore: Firestore, userId: string, data: Lo
         dateRequested: serverTimestamp(),
     };
     
-    addDoc(loanRequestsCollection, loanData).catch(error => {
+    try {
+        await addDoc(loanRequestsCollection, loanData);
+    } catch (error) {
         errorEmitter.emit('permission-error', new FirestorePermissionError({
             path: loanRequestsCollection.path,
             operation: 'create',
             requestResourceData: loanData
         }));
         throw error; // Re-throw to be caught by the calling transition
-    });
+    }
 }
 
 // --- Equipment Rental ---
@@ -40,7 +42,7 @@ type EquipmentRentalData = {
     organizationId: string;
 };
 
-export function rentEquipment(firestore: Firestore, userId: string, data: EquipmentRentalData) {
+export async function rentEquipment(firestore: Firestore, userId: string, data: EquipmentRentalData) {
     const equipmentRentalsCollection = collection(firestore, 'users', userId, 'equipmentRentals');
     const rentalData = {
         ...data,
@@ -49,14 +51,16 @@ export function rentEquipment(firestore: Firestore, userId: string, data: Equipm
         requestDate: serverTimestamp(),
     };
 
-    addDoc(equipmentRentalsCollection, rentalData).catch(error => {
+    try {
+        await addDoc(equipmentRentalsCollection, rentalData);
+    } catch (error) {
         errorEmitter.emit('permission-error', new FirestorePermissionError({
             path: equipmentRentalsCollection.path,
             operation: 'create',
             requestResourceData: rentalData
         }));
         throw error;
-    });
+    }
 }
 
 // --- Service Booking ---
@@ -68,7 +72,7 @@ type ServiceBookingData = {
     plan: string;
 };
 
-export function bookService(firestore: Firestore, userId: string, data: ServiceBookingData) {
+export async function bookService(firestore: Firestore, userId: string, data: ServiceBookingData) {
     const bookingsCollection = collection(firestore, 'users', userId, 'farmingGroupBookings');
     const bookingData = {
         ...data,
@@ -78,14 +82,16 @@ export function bookService(firestore: Firestore, userId: string, data: ServiceB
         requestDate: serverTimestamp(),
     };
 
-    addDoc(bookingsCollection, bookingData).catch(error => {
+    try {
+        await addDoc(bookingsCollection, bookingData);
+    } catch (error) {
         errorEmitter.emit('permission-error', new FirestorePermissionError({
             path: bookingsCollection.path,
             operation: 'create',
             requestResourceData: bookingData
         }));
         throw error;
-    });
+    }
 }
 
 
@@ -96,7 +102,7 @@ type InnovationData = {
     imageUri?: string;
 };
 
-export function submitInnovation(firestore: Firestore, userId: string, data: InnovationData) {
+export async function submitInnovation(firestore: Firestore, userId: string, data: InnovationData) {
     const innovationsCollection = collection(firestore, 'innovations');
     const innovationData = {
         ...data,
@@ -105,14 +111,16 @@ export function submitInnovation(firestore: Firestore, userId: string, data: Inn
         submittedAt: serverTimestamp(),
     };
 
-    addDoc(innovationsCollection, innovationData).catch(error => {
+    try {
+        await addDoc(innovationsCollection, innovationData);
+    } catch (error) {
         errorEmitter.emit('permission-error', new FirestorePermissionError({
             path: innovationsCollection.path,
             operation: 'create',
             requestResourceData: innovationData
         }));
         throw error;
-    });
+    }
 }
 
 // --- Sell Produce ---
@@ -125,7 +133,7 @@ type ProduceOfferData = {
     imageUri?: string;
 };
 
-export function listProduceForSale(firestore: Firestore, sellerId: string, data: ProduceOfferData) {
+export async function listProduceForSale(firestore: Firestore, sellerId: string, data: ProduceOfferData) {
     const cropOffersCollection = collection(firestore, 'cropOffers');
     const offerData = {
         ...data,
@@ -134,12 +142,14 @@ export function listProduceForSale(firestore: Firestore, sellerId: string, data:
         listedAt: serverTimestamp(),
     };
 
-    addDoc(cropOffersCollection, offerData).catch(error => {
+    try {
+        await addDoc(cropOffersCollection, offerData);
+    } catch (error) {
         errorEmitter.emit('permission-error', new FirestorePermissionError({
             path: cropOffersCollection.path,
             operation: 'create',
             requestResourceData: offerData
         }));
         throw error;
-    });
+    }
 }

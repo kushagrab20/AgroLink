@@ -97,14 +97,14 @@ export default function EquipmentRentHub() {
 
         startTransition(async () => {
             try {
-                rentEquipment(firestore, user.uid, rentalData);
+                await rentEquipment(firestore, user.uid, rentalData);
                 setSuccess(true);
                 toast({
                     title: "Rental Request Sent!",
                     description: `${selectedEquipment.name} has been requested for ${duration} ${durationUnit}.`,
                 });
             } catch (e: any) {
-                 setError(e.message);
+                 setError(e.message || "An unexpected error occurred.");
             }
         });
     }

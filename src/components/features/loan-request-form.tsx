@@ -60,6 +60,7 @@ export default function LoanRequestForm() {
 
         startTransition(async () => {
            try {
+                // The mutation function now correctly handles its own errors
                 await submitLoanRequest(firestore, user.uid, loanData);
                 setSuccess(true);
                 setPurpose("");
@@ -71,7 +72,8 @@ export default function LoanRequestForm() {
                     description: "Your loan request has been sent.",
                 });
            } catch (e: any) {
-                setError(e.message);
+                // Errors from the mutation will be caught here if re-thrown
+                setError(e.message || "An unexpected error occurred.");
            }
         });
     };
@@ -101,6 +103,7 @@ export default function LoanRequestForm() {
                             {success && (
                                 <Alert className="border-green-500/50 bg-green-500/10 text-green-200">
                                     <AlertTitle className="text-green-400">{t.forms.success}</AlertTitle>
+
                                     <AlertDescription>Your application has been sent. Check the status on the tracking page.</AlertDescription>
                                 </Alert>
                             )}
