@@ -127,6 +127,7 @@ export default function GovernmentNetwork() {
                                     border: "1px solid hsl(var(--border))",
                                     color: "hsl(var(--foreground))"
                                 }}
+                                 formatter={(value: number) => `₹${value.toLocaleString()}`}
                             />
                             <Bar dataKey="State Funds" stackId="a" fill="hsl(var(--primary))" radius={[4, 4, 0, 0]} />
                             <Bar dataKey="Central Funds" stackId="a" fill="hsl(var(--accent))" radius={[4, 4, 0, 0]}/>
@@ -140,5 +141,3 @@ export default function GovernmentNetwork() {
     </div>
   );
 }
-
-    

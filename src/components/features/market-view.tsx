@@ -2,7 +2,7 @@
 "use client";
 
 import { useState, useEffect } from 'react';
-import { LineChart, ArrowUp, ArrowDown, Minus, Tag } from 'lucide-react';
+import { ArrowUp, ArrowDown, Minus, Tag } from 'lucide-react';
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from '@/components/ui/card';
 import { getMandiPriceAction } from '@/app/actions';
 import { cn } from '@/lib/utils';

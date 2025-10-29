@@ -184,7 +184,7 @@ export default function EquipmentRentHub() {
                             </div>
 
                             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 text-center">
-                                <InfoBox icon={<CircleDollarSign/>} title={t.forms.totalRent} value={organizationId ? `₹${calculateTotal().toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}` : 'N/A'} />
+                                <InfoBox icon={<CircleDollarSign/>} title={t.forms.totalRent} value={organizationId ? `₹${calculateTotal().toLocaleString()}` : 'N/A'} />
                                 <InfoBox icon={<Percent/>} title={t.forms.govtDiscount} value={organizationId ? `${selectedEquipment.subsidy}%` : 'N/A'} />
                                 <InfoBox icon={<CalendarDays/>} title={t.forms.costPerDay} value={organizationId ? `₹${dailyRate}/day` : 'N/A'} />
                             </div>
@@ -206,5 +206,3 @@ const InfoBox = ({ icon, title, value }: { icon: React.ReactNode, title: string,
         <p className="text-2xl font-bold text-accent mt-2">{value}</p>
     </div>
 )
-
-    
