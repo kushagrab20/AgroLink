@@ -1,14 +1,16 @@
+
 "use client";
 
-import { useState, useTransition } from 'react';
+import { useState, useTransition, useMemo } from 'react';
 import { Cloud, Sun, CloudSun, CloudRain, CloudLightning, Info } from 'lucide-react';
 import { Button } from '@/components/ui/button';
-import { Input } from '@/components/ui/input';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Alert, AlertDescription, AlertTitle } from '@/components/ui/alert';
 import { Label } from '@/components/ui/label';
+import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
 import { getWeatherForecastAction } from '@/app/actions';
 import type { WeatherForecastOutput } from '@/ai/flows/weather-forecast';
+import { indianStates, type State } from '@/lib/locations';
 
 const weatherIcons: { [key: string]: React.ReactNode } = {
   Sunny: <Sun className="w-10 h-10 text-yellow-400" />,
@@ -22,15 +24,37 @@ export default function WeatherForecast() {
   const [isPending, startTransition] = useTransition();
   const [result, setResult] = useState<WeatherForecastOutput | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const [location, setLocation] = useState('');
+  const [selectedState, setSelectedState] = useState<string>('');
+  const [selectedCity, setSelectedCity] = useState<string>('');
+
+  const citiesInState = useMemo(() => {
+    if (!selectedState) return [];
+    const stateData = indianStates.find(state => state.name === selectedState);
+    return stateData ? stateData.cities : [];
+  }, [selectedState]);
+
+  const handleStateChange = (stateName: string) => {
+    setSelectedState(stateName);
+    setSelectedCity(''); // Reset city when state changes
+    setResult(null);
+    setError(null);
+  };
+  
+  const handleCityChange = (cityName: string) => {
+    setSelectedCity(cityName);
+    setResult(null);
+    setError(null);
+  };
 
   const handleFormSubmit = (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault();
+    if (!selectedCity) return;
+
     setError(null);
     setResult(null);
 
     const formData = new FormData();
-    formData.append('location', location);
+    formData.append('location', selectedCity);
 
     startTransition(async () => {
       const response = await getWeatherForecastAction(formData);
@@ -53,22 +77,39 @@ export default function WeatherForecast() {
         </CardHeader>
         <CardContent className="p-0 flex-grow flex flex-col">
           <form onSubmit={handleFormSubmit} className="space-y-4">
-            <div className="flex gap-2">
-              <div className="w-full space-y-2">
-                <Label htmlFor="location">Enter your location</Label>
-                <Input
-                  id="location"
-                  name="location"
-                  type="text"
-                  placeholder="e.g., your city or district"
-                  required
-                  value={location}
-                  onChange={(e) => setLocation(e.target.value)}
-                  className="bg-background/50 border-primary/30 focus:border-accent"
-                />
+            <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+              <div className="sm:col-span-1 space-y-2">
+                <Label htmlFor="state">State</Label>
+                <Select onValueChange={handleStateChange} value={selectedState}>
+                  <SelectTrigger id="state" className="bg-background/50 border-primary/30">
+                    <SelectValue placeholder="Select a state..." />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {indianStates.map((state) => (
+                      <SelectItem key={state.name} value={state.name}>
+                        {state.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+              </div>
+              <div className="sm:col-span-1 space-y-2">
+                 <Label htmlFor="city">City</Label>
+                <Select onValueChange={handleCityChange} value={selectedCity} disabled={!selectedState}>
+                  <SelectTrigger id="city" className="bg-background/50 border-primary/30">
+                    <SelectValue placeholder="Select a city..." />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {citiesInState.map((city) => (
+                      <SelectItem key={city.name} value={city.name}>
+                        {city.name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
               </div>
               <div className="self-end">
-                <Button type="submit" disabled={isPending || !location} className="bg-primary hover:bg-primary/90 text-primary-foreground font-bold">
+                <Button type="submit" disabled={isPending || !selectedCity} className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold">
                   {isPending ? 'Forecasting...' : 'Get Forecast'}
                 </Button>
               </div>
@@ -94,7 +135,7 @@ export default function WeatherForecast() {
               <div className="animate-fade-in space-y-4">
                  <Alert className="border-accent/50 bg-accent/10">
                   <Info className="h-4 w-4 text-accent" />
-                  <AlertTitle className="font-headline text-accent">Farming Summary</AlertTitle>
+                  <AlertTitle className="font-headline text-accent">Farming Summary for {selectedCity}</AlertTitle>
                   <AlertDescription className="text-foreground/90">
                     {result.summary}
                   </AlertDescription>
@@ -118,7 +159,7 @@ export default function WeatherForecast() {
               <div className="flex flex-col items-center justify-center h-full gap-4 text-primary/50 text-center p-8">
                 <CloudSun className="w-20 h-20" />
                 <p className="font-headline text-lg">Your 7-day forecast will appear here.</p>
-                <p className="text-sm">Enter a location to get started.</p>
+                <p className="text-sm">Select a state and city to get started.</p>
               </div>
             )}
           </div>
