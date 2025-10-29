@@ -1,3 +1,4 @@
+
 export type Training = {
     id: string;
     title: string;
@@ -16,7 +17,7 @@ export const trainingPrograms: Training[] = [
         provider: "FarmFuture Foundation",
         duration: "6 Weeks",
         format: "Hybrid",
-        cost: "₹5,000 (subsidized)",
+        cost: "₹5,000",
         description: "A comprehensive course covering principles of organic farming, soil management, pest control, and certification processes.",
         imageUrl: "https://images.unsplash.com/photo-1597916819323-53e395c7a0b8?q=80&w=800",
     },
