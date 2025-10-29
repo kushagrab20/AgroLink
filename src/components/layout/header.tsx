@@ -24,6 +24,7 @@ import { useTheme } from 'next-themes';
 import { useLanguage } from '@/context/language-context';
 import type { Language } from '@/lib/translations';
 import { Button } from '../ui/button';
+import { useAuthModal } from '@/context/auth-modal-context';
 
 const languageOptions: { code: Language; name: string }[] = [
     { code: 'en', name: 'English' },
@@ -56,6 +57,7 @@ export default function Header() {
   const { toast } = useToast();
   const { setTheme } = useTheme();
   const { setLanguage } = useLanguage();
+  const { setIsAuthModalOpen } = useAuthModal();
 
   const handleLogout = async () => {
     try {
@@ -72,6 +74,10 @@ export default function Header() {
       });
     }
   };
+
+  const handleLoginClick = () => {
+    setIsAuthModalOpen(true);
+  }
 
   return (
     <header className="fixed top-0 left-0 right-0 p-4 md:p-6 flex justify-between items-center w-full z-30 bg-background/30 backdrop-blur-lg border-b border-white/5">
@@ -126,12 +132,20 @@ export default function Header() {
                     <DropdownMenuSeparator />
                 </>
                 )}
-                <DialogTrigger asChild>
-                <DropdownMenuItem>
-                    <UserIcon className="mr-2 h-4 w-4" />
-                    <span>My Profile</span>
-                </DropdownMenuItem>
-                </DialogTrigger>
+                
+                {user && !user.isAnonymous ? (
+                    <DialogTrigger asChild>
+                        <DropdownMenuItem>
+                            <UserIcon className="mr-2 h-4 w-4" />
+                            <span>My Profile</span>
+                        </DropdownMenuItem>
+                    </DialogTrigger>
+                ) : (
+                    <DropdownMenuItem onClick={handleLoginClick}>
+                        <UserIcon className="mr-2 h-4 w-4" />
+                        <span>My Profile</span>
+                    </DropdownMenuItem>
+                )}
                 
                 <DropdownMenuSub>
                     <DropdownMenuSubTrigger>
@@ -152,12 +166,10 @@ export default function Header() {
                 <DropdownMenuSeparator />
                 
                 {user?.isAnonymous ? (
-                <DialogTrigger asChild>
-                    <DropdownMenuItem>
-                        <LogIn className="mr-2 h-4 w-4" />
-                        <span>Login/Register</span>
-                    </DropdownMenuItem>
-                </DialogTrigger>
+                <DropdownMenuItem onClick={handleLoginClick}>
+                    <LogIn className="mr-2 h-4 w-4" />
+                    <span>Login/Register</span>
+                </DropdownMenuItem>
                 ) : (
                 <DropdownMenuItem onClick={handleLogout}>
                     <LogOut className="mr-2 h-4 w-4" />
@@ -167,8 +179,8 @@ export default function Header() {
             </DropdownMenuContent>
             </DropdownMenu>
 
-            {/* The Dialog Content depends on the user's auth state */}
-            {user?.isAnonymous ? <AuthDialog /> : <ProfileDashboard />}
+            {/* The Dialog Content for Profile is here, AuthDialog is now in layout */}
+            {user && !user.isAnonymous && <ProfileDashboard />}
         </Dialog>
       </div>
     </header>

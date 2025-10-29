@@ -20,6 +20,7 @@ import { useUser, useFirestore } from "@/firebase";
 import { useLanguage } from "@/context/language-context";
 import { produceData } from "@/lib/produce";
 import { bookService } from "@/firebase/firestore/mutations";
+import { useAuthRequired } from "@/hooks/use-auth-required";
 
 const serviceOrganizations = organizations.filter(org => org.services.includes("Booking"));
 
@@ -37,6 +38,7 @@ export default function ServiceBookingForm() {
     const { toast } = useToast();
     const { user, isUserLoading } = useUser();
     const firestore = useFirestore();
+    const checkAuth = useAuthRequired();
 
     const [crop, setCrop] = useState("");
     const [area, setArea] = useState("");
@@ -52,6 +54,11 @@ export default function ServiceBookingForm() {
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+        
+        if (!checkAuth()) {
+            return;
+        }
+
         if (!user || !firestore) {
             setError("You must be logged in to submit a request.");
             return;

@@ -16,6 +16,7 @@ import { produceData } from "@/lib/produce";
 import { useUser, useFirestore } from "@/firebase";
 import { listProduceForSale } from "@/firebase/firestore/mutations";
 import { Textarea } from "../ui/textarea";
+import { useAuthRequired } from "@/hooks/use-auth-required";
 
 export default function SellProduceForm() {
     const [isPending, startTransition] = useTransition();
@@ -24,6 +25,7 @@ export default function SellProduceForm() {
     const { toast } = useToast();
     const { user, isUserLoading } = useUser();
     const firestore = useFirestore();
+    const checkAuth = useAuthRequired();
 
     const [formState, setFormState] = useState({
         cropType: "",
@@ -78,6 +80,11 @@ export default function SellProduceForm() {
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+
+        if (!checkAuth()) {
+            return;
+        }
+
         if (!user || !firestore) {
             setError("You must be logged in to sell produce.");
             return;

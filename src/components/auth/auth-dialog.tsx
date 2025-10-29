@@ -1,7 +1,7 @@
 "use client";
 
-import { useState, useTransition } from "react";
-import { DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogClose } from "@/components/ui/dialog";
+import { useState, useTransition, useEffect } from "react";
+import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogDescription, DialogClose } from "@/components/ui/dialog";
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -11,36 +11,52 @@ import { Alert, AlertDescription, AlertTitle } from "@/components/ui/alert";
 import { LogIn } from "lucide-react";
 import { signInAction, signUpAction } from "@/app/auth/actions";
 import { useToast } from "@/hooks/use-toast";
+import { useAuthModal } from "@/context/auth-modal-context";
+import { useUser } from "@/firebase";
+
 
 export default function AuthDialog() {
+    const { isAuthModalOpen, setIsAuthModalOpen } = useAuthModal();
+    const { user } = useUser();
+
+    // Close the modal if the user successfully logs in
+    useEffect(() => {
+        if(user && !user.isAnonymous) {
+            setIsAuthModalOpen(false);
+        }
+    }, [user, setIsAuthModalOpen]);
+
+
     return (
-        <DialogContent className="bg-background/80 border-accent/50 text-foreground p-0 max-w-md w-[95vw] data-[state=open]:animate-sprout-up backdrop-blur-xl rounded-lg shadow-2xl shadow-accent/10">
-            <DialogHeader className="p-6 pb-0">
-                 <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center">
-                        <LogIn className="w-6 h-6 text-accent" />
+        <Dialog open={isAuthModalOpen} onOpenChange={setIsAuthModalOpen}>
+            <DialogContent className="bg-background/80 border-accent/50 text-foreground p-0 max-w-md w-[95vw] data-[state=open]:animate-sprout-up backdrop-blur-xl rounded-lg shadow-2xl shadow-accent/10">
+                <DialogHeader className="p-6 pb-0">
+                     <div className="flex items-center gap-4">
+                        <div className="w-12 h-12 rounded-full bg-accent/20 flex items-center justify-center">
+                            <LogIn className="w-6 h-6 text-accent" />
+                        </div>
+                        <div>
+                            <DialogTitle className="text-2xl font-headline text-accent tracking-wider">Join or Sign In</DialogTitle>
+                            <DialogDescription>Unlock the full potential of your Farmverse.</DialogDescription>
+                        </div>
                     </div>
-                    <div>
-                        <DialogTitle className="text-2xl font-headline text-accent tracking-wider">Join or Sign In</DialogTitle>
-                        <DialogDescription>Unlock the full potential of your Farmverse.</DialogDescription>
-                    </div>
+                </DialogHeader>
+                <div className="p-6">
+                     <Tabs defaultValue="login" className="w-full">
+                        <TabsList className="grid w-full grid-cols-2 bg-primary/10 border border-primary/20">
+                            <TabsTrigger value="login">Login</TabsTrigger>
+                            <TabsTrigger value="register">Register</TabsTrigger>
+                        </TabsList>
+                        <TabsContent value="login">
+                            <AuthForm type="login" />
+                        </TabsContent>
+                        <TabsContent value="register">
+                            <AuthForm type="register" />
+                        </TabsContent>
+                    </Tabs>
                 </div>
-            </DialogHeader>
-            <div className="p-6">
-                 <Tabs defaultValue="login" className="w-full">
-                    <TabsList className="grid w-full grid-cols-2 bg-primary/10 border border-primary/20">
-                        <TabsTrigger value="login">Login</TabsTrigger>
-                        <TabsTrigger value="register">Register</TabsTrigger>
-                    </TabsList>
-                    <TabsContent value="login">
-                        <AuthForm type="login" />
-                    </TabsContent>
-                    <TabsContent value="register">
-                        <AuthForm type="register" />
-                    </TabsContent>
-                </Tabs>
-            </div>
-        </DialogContent>
+            </DialogContent>
+        </Dialog>
     );
 }
 
@@ -49,6 +65,7 @@ function AuthForm({ type }: { type: 'login' | 'register' }) {
     const [isPending, startTransition] = useTransition();
     const [error, setError] = useState<string | null>(null);
     const { toast } = useToast();
+    const { setIsAuthModalOpen } = useAuthModal();
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
@@ -65,9 +82,7 @@ function AuthForm({ type }: { type: 'login' | 'register' }) {
                     title: type === 'login' ? "Login Successful" : "Registration Successful",
                     description: type === 'login' ? "Welcome back!" : "Your account has been created.",
                 });
-                // We don't need to manually close the dialog.
-                // The onAuthStateChanged listener will trigger a re-render of the header,
-                // which will remove this component from the DOM.
+                setIsAuthModalOpen(false);
             }
         });
     }

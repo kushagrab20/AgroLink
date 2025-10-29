@@ -15,6 +15,7 @@ import { organizations } from "@/lib/organizations";
 import { useUser, useFirestore } from "@/firebase";
 import { useLanguage } from "@/context/language-context";
 import { rentEquipment } from "@/firebase/firestore/mutations";
+import { useAuthRequired } from "@/hooks/use-auth-required";
 
 const equipmentData: { [key: string]: { name: string; subsidy: number; } } = {
     tractor: { name: "Tractor", subsidy: 40 },
@@ -42,6 +43,7 @@ export default function EquipmentRentHub() {
     const { toast } = useToast();
     const { user, isUserLoading } = useUser();
     const firestore = useFirestore();
+    const checkAuth = useAuthRequired();
 
     const [equipment, setEquipment] = useState("tractor");
     const [duration, setDuration] = useState("1");
@@ -73,6 +75,11 @@ export default function EquipmentRentHub() {
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+
+        if (!checkAuth()) {
+            return;
+        }
+
         if (!user || !firestore) {
             setError("You must be logged in to submit a request.");
             return;

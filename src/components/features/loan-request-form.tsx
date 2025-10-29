@@ -15,6 +15,7 @@ import { organizations } from "@/lib/organizations";
 import { useUser, useFirestore } from "@/firebase";
 import { useLanguage } from "@/context/language-context";
 import { submitLoanRequest } from "@/firebase/firestore/mutations";
+import { useAuthRequired } from "@/hooks/use-auth-required";
 
 const loanOrganizations = organizations.filter(org => org.services.includes("Loans"));
 
@@ -26,6 +27,7 @@ export default function LoanRequestForm() {
     const { toast } = useToast();
     const { user, isUserLoading } = useUser();
     const firestore = useFirestore();
+    const checkAuth = useAuthRequired();
 
     const [purpose, setPurpose] = useState("");
     const [amount, setAmount] = useState("");
@@ -35,6 +37,11 @@ export default function LoanRequestForm() {
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+        
+        if (!checkAuth()) {
+            return;
+        }
+
         if (!user || !firestore) {
             setError("You must be logged in to submit a request.");
             return;

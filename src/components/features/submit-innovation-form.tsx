@@ -14,6 +14,7 @@ import { UploadCloud, X } from "lucide-react";
 import { Progress } from "../ui/progress";
 import { useUser, useFirestore } from "@/firebase";
 import { submitInnovation } from "@/firebase/firestore/mutations";
+import { useAuthRequired } from "@/hooks/use-auth-required";
 
 export default function SubmitInnovationForm() {
     const [isPending, startTransition] = useTransition();
@@ -22,6 +23,7 @@ export default function SubmitInnovationForm() {
     const { toast } = useToast();
     const { user, isUserLoading } = useUser();
     const firestore = useFirestore();
+    const checkAuth = useAuthRequired();
 
     const [title, setTitle] = useState("");
     const [description, setDescription] = useState("");
@@ -62,6 +64,11 @@ export default function SubmitInnovationForm() {
 
     const handleSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
+
+        if (!checkAuth()) {
+            return;
+        }
+
         if (!user || !firestore) {
             setError("You must be logged in to submit an innovation.");
             return;

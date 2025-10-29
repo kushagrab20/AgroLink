@@ -6,6 +6,8 @@ import AuthProvider from '@/components/auth/auth-provider';
 import { cn } from '@/lib/utils';
 import { ThemeProvider } from '@/components/theme-provider';
 import { LanguageProvider } from '@/context/language-context';
+import { AuthModalProvider } from '@/context/auth-modal-context';
+import AuthDialog from '@/components/auth/auth-dialog';
 
 export const metadata: Metadata = {
   title: 'AgroLink: The Pop-Up Farmverse',
@@ -36,9 +38,12 @@ export default function RootLayout({
         >
           <LanguageProvider>
             <FirebaseClientProvider>
-              <AuthProvider>
-                {children}
-              </AuthProvider>
+                <AuthProvider>
+                  <AuthModalProvider>
+                    {children}
+                    <AuthDialog />
+                  </AuthModalProvider>
+                </AuthProvider>
             </FirebaseClientProvider>
           </LanguageProvider>
           <Toaster />
