@@ -1,3 +1,4 @@
+
 "use client";
 
 import { Sprout, LogIn, LogOut, User as UserIcon, Sun, Moon, Laptop, Languages } from 'lucide-react';
@@ -18,7 +19,6 @@ import {
 import { signOut, getAuth } from 'firebase/auth';
 import { useToast } from '@/hooks/use-toast';
 import { Dialog, DialogTrigger } from '../ui/dialog';
-import AuthDialog from '../auth/auth-dialog';
 import ProfileDashboard from '../features/profile-dashboard';
 import { useTheme } from 'next-themes';
 import { useLanguage } from '@/context/language-context';
@@ -179,7 +179,6 @@ export default function Header() {
             </DropdownMenuContent>
             </DropdownMenu>
 
-            {/* The Dialog Content for Profile is here, AuthDialog is now in layout */}
             {user && !user.isAnonymous && <ProfileDashboard />}
         </Dialog>
       </div>
