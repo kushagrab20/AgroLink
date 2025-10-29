@@ -10,11 +10,10 @@ import { Label } from "@/components/ui/label";
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { LogIn } from "lucide-react";
-import { signInAction, signUpAction } from "@/app/auth/actions";
 import { useToast } from "@/hooks/use-toast";
 import { useAuthModal } from "@/context/auth-modal-context";
-import { useUser } from "@/firebase";
-
+import { useUser, useAuth } from "@/firebase";
+import { createUserWithEmailAndPassword, signInWithEmailAndPassword } from "firebase/auth";
 
 export default function AuthDialog() {
     const { isAuthModalOpen, setIsAuthModalOpen } = useAuthModal();
@@ -67,23 +66,49 @@ function AuthForm({ type }: { type: 'login' | 'register' }) {
     const [error, setError] = useState<string | null>(null);
     const { toast } = useToast();
     const { setIsAuthModalOpen } = useAuthModal();
+    const auth = useAuth();
 
     const handleSubmit = (event: React.FormEvent<HTMLFormElement>) => {
         event.preventDefault();
         setError(null);
         const formData = new FormData(event.currentTarget);
+        const email = formData.get('email') as string;
+        const password = formData.get('password') as string;
         
         startTransition(async () => {
-            const action = type === 'login' ? signInAction : signUpAction;
-            const response = await action(formData);
-            if (response.error) {
-                setError(response.error);
-            } else {
-                 toast({
+            try {
+                if (type === 'login') {
+                    await signInWithEmailAndPassword(auth, email, password);
+                } else {
+                    await createUserWithEmailAndPassword(auth, email, password);
+                }
+                toast({
                     title: type === 'login' ? "Login Successful" : "Registration Successful",
                     description: type === 'login' ? "Welcome back!" : "Your account has been created.",
                 });
                 setIsAuthModalOpen(false);
+            } catch (e: any) {
+                let errorMessage = "An unknown error occurred.";
+                switch (e.code) {
+                    case 'auth/email-already-in-use':
+                        errorMessage = 'This email is already registered. Please log in instead.';
+                        break;
+                    case 'auth/user-not-found':
+                    case 'auth/wrong-password':
+                    case 'auth/invalid-credential':
+                        errorMessage = 'Invalid email or password. Please try again.';
+                        break;
+                    case 'auth/invalid-email':
+                        errorMessage = 'Please enter a valid email address.';
+                        break;
+                    case 'auth/weak-password':
+                        errorMessage = 'Password should be at least 6 characters.';
+                        break;
+                    default:
+                        errorMessage = e.message;
+                        break;
+                }
+                setError(errorMessage);
             }
         });
     }
