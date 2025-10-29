@@ -52,3 +52,4 @@ export const trainingPrograms: Training[] = [
         imageUrl: "https://images.unsplash.com/photo-1606041933255-9345a69f1673?q=80&w=800&auto=format&fit=crop",
     },
 ];
+
